@@ -3,14 +3,14 @@
     "isTestData": false,
     "requirePasscode": false,
     "passcodeHash": "92925488b28ab12584ac8fcaa8a27a0f497b2c62940c8f4fbc8ef19ebc87c43e",
-    "updatedAt": "2026-12-24 17:09:35",
+    "updatedAt": "2026-12-24 18:43:42",
     "tradeDay": true,
-    "todayIsInvestDay": false,
+    "todayIsInvestDay": true,
     "collectStatus": "ok",
     "collectNote": "真实公开行情（新浪估值 + 腾讯净值/指数）；费率、限额、确认份额与成本需人工复核",
     "frequencyNote": "交易日 9:20、14:00（北京时间）后台自动采集；非交易日自动跳过；页面 60 秒刷新仅重读快照",
     "snapshotLabel": "真实快照 · 2026-12-24",
-    "asOf": "2026-12-24 17:09:35"
+    "asOf": "2026-12-24 18:43:42"
   },
   "market": [
     {
@@ -111,7 +111,7 @@
           "account": "main",
           "planAmount": 0,
           "estNav": 2.0125,
-          "officialNav": 2.0109,
+          "officialNav": 2.0424,
           "confirmedMv": 3327.28,
           "pendingAmount": 0.0,
           "status": "已暂停定投"
@@ -712,88 +712,109 @@
   "plans": {
     "main": {
       "name": "主账户 · 长期养老底仓定投（真实计划）",
-      "isInvestDay": false,
-      "totalAmount": 6611,
+      "isInvestDay": true,
+      "totalAmount": 611,
+      "todayAmount": 611,
+      "dailyAmount": 611,
+      "monthlyAmount": 6000,
+      "monthlyDays": [
+        21
+      ],
       "rule": "每日定投仅交易日扣款、不顺延；每月按扣款日；长期持有吃股息，不赚价差",
       "items": [
         {
           "fund": "广发纳指100ETF联接(QDII)人民币F",
           "amount": 200,
+          "todayDeduct": true,
           "gradient": "每日定投 · 交易日执行，非交易日不顺延 · 在途 400.00 元"
         },
         {
           "fund": "南方纳斯达克100指数发起(QDII)I",
           "amount": 200,
+          "todayDeduct": true,
           "gradient": "每日定投 · 交易日执行，非交易日不顺延 · 在途 400.00 元"
         },
         {
           "fund": "摩根标普500指数(QDII)人民币A",
           "amount": 1,
+          "todayDeduct": true,
           "gradient": "每日定投 · 交易日执行，非交易日不顺延 · 在途 2.00 元"
         },
         {
           "fund": "广发纳指100ETF联接人民币(QDII)A",
           "amount": 5,
+          "todayDeduct": true,
           "gradient": "每日定投 · 交易日执行，非交易日不顺延 · 在途 10.00 元"
         },
         {
           "fund": "宝盈纳斯达克100指数发起(QDII)A人民币",
           "amount": 10,
+          "todayDeduct": true,
           "gradient": "每日定投 · 交易日执行，非交易日不顺延 · 在途 20.00 元"
         },
         {
           "fund": "建信纳斯达克100指数(QDII)A人民币",
           "amount": 10,
+          "todayDeduct": true,
           "gradient": "每日定投 · 交易日执行，非交易日不顺延 · 在途 20.00 元"
         },
         {
           "fund": "天弘纳斯达克100指数发起(QDII)D",
           "amount": 100,
+          "todayDeduct": true,
           "gradient": "每日定投 · 交易日执行，非交易日不顺延 · 在途 200.00 元"
         },
         {
           "fund": "天弘中证央企红利50指数发起A",
           "amount": 2000,
+          "todayDeduct": false,
           "gradient": "每月定投 · 扣款日 21 日 · 在途 0.00 元"
         },
         {
           "fund": "天弘中证红利低波动100ETF联接A",
           "amount": 4000,
+          "todayDeduct": false,
           "gradient": "每月定投 · 扣款日 21 日 · 在途 0.00 元"
         },
         {
           "fund": "大成纳斯达克100ETF联接(QDII)A",
           "amount": 5,
+          "todayDeduct": true,
           "gradient": "每日定投 · 交易日执行，非交易日不顺延 · 在途 10.00 元"
         },
         {
           "fund": "大成标普500等权重指数(QDII)A人民币",
           "amount": 50,
+          "todayDeduct": true,
           "gradient": "每日定投 · 交易日执行，非交易日不顺延 · 在途 100.00 元"
         },
         {
           "fund": "南方纳斯达克100指数发起(QDII)A",
           "amount": 10,
+          "todayDeduct": true,
           "gradient": "每日定投 · 交易日执行，非交易日不顺延 · 在途 20.00 元"
         },
         {
           "fund": "国泰纳斯达克100指数(LOF)",
           "amount": 10,
+          "todayDeduct": true,
           "gradient": "每日定投 · 交易日执行，非交易日不顺延 · 在途 20.00 元"
         },
         {
           "fund": "万家纳斯达克100指数发起式(QDII)A",
           "amount": 5,
+          "todayDeduct": true,
           "gradient": "每日定投 · 交易日执行，非交易日不顺延 · 在途 10.00 元"
         },
         {
           "fund": "华泰柏瑞纳斯达克100ETF发起式联接(QDII)A",
           "amount": 5,
+          "todayDeduct": true,
           "gradient": "每日定投 · 交易日执行，非交易日不顺延 · 在途 10.00 元"
         }
       ],
       "takeProfit": "不设常规止盈线；退出只看分红逻辑是否破坏",
-      "distanceText": "每日定投 611 元/交易日 + 每月定投 6000 元（两笔红利）"
+      "distanceText": "每日定投 611 元/交易日 + 每月定投 6000 元（两笔红利，每月 21 日）"
     },
     "wife": {
       "name": "妻子账户 · 微笑曲线波段仓（待补充真实计划）",
@@ -814,7 +835,7 @@
   ],
   "log": [
     {
-      "time": "2026-12-24 17:09:35",
+      "time": "2026-12-24 18:43:42",
       "level": "INFO",
       "msg": "真实公开行情采集完成：交易日已推进"
     }
