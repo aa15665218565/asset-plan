@@ -111,14 +111,14 @@
   .kpi .val.amber{color:var(--amber);}
   .kpi .sub{font-size:12px;color:var(--muted);margin-top:4px;line-height:1.4;}
 
-  .chips{display:flex;gap:8px;margin:18px 0 10px;overflow-x:auto;padding-bottom:2px;}
+  .chips{display:flex;gap:6px;margin:14px 0 8px;overflow-x:auto;padding-bottom:2px;}
   .chips button{
     border:1px solid var(--hairline);background:var(--panel);color:var(--muted);
-    font-size:14px;padding:7px 13px;border-radius:999px;cursor:pointer;font-family:inherit;white-space:nowrap;
+    font-size:12px;padding:4px 10px;border-radius:999px;cursor:pointer;font-family:inherit;white-space:nowrap;
   }
   .chips button.active{background:var(--panel-2);color:var(--text);border-color:#e0d0bc;}
-  .sort-chips{margin:10px 0 4px;align-items:center;flex-wrap:wrap;overflow-x:visible;}
-  .sort-chips .sort-label{font-size:13px;color:var(--muted);white-space:nowrap;margin-right:2px;}
+  .sort-chips{margin:8px 0 4px;align-items:center;flex-wrap:wrap;overflow-x:visible;gap:6px;}
+  .sort-chips .sort-label{font-size:12px;color:var(--muted);white-space:nowrap;margin-right:2px;}
   .sort-chips button.active{background:rgba(181,72,62,.10);color:#a13d34;border-color:rgba(181,72,62,.35);}
   .list-head{display:flex;justify-content:space-between;align-items:baseline;padding:6px 2px 8px;}
   .list-head .lh{font-size:14px;color:var(--muted);}
@@ -145,13 +145,13 @@
   .row-mid{display:flex;align-items:center;gap:8px;margin-top:5px;flex-wrap:wrap;}
   .code{font-size:14px;color:var(--muted);}
   .ch{font-size:14px;color:var(--muted);}
-  .tag{font-size:12px;padding:2px 8px;border-radius:6px;}
+  .tag{font-size:11px;padding:2px 7px;border-radius:6px;}
   .tag.on{color:var(--blue);background:rgba(181,72,62,.10);}
   .tag.hold{color:var(--gray-tag);background:rgba(138,122,108,.12);}
   .tag.lock{color:var(--amber-tag);background:rgba(184,115,22,.12);}
   .tag.pending{color:var(--amber);background:rgba(194,129,30,.11);}
   .tag.check{color:var(--up);background:rgba(201,69,64,.12);}
-  .row-bottom{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:8px;}
+  .row-bottom{display:flex;justify-content:flex-end;align-items:center;gap:12px;margin-top:8px;}
   .sub{font-size:14px;color:var(--muted);min-width:0;line-height:1.4;flex:1;}
   .pnl-amt{font-size:15px;font-weight:700;flex:none;white-space:nowrap;}
   .pnl-amt.up{color:var(--up);}
@@ -266,8 +266,7 @@
     <button data-filter="全部" class="active">全部 27</button>
     <button data-filter="定投中">定投中</button>
     <button data-filter="在途">有在途</button>
-    <button data-filter="已暂停定投">已暂停定投</button>
-    <button data-filter="暂停申购">暂停申购</button>
+    <button data-filter="暂停">暂停</button>
   </div>
 
   <div class="chips sort-chips" id="sortChips">
@@ -301,7 +300,7 @@
       <p><b>定投持续有效</b>：「定投中」的基金在交易日按频率继续扣款加仓，份额、成本与在途金额随账本滚动更新，不是固定快照。<span class="amber-text">每日定投仅在交易日执行，非交易日不顺延、不补扣；每月定投按表内扣款日扣款</span>（若扣款日为非交易日则当月不扣）。</p>
       <p><span class="amber-text">「待确认在途（元）」单独列示</span>：已确认市值 = 当前市值 − 待确认在途本金；在途不折算成份额，持仓份额、持仓成本、持仓盈亏均只按已确认部分计算，在途不计入盈亏。顶部同时给出「含在途总市值」与「已确认市值」两个口径。</p>
       <p>确认入账后在途本金自动转为已确认份额并并入已确认市值：运行 <code>refresh.py --confirm 代码</code> 按最新净值折算，或 <code>--confirm 代码 份额 成本</code> 手工回填。两只直销基金在途已于 2026-12-24 核对：021778 为 2 笔定投共 400 元（12-23、12-24 各 200；页面另显示 1 笔分红方式修改确认中，不计金额）、021000 为 2 笔共 400 元（12-23、12-24 各 200），均已去掉待核标注。</p>
-      <p>「已暂停定投」「暂停申购」不再加仓，只记录持仓与历史曲线。口径：<span class="up-text">红涨</span> / <span class="down-text">绿跌</span>；「收盘」为最近官方净值快照，「实时」为已确认市值按盘中估值涨跌幅推算，<b>不是官方实时净值</b>。</p>
+      <p>「暂停」不再加仓，只记录持仓与历史曲线。口径：<span class="up-text">红涨</span> / <span class="down-text">绿跌</span>；「收盘」为最近官方净值快照，「实时」为已确认市值按盘中估值涨跌幅推算，<b>不是官方实时净值</b>。</p>
       <p>持仓成本取交易记录已确认本金（手工维护），不按单价×份额或市值自动反算；在途本金单列，不折算份额、不计入已确认成本和盈亏。QDII 官方净值为 T+1 / T+2，扣款日 ≠ 确认日 ≠ 成交净值日，叠加美股时差与汇率，估值与最终确认可能有明显偏差。</p>
       <p>分红方式：权益 QDII 统一分红再投资；红利基金后续可单独改为现金分红。跨渠道去重按「基金代码 + 份额类别」判断。</p>
     </div>
@@ -319,11 +318,8 @@ state.data = FALLBACK_DATA;
 function fmtMoney(v){ return v==null ? "—" : v.toLocaleString("zh-CN",{minimumFractionDigits:2,maximumFractionDigits:2}); }
 function fmtPct(v){ return v==null ? "—" : (v>0?"+":"") + v.toFixed(2) + "%"; }
 function tone(v){ if(v==null) return "flat"; if(v>0.005) return "up"; if(v<-0.005) return "down"; return "flat"; }
-function tagClass(s){
-  if(s==="定投中") return "on";
-  if(s==="暂停申购") return "lock";
-  return "hold";
-}
+function tagClass(s){ return s==="定投中" ? "on" : "hold"; }
+function statusLabel(s){ return s==="定投中" ? "定投中" : "暂停"; }
 function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); }
 
 function getIndex(){ return state.indexOverride || (state.data && state.data.meta && state.data.meta.index) || null; }
@@ -404,29 +400,6 @@ function renderKpi(){
   document.getElementById("headSub").textContent = "持仓总览 · 共 " + list.length + " 只 · 定投滚动口径 · " + (isRt ? "盘中估值（非官方净值）" : "已确认净值快照");
 }
 
-function subLine(h){
-  let t = "已确认份额 " + (h.shares!=null ? h.shares.toFixed(2) : "—");
-  if(h.freq && h.freq!=="—"){
-    t += " · " + h.freq + " " + h.per + " 元/期";
-    if(h.next && h.next!=="—") t += " · 下期 " + h.next;
-  } else {
-    t += " · " + (h.status==="暂停申购" ? "暂停申购 · 持有不动" : "已暂停定投 · 持有不动");
-  }
-  if((h.pendingAmount||0)>0){
-    const d = (h.pendingDates||[]).map(function(x){return x.slice(5);}).join("/");
-    t += " · 待确认在途 " + h.pendingPeriods + " 期" + (d ? "(" + d + ")" : "");
-    if(h.pendingNote) t += " · " + h.pendingNote;
-  }
-  const isRt = state.mode==="realtime";
-  if(isRt){
-    t += h.estNav!=null ? " · 估值 " + h.estNav.toFixed(4) + (h.estTime ? " (" + h.estTime.slice(11,16) + ")" : "") : " · 估值 —";
-    if(h.stale) t += " · 沿用旧值";
-  } else {
-    t += h.officialNav!=null ? " · 净值 " + h.officialNav.toFixed(4) + (h.officialDate ? " (" + h.officialDate.slice(5) + ")" : "") : " · 净值 —";
-  }
-  return t;
-}
-
 function renderList(){
   const box = document.getElementById("list");
   const all = state.data ? state.data.holdings : [];
@@ -434,6 +407,7 @@ function renderList(){
   let rows = all.filter(function(h){
     if(state.filter==="全部") return true;
     if(state.filter==="在途") return (h.pendingAmount||0)>0;
+    if(state.filter==="暂停") return h.status!=="定投中";
     return h.status===state.filter;
   });
   const mvOf = function(h){ const v = isRt ? h.estMv : h.snapshotMv; return v!=null ? v : (h.snapshotMv||0); };
@@ -472,12 +446,11 @@ function renderList(){
       +   '<div class="row-mid">'
       +     '<span class="code num">' + esc(h.code) + '</span>'
       +     '<span class="ch">' + esc(h.channel) + '</span>'
-      +     '<span class="tag ' + tagClass(h.status) + '">' + esc(h.status) + '</span>'
+      +     '<span class="tag ' + tagClass(h.status) + '">' + esc(statusLabel(h.status)) + '</span>'
       +     (pend>0 ? '<span class="tag pending">待确认在途 ' + h.pendingPeriods + ' 期</span>' : '')
       +     (h.pendingVerified===false ? '<span class="tag check">金额待核</span>' : '')
       +   '</div>'
       +   '<div class="row-bottom">'
-      +     '<span class="sub">' + esc(subLine(h)) + '</span>'
       +     (pnl==null ? '' : '<span class="pnl-amt num ' + pt + '">' + (pnl>0?"+":(pnl<0?"-":"")) + fmtMoney(Math.abs(pnl)) + '</span>')
       +     (pct==null ? '<span class="pct pending">—</span>' : '<span class="pct num ' + t + '">' + fmtPct(pct) + '</span>')
       +   '</div>'
@@ -575,8 +548,7 @@ document.getElementById("btnRefresh").addEventListener("click", refreshAll);
   chips[0].textContent = "全部 " + all.length;
   chips[1].textContent = "定投中 " + all.filter(function(h){return h.status==="定投中";}).length;
   chips[2].textContent = "有在途 " + all.filter(function(h){return (h.pendingAmount||0)>0;}).length;
-  chips[3].textContent = "已暂停定投 " + all.filter(function(h){return h.status==="已暂停定投";}).length;
-  chips[4].textContent = "暂停申购 " + all.filter(function(h){return h.status==="暂停申购";}).length;
+  chips[3].textContent = "暂停 " + all.filter(function(h){return h.status!=="定投中";}).length;
 })();
 
 function sha256(s){
