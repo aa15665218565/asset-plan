@@ -77,31 +77,72 @@ def fetch_gold():
     return item
 
 
+def _ref_date(quote_time, fallback_day):
+    """把行情时间转成 YYYY-MM-DD"""
+    qt = str(quote_time or "")
+    m = re.match(r"(\d{4})-(\d{2})-(\d{2})", qt)
+    if m:
+        return "%s-%s-%s" % (m.group(1), m.group(2), m.group(3))
+    m = re.match(r"(\d{4})(\d{2})(\d{2})", qt)
+    if m:
+        return "%s-%s-%s" % (m.group(1), m.group(2), m.group(3))
+    return fallback_day
+
+
+def attach_month_change(item, hist_code, fallback_day):
+    """用腾讯日线补「较上月」：取行情日往前 30 天当日或之前最近一个交易日收盘"""
+    try:
+        raw = core.fetch("https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param="
+                         + hist_code + ",day,,,40,qfq", referer="https://gu.qq.com/")
+        d = json.loads(raw)["data"]
+        node = d.get(hist_code) or next(iter(d.values()))
+        rows = node.get("day") or node.get("qfqday") or []
+        if not rows:
+            return
+        ref = dt.date.fromisoformat(_ref_date(item.get("quoteTime"), fallback_day))
+        target = (ref - dt.timedelta(days=30)).isoformat()
+        base_day, base_close = None, None
+        for row in rows:
+            if row[0] <= target:
+                base_day, base_close = row[0], float(row[2])
+        if base_close:
+            item["monthAgo"] = round(base_close, 2)
+            item["monthAgoDate"] = base_day
+            item["monthChangePct"] = round((float(item["value"]) / base_close - 1) * 100, 2)
+    except Exception:
+        return
+
+
 def fetch_indexes():
     """大盘概览：纳指100 / 标普500 / 红利指数 / 积存金金价 / 中证红利 / 沪深300 / 上证指数 / 中证500 / 创业板指"""
-    specs = [("usNDX", "纳斯达克100"), ("us.INX", "标普500"), ("sh000015", "红利指数")]
-    domestic = [("sh000922", "中证红利"), ("sh000300", "沪深300"), ("sh000001", "上证指数"),
-                ("sh000905", "中证500"), ("sz399006", "创业板指")]
-    def quote(code, name):
+    today = dt.datetime.now(dt.timezone(dt.timedelta(hours=8))).strftime("%Y-%m-%d")
+    specs = [("usNDX", "us.NDX", "纳斯达克100"), ("us.INX", "us.INX", "标普500"),
+             ("sh000015", "sh000015", "红利指数")]
+    domestic = [("sh000922", "sh000922", "中证红利"), ("sh000300", "sh000300", "沪深300"),
+                ("sh000001", "sh000001", "上证指数"), ("sh000905", "sh000905", "中证500"),
+                ("sz399006", "sz399006", "创业板指")]
+    def quote(code, hist, name):
         try:
             raw = core.fetch("https://qt.gtimg.cn/q=" + code, encoding="gbk")
             p = raw.split("~") if "~" in raw else []
             if len(p) > 32:
-                return {"name": name, "code": p[1] or code,
+                item = {"name": name, "code": p[1] or code,
                         "value": float(p[3]), "changePct": float(p[32]),
                         "quoteTime": p[30]}
+                attach_month_change(item, hist, today)
+                return item
         except Exception:
             return None
     out = []
-    for code, name in specs:
-        q = quote(code, name)
+    for code, hist, name in specs:
+        q = quote(code, hist, name)
         if q:
             out.append(q)
     gold = fetch_gold()
     if gold:
         out.append(gold)
-    for code, name in domestic:
-        q = quote(code, name)
+    for code, hist, name in domestic:
+        q = quote(code, hist, name)
         if q:
             out.append(q)
     return out

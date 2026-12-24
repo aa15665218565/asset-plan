@@ -6,14 +6,14 @@
     "cumulativePending": 1222.0,
     "requirePasscode": false,
     "passcodeHash": "92925488b28ab12584ac8fcaa8a27a0f497b2c62940c8f4fbc8ef19ebc87c43e",
-    "updatedAt": "2026-12-24 18:49:24",
+    "updatedAt": "2026-12-24 18:54:14",
     "tradeDay": true,
     "todayIsInvestDay": true,
     "collectStatus": "ok",
     "collectNote": "真实公开行情（新浪估值 + 腾讯净值/指数）；费率、限额、确认份额与成本需人工复核",
     "frequencyNote": "交易日 9:20、14:00（北京时间）后台自动采集；非交易日自动跳过；页面 60 秒刷新仅重读快照",
     "snapshotLabel": "真实快照 · 2026-12-24",
-    "asOf": "2026-12-24 18:49:24"
+    "asOf": "2026-12-24 18:54:14"
   },
   "market": [
     {
@@ -21,21 +21,30 @@
       "code": "纳斯达克100",
       "value": 27865.04,
       "changePct": 1.22,
-      "quoteTime": "2026-12-23 17:15:59"
+      "quoteTime": "2026-12-23 17:15:59",
+      "monthAgo": 26746.1,
+      "monthAgoDate": "2026-11-23",
+      "monthChangePct": 4.18
     },
     {
       "name": "标普500",
       "code": "标普500",
       "value": 7378.44,
       "changePct": 0.82,
-      "quoteTime": "2026-12-23 16:31:24"
+      "quoteTime": "2026-12-23 16:31:24",
+      "monthAgo": 7237.17,
+      "monthAgoDate": "2026-11-23",
+      "monthChangePct": 1.95
     },
     {
       "name": "红利指数",
       "code": "红利指数",
       "value": 3348.69,
       "changePct": -0.71,
-      "quoteTime": "20261224161427"
+      "quoteTime": "20261224161427",
+      "monthAgo": 3272.29,
+      "monthAgoDate": "2026-11-24",
+      "monthChangePct": 2.33
     },
     {
       "name": "积存金金价",
@@ -54,35 +63,50 @@
       "code": "中证红利",
       "value": 5561.79,
       "changePct": -0.56,
-      "quoteTime": "20261224161450"
+      "quoteTime": "20261224161450",
+      "monthAgo": 5447.88,
+      "monthAgoDate": "2026-11-24",
+      "monthChangePct": 2.09
     },
     {
       "name": "沪深300",
       "code": "沪深300",
       "value": 3929.5,
       "changePct": 0.0,
-      "quoteTime": "20261224161409"
+      "quoteTime": "20261224161409",
+      "monthAgo": 3963.82,
+      "monthAgoDate": "2026-11-24",
+      "monthChangePct": -0.87
     },
     {
       "name": "上证指数",
       "code": "上证指数",
       "value": 3583.72,
       "changePct": 0.14,
-      "quoteTime": "20261224161427"
+      "quoteTime": "20261224161427",
+      "monthAgo": 3548.37,
+      "monthAgoDate": "2026-11-24",
+      "monthChangePct": 1.0
     },
     {
       "name": "中证500",
       "code": "中证500",
       "value": 6411.65,
       "changePct": 0.55,
-      "quoteTime": "20261224161409"
+      "quoteTime": "20261224161409",
+      "monthAgo": 6112.43,
+      "monthAgoDate": "2026-11-24",
+      "monthChangePct": 4.9
     },
     {
       "name": "创业板指",
       "code": "创业板指",
       "value": 2238.04,
       "changePct": 0.48,
-      "quoteTime": "20261224161418"
+      "quoteTime": "20261224161418",
+      "monthAgo": 2278.99,
+      "monthAgoDate": "2026-11-24",
+      "monthChangePct": -1.8
     }
   ],
   "groups": [
@@ -878,7 +902,7 @@
   ],
   "log": [
     {
-      "time": "2026-12-24 18:49:24",
+      "time": "2026-12-24 18:54:14",
       "level": "INFO",
       "msg": "真实公开行情采集完成：交易日已推进"
     }
