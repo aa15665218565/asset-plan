@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#0c0f13">
+<title>主仓持仓看板 · 定投滚动口径</title>
+<style>
+  :root{
+    --bg:#0c0f13;
+    --panel:#141920;
+    --panel-2:#191f27;
+    --hairline:#222933;
+    --text:#e9edf2;
+    --muted:#8691a0;
+    --up:#f26064;
+    --down:#2fb97a;
+    --flat:#9aa4b1;
+    --amber:#e8b34b;
+    --blue:#4f9cf0;
+    --gray-tag:#6b7686;
+    --amber-tag:#d99a3f;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html,body{background:var(--bg);color:var(--text);}
+  body{
+    font-family:-apple-system,"PingFang SC","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;
+    -webkit-font-smoothing:antialiased;
+    font-size:14px;
+    padding-bottom:32px;
+  }
+  .wrap{max-width:720px;margin:0 auto;padding:0 14px;}
+  .num{font-variant-numeric:tabular-nums;letter-spacing:.01em;}
+
+  /* 口令锁（仅防误看，非强鉴权） */
+  .lock-mask{position:fixed;inset:0;z-index:99;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:20px;}
+  .lock-card{width:100%;max-width:360px;background:var(--panel);border:1px solid var(--hairline);border-radius:16px;padding:24px 20px;text-align:center;}
+  .lock-card h2{font-size:18px;margin-bottom:8px;}
+  .lock-card p{font-size:13px;color:var(--muted);line-height:1.6;margin-bottom:16px;}
+  .lock-card input{width:100%;background:var(--panel-2);border:1px solid var(--hairline);border-radius:10px;color:var(--text);font-size:16px;padding:12px 14px;font-family:inherit;text-align:center;letter-spacing:.08em;}
+  .lock-card button{width:100%;margin-top:12px;background:var(--blue);border:0;border-radius:10px;color:#08121f;font-size:15px;font-weight:700;padding:12px;cursor:pointer;font-family:inherit;}
+  .lock-err{color:var(--up);font-size:13px;margin-top:10px;min-height:18px;}
+  .time-line{margin-top:8px;background:var(--panel);border:1px solid var(--hairline);border-radius:10px;padding:9px 12px;font-size:13px;color:var(--muted);line-height:1.6;}
+  .time-line b{color:var(--text);font-weight:500;}
+
+  header{padding:18px 0 12px;}
+  .head-top{display:flex;align-items:center;justify-content:space-between;gap:12px;}
+  .head-title{font-size:20px;font-weight:700;letter-spacing:.02em;}
+  .head-sub{font-size:13px;color:var(--muted);margin-top:4px;line-height:1.5;}
+  .seg{display:flex;background:var(--panel);border:1px solid var(--hairline);border-radius:10px;padding:3px;gap:2px;flex:none;}
+  .seg button{
+    border:0;background:transparent;color:var(--muted);font-size:14px;font-weight:500;
+    padding:6px 14px;border-radius:8px;cursor:pointer;font-family:inherit;
+  }
+  .seg button.active{background:var(--panel-2);color:var(--text);}
+
+  .status-bar{
+    margin-top:12px;display:flex;align-items:center;justify-content:space-between;gap:10px;
+    background:var(--panel);border:1px solid var(--hairline);border-radius:10px;
+    padding:9px 12px;font-size:13px;color:var(--muted);flex-wrap:wrap;
+  }
+  .status-left{display:flex;align-items:center;gap:8px;min-width:0;flex-wrap:wrap;}
+  .dot{width:7px;height:7px;border-radius:50%;background:var(--down);flex:none;}
+  .dot.warn{background:var(--amber);}
+  .dot.err{background:var(--up);}
+  .status-bar b{color:var(--text);font-weight:500;}
+  .btn-mini{
+    border:1px solid var(--hairline);background:var(--panel-2);color:var(--text);
+    font-size:13px;padding:5px 10px;border-radius:8px;cursor:pointer;font-family:inherit;flex:none;
+  }
+  .warn-banner{
+    margin-top:8px;background:rgba(232,179,75,.12);border:1px solid rgba(232,179,75,.35);
+    color:var(--amber);border-radius:10px;padding:9px 12px;font-size:13px;line-height:1.5;
+  }
+  .index-strip{
+    margin-top:14px;display:flex;align-items:center;justify-content:space-between;
+    background:linear-gradient(90deg,#1a2029,#141920);border:1px solid var(--hairline);
+    border-radius:14px;padding:14px 16px;
+  }
+  .index-name{font-size:14px;font-weight:500;}
+  .index-name small{display:block;font-size:12px;color:var(--muted);margin-top:3px;}
+  .index-val{font-size:22px;font-weight:700;}
+  .index-val.up{color:var(--up);}
+  .index-val.down{color:var(--down);}
+  .index-val.flat{color:var(--flat);}
+
+  .kpi-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:14px;}
+  .kpi{background:var(--panel);border:1px solid var(--hairline);border-radius:14px;padding:14px 16px;}
+  .kpi.pending-kpi{border-color:rgba(232,179,75,.35);background:linear-gradient(180deg,rgba(232,179,75,.08),var(--panel));}
+  .kpi .label{font-size:14px;color:var(--muted);}
+  .kpi .val{font-size:22px;font-weight:700;margin-top:6px;}
+  .kpi .val.up{color:var(--up);}
+  .kpi .val.down{color:var(--down);}
+  .kpi .val.amber{color:var(--amber);}
+  .kpi .sub{font-size:12px;color:var(--muted);margin-top:4px;line-height:1.4;}
+
+  .chips{display:flex;gap:8px;margin:18px 0 10px;overflow-x:auto;padding-bottom:2px;}
+  .chips button{
+    border:1px solid var(--hairline);background:var(--panel);color:var(--muted);
+    font-size:14px;padding:7px 13px;border-radius:999px;cursor:pointer;font-family:inherit;white-space:nowrap;
+  }
+  .chips button.active{background:var(--panel-2);color:var(--text);border-color:#333c48;}
+  .list-head{display:flex;justify-content:space-between;align-items:baseline;padding:6px 2px 8px;}
+  .list-head .lh{font-size:14px;color:var(--muted);}
+  .list-head .lh-right{font-size:14px;color:var(--muted);}
+
+  .list{display:flex;flex-direction:column;gap:8px;}
+  .row{
+    display:flex;background:var(--panel);border:1px solid var(--hairline);border-radius:14px;
+    overflow:hidden;
+  }
+  .bar{width:3px;flex:none;}
+  .bar.up{background:var(--up);}
+  .bar.down{background:var(--down);}
+  .bar.flat{background:var(--flat);}
+  .main{flex:1;padding:12px 14px;min-width:0;}
+  .row-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;}
+  .name{font-size:14px;font-weight:500;line-height:1.35;}
+  .mv-wrap{text-align:right;flex:none;}
+  .mv{font-size:15px;font-weight:700;}
+  .est-flag{font-size:11px;color:var(--blue);margin-left:3px;font-weight:500;}
+  .pending-pill{
+    display:block;font-size:12px;color:var(--amber);font-weight:600;margin-top:2px;
+  }
+  .row-mid{display:flex;align-items:center;gap:8px;margin-top:5px;flex-wrap:wrap;}
+  .code{font-size:14px;color:var(--muted);}
+  .ch{font-size:14px;color:var(--muted);}
+  .tag{font-size:12px;padding:2px 8px;border-radius:6px;}
+  .tag.on{color:var(--blue);background:rgba(79,156,240,.12);}
+  .tag.hold{color:var(--gray-tag);background:rgba(107,118,134,.14);}
+  .tag.lock{color:var(--amber-tag);background:rgba(217,154,63,.13);}
+  .tag.pending{color:var(--amber);background:rgba(232,179,75,.12);}
+  .tag.check{color:var(--up);background:rgba(242,96,100,.12);}
+  .row-bottom{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:8px;}
+  .sub{font-size:14px;color:var(--muted);min-width:0;line-height:1.4;}
+  .pct{font-size:16px;font-weight:700;flex:none;}
+  .pct.up{color:var(--up);}
+  .pct.down{color:var(--down);}
+  .pct.flat{color:var(--flat);}
+  .pct.pending{color:var(--flat);font-size:14px;}
+
+  .footer{margin-top:22px;border-top:1px solid var(--hairline);padding-top:16px;}
+  .refresh{display:flex;align-items:center;justify-content:space-between;gap:12px;}
+  .refresh .rt{font-size:14px;}
+  .refresh .rd{font-size:12px;color:var(--muted);margin-top:3px;line-height:1.5;}
+  .switch{position:relative;width:48px;height:28px;flex:none;cursor:pointer;}
+  .switch input{opacity:0;width:0;height:0;}
+  .track{position:absolute;inset:0;background:#262d37;border-radius:999px;transition:background .2s;}
+  .thumb{position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#8691a0;transition:transform .2s,background .2s;}
+  .switch input:checked + .track{background:rgba(79,156,240,.35);}
+  .switch input:checked + .track + .thumb{transform:translateX(20px);background:var(--blue);}
+  .notes{margin-top:16px;font-size:14px;color:var(--muted);line-height:1.7;}
+  .notes p{margin-top:6px;}
+  .up-text{color:var(--up);}
+  .down-text{color:var(--down);}
+  .amber-text{color:var(--amber);}
+  .disclaimer{margin-top:14px;padding:12px 14px;border:1px solid var(--hairline);border-radius:12px;background:var(--panel);font-size:14px;color:var(--muted);line-height:1.65;}
+
+  @media (max-width:420px){
+    .kpi .val{font-size:20px;}
+    .name{font-size:14px;}
+  }
+</style>
+</head>
+<body>
+<div class="lock-mask" id="lock" hidden>
+  <div class="lock-card">
+    <h2>主仓持仓看板</h2>
+    <p>个人自用页面，请输入访问口令。<br>口令仅防误看，不构成强鉴权。</p>
+    <input type="password" id="passInput" placeholder="访问口令" autocomplete="off" inputmode="text">
+    <button type="button" id="passBtn">解锁查看</button>
+    <div class="lock-err" id="passErr"></div>
+  </div>
+</div>
+<div class="wrap">
+
+  <header>
+    <div class="head-top">
+      <div>
+        <div class="head-title">主仓 · 养老底仓</div>
+        <div class="head-sub" id="headSub">持仓总览 · 共 27 只 · 定投滚动口径</div>
+      </div>
+      <div class="seg" id="modeSeg">
+        <button data-mode="close" class="active">收盘</button>
+        <button data-mode="realtime">实时</button>
+      </div>
+    </div>
+
+    <div class="status-bar">
+      <div class="status-left">
+        <span class="dot" id="statusDot"></span>
+        <span id="statusText">数据加载中…</span>
+      </div>
+      <button class="btn-mini" id="btnRefresh" type="button">手动刷新</button>
+    </div>
+    <div class="time-line">上次采集/更新时间：<b id="lastCollect">—</b> · 估值时间：<b id="lastQuote">—</b><br>后台自动采集：交易日 9:20 / 14:00（北京时间），非交易日跳过</div>
+    <div class="warn-banner" id="warnBanner" style="display:none;"></div>
+
+    <div class="index-strip">
+      <div class="index-name">纳斯达克 100
+        <small id="indexMeta">近 24 小时涨跌幅 · 接口接入中</small>
+      </div>
+      <div class="index-val flat num" id="indexVal">—</div>
+    </div>
+  </header>
+
+  <section class="kpi-grid">
+    <div class="kpi">
+      <div class="label" id="kpiAllLabel">含在途总市值（元）</div>
+      <div class="val num" id="kpiAll">—</div>
+      <div class="sub" id="kpiAllSub">已确认市值 + 待确认在途</div>
+    </div>
+    <div class="kpi">
+      <div class="label" id="kpiMvLabel">已确认市值（元）</div>
+      <div class="val num" id="kpiMv">—</div>
+      <div class="sub" id="kpiMvSub">当前市值 − 待确认在途</div>
+    </div>
+    <div class="kpi pending-kpi">
+      <div class="label">待确认在途（元）</div>
+      <div class="val num amber" id="kpiPending">—</div>
+      <div class="sub" id="kpiPendingSub">单独列示，不折算份额、不计盈亏</div>
+    </div>
+    <div class="kpi">
+      <div class="label">持仓成本 · 已确认（元）</div>
+      <div class="val num" id="kpiCost">—</div>
+      <div class="sub" id="kpiCostSub">交易记录已确认本金，不自动反算</div>
+    </div>
+    <div class="kpi">
+      <div class="label">持仓盈亏 · 已确认（元）</div>
+      <div class="val num" id="kpiPnl">—</div>
+      <div class="sub" id="kpiCount">—</div>
+    </div>
+    <div class="kpi">
+      <div class="label">持仓收益率 · 已确认</div>
+      <div class="val num" id="kpiPct">—</div>
+      <div class="sub" id="kpiPctSub">仅按已确认部分计算</div>
+    </div>
+  </section>
+
+  <div class="chips" id="chips">
+    <button data-filter="全部" class="active">全部 27</button>
+    <button data-filter="定投中">定投中</button>
+    <button data-filter="在途">有在途</button>
+    <button data-filter="已暂停定投">已暂停定投</button>
+    <button data-filter="暂停申购">暂停申购</button>
+  </div>
+
+  <div class="list-head">
+    <span class="lh">基金名称 / 已确认份额 / 定投计划</span>
+    <span class="lh-right" id="listHeadRight">持仓收益率</span>
+  </div>
+
+  <section class="list" id="list"></section>
+
+  <footer class="footer">
+    <div class="refresh">
+      <div>
+        <div class="rt">自动刷新（60 秒轮询）</div>
+        <div class="rd" id="refreshDesc">—</div>
+      </div>
+      <label class="switch">
+        <input type="checkbox" id="refreshSwitch" checked>
+        <span class="track"></span>
+        <span class="thumb"></span>
+      </label>
+    </div>
+    <div class="notes">
+      <p><b>定投持续有效</b>：「定投中」的基金在交易日按频率继续扣款加仓，份额、成本与在途金额随账本滚动更新，不是固定快照。<span class="amber-text">每日定投仅在交易日执行，非交易日不顺延、不补扣；每月定投按表内扣款日扣款</span>（若扣款日为非交易日则当月不扣）。</p>
+      <p><span class="amber-text">「待确认在途（元）」单独列示</span>：已确认市值 = 当前市值 − 待确认在途本金；在途不折算成份额，持仓份额、持仓成本、持仓盈亏均只按已确认部分计算，在途不计入盈亏。顶部同时给出「含在途总市值」与「已确认市值」两个口径。</p>
+      <p>确认入账后在途本金自动转为已确认份额并并入已确认市值：运行 <code>refresh.py --confirm 代码</code> 按最新净值折算，或 <code>--confirm 代码 份额 成本</code> 手工回填。两只直销基金在途已于 2026-12-24 核对：021778 为 2 笔定投共 400 元（12-23、12-24 各 200；页面另显示 1 笔分红方式修改确认中，不计金额）、021000 为 2 笔共 400 元（12-23、12-24 各 200），均已去掉待核标注。</p>
+      <p>「已暂停定投」「暂停申购」不再加仓，只记录持仓与历史曲线。口径：<span class="up-text">红涨</span> / <span class="down-text">绿跌</span>；「收盘」为最近官方净值快照，「实时」为已确认市值按盘中估值涨跌幅推算，<b>不是官方实时净值</b>。</p>
+      <p>持仓成本取交易记录已确认本金（手工维护），不按单价×份额或市值自动反算；在途本金单列，不折算份额、不计入已确认成本和盈亏。QDII 官方净值为 T+1 / T+2，扣款日 ≠ 确认日 ≠ 成交净值日，叠加美股时差与汇率，估值与最终确认可能有明显偏差。</p>
+      <p>分红方式：权益 QDII 统一分红再投资；红利基金后续可单独改为现金分红。跨渠道去重按「基金代码 + 份额类别」判断。</p>
+    </div>
+    <div class="disclaimer">所有数据仅为个人参考，不构成投资建议；基金估值与指数行情以基金官方 APP、销售页面实时为准；QDII 存在时差、汇率、额度暂停风险，下单前务必人工复核。</div>
+  </footer>
+
+</div>
+
+<script>
+const FALLBACK_DATA = {"meta":{"asOf":"2026-12-24 16:09:03","quoteDate":"2026-12-24","source":"新浪财经基金盘中估值(fu_) + 腾讯财经指数与官方净值(qt.gtimg.cn)","caliber":"已确认市值 = 当前市值 − 待确认在途；在途本金不折算份额、不计入盈亏；成本按表内现值手工维护，不自动反算；实时=已确认市值×盘中估值涨跌幅（非官方实时净值）","dedupe":"按「基金代码 + 份额类别」去重，27 只无重复","tradeNote":"交易日已推进","deductEvents":[],"todayDeductCount":0,"pendingTotal":1222.0,"confirmedCostTotal":20828.0,"confirmedMvTotal":21120.19,"totalMvIncludingPending":22307.65,"appPnlTotal":292.17,"pnlCalcTotal":292.19,"pnlDiffNote":"021778 成本按交易记录已确认本金 400.00；APP 收益 -2.75 与算术 -2.73 差 0.02 为净值时点尾差","pendingUnverified":[],"requirePasscode":true,"passcodeHash":"2d11c033b01316fd27b7140491b785369fba93edc35a60b906c49c7b3ea76b4e","status":"ok","warnings":[],"staleCount":0,"missingCount":0,"estimateCoverage":27,"index":{"name":"纳斯达克100","symbol":".NDX","value":27865.04,"prevClose":27528.26,"change":336.78,"changePct":1.22,"time":"2026-12-23 17:15:59","source":"腾讯财经"}},"holdings":[{"code":"021778","name":"广发纳指100ETF联接(QDII)人民币F","channel":"广发直销","shareClass":"F","shares":53.13,"cost":400.0,"snapshotMv":397.27,"snapshotPct":-1.38,"freq":"每日","per":200,"next":"2026-12-25","status":"定投中","pendingAmount":400.0,"pendingPeriods":2,"pendingDates":["2026-12-23","2026-12-24"],"pendingNote":"2 笔定投在途（12-23、12-24 各 200）；页面显示 3 笔待确认含 1 笔分红方式修改（不计金额）","pendingVerified":true,"pendingDatesVerified":false,"appPnl":-2.75,"appPct":-1.38,"confirmedMv":397.27,"estNav":7.4909,"prevNav":7.4773,"estPct":0.1821,"estTime":"2026-12-24 16:03:00","estMv":397.99,"officialNav":7.4773,"officialDate":"2026-12-22","stale":false},{"code":"021000","name":"南方纳斯达克100指数发起(QDII)I","channel":"南方直销","shareClass":"I","shares":94.29,"cost":200.0,"snapshotMv":200.0,"snapshotPct":0.0,"freq":"每日","per":200,"next":"2026-12-25","status":"定投中","pendingAmount":400.0,"pendingPeriods":2,"pendingDates":["2026-12-23","2026-12-24"],"pendingNote":"2 笔确认中（12-23、12-24 各 200）；12-22 那笔 200 已交易成功","pendingVerified":true,"pendingDatesVerified":false,"appPnl":0.0,"appPct":0.0,"confirmedMv":200.0,"estNav":2.1221,"prevNav":2.1211,"estPct":0.0459,"estTime":"2026-12-24 16:03:00","estMv":200.09,"officialNav":2.1211,"officialDate":"2026-12-22","stale":false},{"code":"017436","name":"华宝纳斯达克精选股票发起式(QDII)A","channel":"支付宝","shareClass":"A","shares":1654.62,"cost":3200.0,"snapshotMv":3327.28,"snapshotPct":3.98,"freq":"—","per":0,"next":"—","status":"已暂停定投","pendingAmount":0,"pendingPeriods":0,"pendingDates":[],"pendingNote":"","pendingVerified":true,"pendingDatesVerified":true,"appPnl":null,"appPct":null,"confirmedMv":3327.28,"estNav":2.0125,"prevNav":2.0109,"estPct":0.0799,"estTime":"2026-12-24 16:03:00","estMv":3329.94,"officialNav":2.0109,"officialDate":"2026-12-22","stale":false},{"code":"019173","name":"摩根纳斯达克100指数(QDII)人民币C","channel":"支付宝","shareClass":"C","shares":64.43,"cost":100.0,"snapshotMv":103.69,"snapshotPct":3.69,"freq":"—","per":0,"next":"—","status":"暂停申购","pendingAmount":0,"pendingPeriods":0,"pendingDates":[],"pendingNote":"","pendingVerified":true,"pendingDatesVerified":true,"appPnl":null,"appPct":null,"confirmedMv":103.69,"estNav":1.61,"prevNav":1.6094,"estPct":0.0398,"estTime":"2026-12-24 16:03:00","estMv":103.73,"officialNav":1.6094,"officialDate":"2026-12-22","stale":false},{"code":"019172","name":"摩根纳斯达克100指数(QDII)人民币A","channel":"支付宝","shareClass":"A","shares":95.34,"cost":151.0,"snapshotMv":155.0,"snapshotPct":2.65,"freq":"—","per":0,"next":"—","status":"已暂停定投","pendingAmount":0,"pendingPeriods":0,"pendingDates":[],"pendingNote":"","pendingVerified":true,"pendingDatesVerified":true,"appPnl":null,"appPct":null,"confirmedMv":155.0,"estNav":1.6265,"prevNav":1.6258,"estPct":0.0405,"estTime":"2026-12-24 16:03:00","estMv":155.06,"officialNav":1.6258,"officialDate":"2026-12-22","stale":false},{"code":"019305","name":"摩根标普500指数(QDII)人民币C","channel":"支付宝","shareClass":"C","shares":95.13,"cost":150.0,"snapshotMv":152.15,"snapshotPct":1.43,"freq":"—","per":0,"next":"—","status":"暂停申购","pendingAmount":0,"pendingPeriods":0,"pendingDates":[],"pendingNote":"","pendingVerified":true,"pendingDatesVerified":true,"appPnl":null,"appPct":null,"confirmedMv":152.15,"estNav":1.5997,"prevNav":1.5994,"estPct":0.0171,"estTime":"2026-12-24 16:03:00","estMv":152.18,"officialNav":1.5994,"officialDate":"2026-12-22","stale":false},{"code":"017641","name":"摩根标普500指数(QDII)人民币A","channel":"支付宝","shareClass":"A","shares":95.28,"cost":152.0,"snapshotMv":153.99,"snapshotPct":1.31,"freq":"每日","per":1,"next":"2026-12-25","status":"定投中","pendingAmount":2,"pendingPeriods":2,"pendingDates":[],"pendingNote":"","pendingVerified":true,"pendingDatesVerified":false,"appPnl":null,"appPct":null,"confirmedMv":153.99,"estNav":1.6165,"prevNav":1.6162,"estPct":0.0185,"estTime":"2026-12-24 16:03:00","estMv":154.02,"officialNav":1.6162,"officialDate":"2026-12-22","stale":false},{"code":"006479","name":"广发纳指100ETF联接人民币(QDII)C","channel":"支付宝","shareClass":"C","shares":7.73,"cost":55.0,"snapshotMv":56.99,"snapshotPct":3.62,"freq":"—","per":0,"next":"—","status":"已暂停定投","pendingAmount":0,"pendingPeriods":0,"pendingDates":[],"pendingNote":"","pendingVerified":true,"pendingDatesVerified":true,"appPnl":null,"appPct":null,"confirmedMv":56.99,"estNav":7.3859,"prevNav":7.3725,"estPct":0.1822,"estTime":"2026-12-24 16:03:00","estMv":57.09,"officialNav":7.3725,"officialDate":"2026-12-22","stale":false},{"code":"001092","name":"广发生物科技指数人民币(QDII)A","channel":"支付宝","shareClass":"A","shares":28.45,"cost":50.0,"snapshotMv":50.21,"snapshotPct":0.43,"freq":"—","per":0,"next":"—","status":"已暂停定投","pendingAmount":0,"pendingPeriods":0,"pendingDates":[],"pendingNote":"","pendingVerified":true,"pendingDatesVerified":true,"appPnl":null,"appPct":null,"confirmedMv":50.21,"estNav":1.7733,"prevNav":1.765,"estPct":0.4716,"estTime":"2026-12-24 16:03:00","estMv":50.45,"officialNav":1.765,"officialDate":"2026-12-22","stale":false},{"code":"270042","name":"广发纳指100ETF联接人民币(QDII)A","channel":"支付宝","shareClass":"A","shares":1.32,"cost":10.0,"snapshotMv":9.91,"snapshotPct":-0.89,"freq":"每日","per":5,"next":"2026-12-25","status":"定投中","pendingAmount":10,"pendingPeriods":2,"pendingDates":[],"pendingNote":"","pendingVerified":true,"pendingDatesVerified":false,"appPnl":null,"appPct":null,"confirmedMv":9.91,"estNav":7.5219,"prevNav":7.5082,"estPct":0.1828,"estTime":"2026-12-24 16:03:00","estMv":9.93,"officialNav":7.5082,"officialDate":"2026-12-22","stale":false},{"code":"016470","name":"广发生物科技指数人民币(QDII)C","channel":"支付宝","shareClass":"C","shares":91.62,"cost":160.0,"snapshotMv":158.5,"snapshotPct":-0.94,"freq":"—","per":0,"next":"—","status":"已暂停定投","pendingAmount":0,"pendingPeriods":0,"pendingDates":[],"pendingNote":"","pendingVerified":true,"pendingDatesVerified":true,"appPnl":null,"appPct":null,"confirmedMv":158.5,"estNav":1.7382,"prevNav":1.73,"estPct":0.476,"estTime":"2026-12-24 16:03:00","estMv":159.25,"officialNav":1.73,"officialDate":"2026-12-22","stale":false},{"code":"019737","name":"宝盈纳斯达克100指数发起(QDII)C人民币","channel":"支付宝","shareClass":"C","shares":82.9,"cost":110.0,"snapshotMv":113.96,"snapshotPct":3.6,"freq":"—","per":0,"next":"—","status":"已暂停定投","pendingAmount":0,"pendingPeriods":0,"pendingDates":[],"pendingNote":"","pendingVerified":true,"pendingDatesVerified":true,"appPnl":null,"appPct":null,"confirmedMv":113.96,"estNav":1.3754,"prevNav":1.3747,"estPct":0.0534,"estTime":"2026-12-24 16:03:00","estMv":114.02,"officialNav":1.3747,"officialDate":"2026-12-22","stale":false},{"code":"019736","name":"宝盈纳斯达克100指数发起(QDII)A人民币","channel":"支付宝","shareClass":"A","shares":132.99,"cost":180.0,"snapshotMv":184.24,"snapshotPct":2.36,"freq":"每日","per":10,"next":"2026-12-25","status":"定投中","pendingAmount":20,"pendingPeriods":2,"pendingDates":[],"pendingNote":"","pendingVerified":true,"pendingDatesVerified":false,"appPnl":null,"appPct":null,"confirmedMv":184.24,"estNav":1.3861,"prevNav":1.3854,"estPct":0.0538,"estTime":"2026-12-24 16:03:00","estMv":184.34,"officialNav":1.3854,"officialDate":"2026-12-22","stale":false},{"code":"012752","name":"建信纳斯达克100指数(QDII)C人民币","channel":"支付宝","shareClass":"C","shares":36.66,"cost":110.0,"snapshotMv":113.96,"snapshotPct":3.6,"freq":"—","per":0,"next":"—","status":"已暂停定投","pendingAmount":0,"pendingPeriods":0,"pendingDates":[],"pendingNote":"","pendingVerified":true,"pendingDatesVerified":true,"appPnl":null,"appPct":null,"confirmedMv":113.96,"estNav":3.1112,"prevNav":3.1085,"estPct":0.087,"estTime":"2026-12-24 16:03:00","estMv":114.06,"officialNav":3.1085,"officialDate":"2026-12-22","stale":false},{"code":"539001","name":"建信纳斯达克100指数(QDII)A人民币","channel":"支付宝","shareClass":"A","shares":57.3,"cost":180.0,"snapshotMv":184.24,"snapshotPct":2.35,"freq":"每日","per":10,"next":"2026-12-25","status":"定投中","pendingAmount":20,"pendingPeriods":2,"pendingDates":[],"pendingNote":"","pendingVerified":true,"pendingDatesVerified":false,"appPnl":null,"appPct":null,"confirmedMv":184.24,"estNav":3.2181,"prevNav":3.2153,"estPct":0.0881,"estTime":"2026-12-24 16:03:00","estMv":184.4,"officialNav":3.2153,"officialDate":"2026-12-22","stale":false},{"code":"022525","name":"天弘纳斯达克100指数发起(QDII)D","channel":"支付宝","shareClass":"D","shares":716.29,"cost":1300.0,"snapshotMv":1338.39,"snapshotPct":2.95,"freq":"每日","per":100,"next":"2026-12-25","status":"定投中","pendingAmount":200,"pendingPeriods":2,"pendingDates":[],"pendingNote":"","pendingVerified":true,"pendingDatesVerified":false,"appPnl":null,"appPct":null,"confirmedMv":1338.39,"estNav":1.8695,"prevNav":1.8685,"estPct":0.0544,"estTime":"2026-12-24 16:03:00","estMv":1339.12,"officialNav":1.8685,"officialDate":"2026-12-22","stale":false},{"code":"021561","name":"天弘中证央企红利50指数发起A","channel":"支付宝","shareClass":"A","shares":3419.38,"cost":4000.0,"snapshotMv":4042.73,"snapshotPct":1.07,"freq":"每月","per":2000,"next":"2027-01-21","status":"定投中","pendingAmount":0,"pendingPeriods":0,"pendingDates":[],"pendingNote":"","pendingVerified":true,"pendingDatesVerified":true,"appPnl":null,"appPct":null,"confirmedMv":4042.73,"estNav":1.1791,"prevNav":1.1823,"estPct":-0.2715,"estTime":"2026-12-24 16:04:00","estMv":4031.75,"officialNav":1.1823,"officialDate":"2026-12-23","stale":false},{"code":"008114","name":"天弘中证红利低波动100ETF联接A","channel":"支付宝","shareClass":"A","shares":4637.34,"cost":8000.0,"snapshotMv":8042.54,"snapshotPct":0.53,"freq":"每月","per":4000,"next":"2027-01-21","status":"定投中","pendingAmount":0,"pendingPeriods":0,"pendingDates":[],"pendingNote":"","pendingVerified":true,"pendingDatesVerified":true,"appPnl":null,"appPct":null,"confirmedMv":8042.54,"estNav":1.7285,"prevNav":1.7343,"estPct":-0.3352,"estTime":"2026-12-24 16:04:00","estMv":8015.58,"officialNav":1.7343,"officialDate":"2026-12-23","stale":false},{"code":"008971","name":"大成纳斯达克100ETF联接(QDII)C","channel":"支付宝","shareClass":"C","shares":15.35,"cost":85.0,"snapshotMv":87.36,"snapshotPct":2.78,"freq":"—","per":0,"next":"—","status":"已暂停定投","pendingAmount":0,"pendingPeriods":0,"pendingDates":[],"pendingNote":"","pendingVerified":true,"pendingDatesVerified":true,"appPnl":null,"appPct":null,"confirmedMv":87.36,"estNav":5.7199,"prevNav":5.6913,"estPct":0.5034,"estTime":"2026-12-24 16:03:00","estMv":87.8,"officialNav":5.6913,"officialDate":"2026-12-22","stale":false},{"code":"000834","name":"大成纳斯达克100ETF联接(QDII)A","channel":"支付宝","shareClass":"A","shares":16.9,"cost":95.0,"snapshotMv":97.18,"snapshotPct":2.29,"freq":"每日","per":5,"next":"2026-12-25","status":"定投中","pendingAmount":10,"pendingPeriods":2,"pendingDates":[],"pendingNote":"","pendingVerified":true,"pendingDatesVerified":false,"appPnl":null,"appPct":null,"confirmedMv":97.18,"estNav":5.7791,"prevNav":5.7501,"estPct":0.5045,"estTime":"2026-12-24 16:03:00","estMv":97.67,"officialNav":5.7501,"officialDate":"2026-12-22","stale":false},{"code":"008401","name":"大成标普500等权重指数(QDII)C人民币","channel":"支付宝","shareClass":"C","shares":271.5,"cost":750.0,"snapshotMv":749.91,"snapshotPct":-0.01,"freq":"—","per":0,"next":"—","status":"已暂停定投","pendingAmount":0,"pendingPeriods":0,"pendingDates":[],"pendingNote":"","pendingVerified":true,"pendingDatesVerified":true,"appPnl":null,"appPct":null,"confirmedMv":749.91,"estNav":2.7555,"prevNav":2.7621,"estPct":-0.238,"estTime":"2026-12-24 16:03:00","estMv":748.13,"officialNav":2.7621,"officialDate":"2026-12-22","stale":false},{"code":"096001","name":"大成标普500等权重指数(QDII)A人民币","channel":"支付宝","shareClass":"A","shares":305.26,"cost":850.0,"snapshotMv":848.74,"snapshotPct":-0.15,"freq":"每日","per":50,"next":"2026-12-25","status":"定投中","pendingAmount":100,"pendingPeriods":2,"pendingDates":[],"pendingNote":"","pendingVerified":true,"pendingDatesVerified":false,"appPnl":null,"appPct":null,"confirmedMv":848.74,"estNav":2.7738,"prevNav":2.7804,"estPct":-0.2371,"estTime":"2026-12-24 16:03:00","estMv":846.73,"officialNav":2.7804,"officialDate":"2026-12-22","stale":false},{"code":"016452","name":"南方纳斯达克100指数发起(QDII)A","channel":"支付宝","shareClass":"A","shares":86.69,"cost":180.0,"snapshotMv":183.89,"snapshotPct":2.16,"freq":"每日","per":10,"next":"2026-12-25","status":"定投中","pendingAmount":20,"pendingPeriods":2,"pendingDates":[],"pendingNote":"","pendingVerified":true,"pendingDatesVerified":false,"appPnl":null,"appPct":null,"confirmedMv":183.89,"estNav":2.1222,"prevNav":2.1212,"estPct":0.0459,"estTime":"2026-12-24 16:03:00","estMv":183.97,"officialNav":2.1212,"officialDate":"2026-12-22","stale":false},{"code":"016453","name":"南方纳斯达克100指数发起(QDII)C","channel":"支付宝","shareClass":"C","shares":77.78,"cost":160.0,"snapshotMv":164.2,"snapshotPct":2.63,"freq":"—","per":0,"next":"—","status":"已暂停定投","pendingAmount":0,"pendingPeriods":0,"pendingDates":[],"pendingNote":"","pendingVerified":true,"pendingDatesVerified":true,"appPnl":null,"appPct":null,"confirmedMv":164.2,"estNav":2.1121,"prevNav":2.1111,"estPct":0.0456,"estTime":"2026-12-24 16:03:00","estMv":164.27,"officialNav":2.1111,"officialDate":"2026-12-22","stale":false},{"code":"160213","name":"国泰纳斯达克100指数(LOF)","channel":"支付宝","shareClass":"LOF","shares":4.82,"cost":20.0,"snapshotMv":19.86,"snapshotPct":-0.68,"freq":"每日","per":10,"next":"2026-12-25","status":"定投中","pendingAmount":20,"pendingPeriods":2,"pendingDates":[],"pendingNote":"","pendingVerified":true,"pendingDatesVerified":false,"appPnl":null,"appPct":null,"confirmedMv":19.86,"estNav":4.1235,"prevNav":4.121,"estPct":0.0603,"estTime":"2026-12-24 16:03:00","estMv":19.87,"officialNav":4.121,"officialDate":"2026-12-22","stale":false},{"code":"019441","name":"万家纳斯达克100指数发起式(QDII)A","channel":"支付宝","shareClass":"A","shares":58.74,"cost":90.0,"snapshotMv":92.1,"snapshotPct":2.34,"freq":"每日","per":5,"next":"2026-12-25","status":"定投中","pendingAmount":10,"pendingPeriods":2,"pendingDates":["2026-12-25","2026-12-28"],"pendingNote":"在途 12-25、12-28 两笔","pendingVerified":true,"pendingDatesVerified":true,"appPnl":null,"appPct":null,"confirmedMv":92.1,"estNav":1.5688,"prevNav":1.568,"estPct":0.0485,"estTime":"2026-12-24 16:03:00","estMv":92.14,"officialNav":1.568,"officialDate":"2026-12-22","stale":false},{"code":"019524","name":"华泰柏瑞纳斯达克100ETF发起式联接(QDII)A","channel":"支付宝","shareClass":"A","shares":59.95,"cost":90.0,"snapshotMv":91.9,"snapshotPct":2.11,"freq":"每日","per":5,"next":"2026-12-25","status":"定投中","pendingAmount":10,"pendingPeriods":2,"pendingDates":["2026-12-25","2026-12-28"],"pendingNote":"在途 12-25、12-28 两笔","pendingVerified":true,"pendingDatesVerified":true,"appPnl":null,"appPct":null,"confirmedMv":91.9,"estNav":1.5358,"prevNav":1.533,"estPct":0.1839,"estTime":"2026-12-24 16:03:00","estMv":92.07,"officialNav":1.533,"officialDate":"2026-12-22","stale":false}]};
+
+const state = { mode:"close", filter:"全部", autoRefresh:true, data:null, dataError:false, indexOverride:null };
+state.data = FALLBACK_DATA;
+
+function fmtMoney(v){ return v==null ? "—" : v.toLocaleString("zh-CN",{minimumFractionDigits:2,maximumFractionDigits:2}); }
+function fmtPct(v){ return v==null ? "—" : (v>0?"+":"") + v.toFixed(2) + "%"; }
+function tone(v){ if(v==null) return "flat"; if(v>0.005) return "up"; if(v<-0.005) return "down"; return "flat"; }
+function tagClass(s){
+  if(s==="定投中") return "on";
+  if(s==="暂停申购") return "lock";
+  return "hold";
+}
+function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); }
+
+function getIndex(){ return state.indexOverride || (state.data && state.data.meta && state.data.meta.index) || null; }
+function renderIndex(){
+  const idx = getIndex();
+  const el = document.getElementById("indexVal");
+  const meta = document.getElementById("indexMeta");
+  if(!idx || idx.changePct==null){
+    el.textContent = "—"; el.className = "index-val flat num";
+    meta.textContent = "近 24 小时涨跌幅 · 暂无可用行情";
+    return;
+  }
+  el.textContent = fmtPct(idx.changePct);
+  el.className = "index-val num " + tone(idx.changePct);
+  const t = (idx.time||"").replace(/^\d{4}-/,"").slice(0,16);
+  meta.textContent = "近 24 小时涨跌幅 · " + (idx.value!=null ? idx.value.toFixed(2) + " 点 · " : "") + t + " · " + (idx.source||"腾讯财经");
+}
+
+function renderStatus(){
+  const m = state.data ? state.data.meta : {};
+  const dot = document.getElementById("statusDot");
+  const txt = document.getElementById("statusText");
+  const banner = document.getElementById("warnBanner");
+  const msgs = [];
+  let cls = "dot";
+  if(state.dataError){ cls += " err"; msgs.push("接口读取失败，展示上次可用快照"); }
+  else if(m.status==="partial" || (m.warnings && m.warnings.length) || (m.staleCount||0)>0){ cls += " warn"; msgs.push("部分估值沿用上次快照"); }
+  dot.className = cls;
+  const srcTime = (m.asOf||"—").slice(5,16);
+  let quoteTime = "—";
+  const ok = (state.data && state.data.holdings || []).filter(function(h){return h.estTime;});
+  if(ok.length) quoteTime = ok[0].estTime.slice(5,16);
+  txt.innerHTML = "<b>" + (state.dataError?"降级快照":"接口正常") + "</b> · " + esc(m.tradeNote||"") + " · 估值 " + esc(quoteTime) + " · 采集 " + esc(srcTime);
+  document.getElementById("lastCollect").textContent = m.asOf || "—";
+  document.getElementById("lastQuote").textContent = quoteTime + (m.quoteDate ? "（" + m.quoteDate + "）" : "");
+  const warns = [];
+  if(state.dataError) warns.push("无法读取最新 data.json，页面保留上次可用数据，请勿视为实时值。");
+  if(m.warnings) m.warnings.forEach(function(w){ warns.push(w); });
+  if((m.staleCount||0)>0) warns.push("有 " + m.staleCount + " 只估值非当日或请求失败，已沿用上次可用值。");
+  if((m.missingCount||0)>0) warns.push("有 " + m.missingCount + " 只缺少估值数据，显示「—」，未编造数值。");
+  if(m.deductEvents && m.deductEvents.length) warns.push("今日新增在途扣款 " + m.deductEvents.length + " 笔：" + m.deductEvents.join("；"));
+  if(m.pendingUnverified && m.pendingUnverified.length) warns.push("待核在途：" + m.pendingUnverified.join("、") + "（确认前不并入已确认成本）");
+  if(warns.length){ banner.style.display = "block"; banner.textContent = warns.join(" "); }
+  else { banner.style.display = "none"; }
+}
+
+function renderKpi(){
+  const list = state.data ? state.data.holdings : [];
+  const m = state.data ? state.data.meta : {};
+  const isRt = state.mode==="realtime";
+  const covered = list.filter(function(h){ return isRt ? h.estMv!=null : h.snapshotMv!=null; });
+  const totMv = covered.reduce(function(a,h){ return a + (isRt ? h.estMv : h.snapshotMv); },0);
+  const totCost = list.reduce(function(a,h){ return a + h.cost; },0);
+  const totPending = list.reduce(function(a,h){ return a + (h.pendingAmount||0); },0);
+  const full = covered.length === list.length;
+  const totPnl = full ? (m.appPnlTotal!=null ? m.appPnlTotal : totMv - totCost) : null;
+  const totPct = (full && totCost) ? totPnl / totCost * 100 : null;
+  document.getElementById("kpiAllLabel").textContent = isRt ? "含在途总市值·估值（元）" : "含在途总市值（元）";
+  document.getElementById("kpiAll").textContent = full ? fmtMoney(totMv + totPending) : (covered.length ? fmtMoney(totMv + totPending)+"*" : "—");
+  document.getElementById("kpiAllSub").textContent = "已确认 " + fmtMoney(totMv) + " + 在途 " + fmtMoney(totPending);
+  document.getElementById("kpiMvLabel").textContent = isRt ? "已确认市值·估值（元）" : "已确认市值（元）";
+  document.getElementById("kpiMv").textContent = full ? fmtMoney(totMv) : (covered.length ? fmtMoney(totMv)+"*" : "—");
+  document.getElementById("kpiMvSub").textContent = "当前市值 − 待确认在途本金";
+  document.getElementById("kpiCost").textContent = fmtMoney(totCost);
+  document.getElementById("kpiCostSub").textContent = "按表内现值手工维护";
+  const pnlEl = document.getElementById("kpiPnl");
+  pnlEl.textContent = totPnl==null ? "—" : (totPnl>0?"+":"") + fmtMoney(totPnl);
+  pnlEl.className = "val num " + tone(totPnl);
+  const pctEl = document.getElementById("kpiPct");
+  pctEl.textContent = fmtPct(totPct);
+  pctEl.className = "val num " + tone(totPct);
+  document.getElementById("kpiCount").textContent = "持有 " + list.length + " 只 · 算术差额 " + (m.pnlCalcTotal!=null ? fmtMoney(m.pnlCalcTotal) : "—") + " · 净值时点尾差 0.02";
+  document.getElementById("kpiPending").textContent = fmtMoney(totPending);
+  const pendingCnt = list.filter(function(h){return (h.pendingAmount||0)>0;}).length;
+  const unv = (m.pendingUnverified||[]).length;
+  document.getElementById("kpiPendingSub").textContent = pendingCnt + " 只 · 不折算份额、不计盈亏" + (unv ? " · " + unv + " 只待核" : "");
+  document.getElementById("listHeadRight").textContent = isRt ? "实时估值涨跌" : "持仓收益率";
+  document.getElementById("headSub").textContent = "持仓总览 · 共 " + list.length + " 只 · 定投滚动口径 · " + (isRt ? "盘中估值（非官方净值）" : "已确认净值快照");
+}
+
+function subLine(h){
+  let t = "已确认份额 " + (h.shares!=null ? h.shares.toFixed(2) : "—");
+  if(h.freq && h.freq!=="—"){
+    t += " · " + h.freq + " " + h.per + " 元/期";
+    if(h.next && h.next!=="—") t += " · 下期 " + h.next;
+  } else {
+    t += " · " + (h.status==="暂停申购" ? "暂停申购 · 持有不动" : "已暂停定投 · 持有不动");
+  }
+  if((h.pendingAmount||0)>0){
+    const d = (h.pendingDates||[]).map(function(x){return x.slice(5);}).join("/");
+    t += " · 待确认在途 " + h.pendingPeriods + " 期" + (d ? "(" + d + ")" : "");
+    if(h.pendingNote) t += " · " + h.pendingNote;
+  }
+  const isRt = state.mode==="realtime";
+  if(isRt){
+    t += h.estNav!=null ? " · 估值 " + h.estNav.toFixed(4) + (h.estTime ? " (" + h.estTime.slice(11,16) + ")" : "") : " · 估值 —";
+    if(h.stale) t += " · 沿用旧值";
+  } else {
+    t += h.officialNav!=null ? " · 净值 " + h.officialNav.toFixed(4) + (h.officialDate ? " (" + h.officialDate.slice(5) + ")" : "") : " · 净值 —";
+  }
+  const pnl = h.appPnl!=null ? h.appPnl : (h.snapshotMv!=null && h.cost!=null ? h.snapshotMv-h.cost : null);
+  if(pnl!=null) t += " · 已确认收益 " + (pnl>0?"+":"") + fmtMoney(pnl);
+  return t;
+}
+
+function renderList(){
+  const box = document.getElementById("list");
+  const all = state.data ? state.data.holdings : [];
+  const isRt = state.mode==="realtime";
+  let rows = all.filter(function(h){
+    if(state.filter==="全部") return true;
+    if(state.filter==="在途") return (h.pendingAmount||0)>0;
+    return h.status===state.filter;
+  });
+  rows = rows.slice().sort(function(a,b){
+    const va = isRt ? a.estPct : a.snapshotPct;
+    const vb = isRt ? b.estPct : b.snapshotPct;
+    if(va==null && vb==null) return 0;
+    if(va==null) return 1;
+    if(vb==null) return -1;
+    return vb - va;
+  });
+  box.innerHTML = rows.map(function(h){
+    const mv = isRt ? h.estMv : h.snapshotMv;
+    const pct = isRt ? h.estPct : (h.appPct!=null ? h.appPct : h.snapshotPct);
+    const t = tone(pct);
+    const pend = h.pendingAmount||0;
+    return '<div class="row">'
+      + '<div class="bar ' + t + '"></div>'
+      + '<div class="main">'
+      +   '<div class="row-top">'
+      +     '<span class="name">' + esc(h.name) + '</span>'
+      +     '<span class="mv-wrap"><span class="mv num">' + fmtMoney(mv) + '</span>' + (isRt && mv!=null ? '<span class="est-flag">估</span>' : '')
+      +       (pend>0 ? '<span class="pending-pill num">待确认在途 ' + fmtMoney(pend) + '</span>' : '') + '</span>'
+      +   '</div>'
+      +   '<div class="row-mid">'
+      +     '<span class="code num">' + esc(h.code) + '</span>'
+      +     '<span class="ch">' + esc(h.channel) + '</span>'
+      +     '<span class="tag ' + tagClass(h.status) + '">' + esc(h.status) + '</span>'
+      +     (pend>0 ? '<span class="tag pending">待确认在途 ' + h.pendingPeriods + ' 期</span>' : '')
+      +     (h.pendingVerified===false ? '<span class="tag check">金额待核</span>' : '')
+      +   '</div>'
+      +   '<div class="row-bottom">'
+      +     '<span class="sub">' + esc(subLine(h)) + '</span>'
+      +     (pct==null ? '<span class="pct pending">—</span>' : '<span class="pct num ' + t + '">' + fmtPct(pct) + '</span>')
+      +   '</div>'
+      + '</div></div>';
+  }).join("");
+}
+
+function render(){
+  renderStatus(); renderIndex(); renderKpi(); renderList();
+  const on = state.autoRefresh;
+  document.getElementById("refreshDesc").textContent = on
+    ? "已开启 · 每 60 秒轮询快照与纳指直连行情；扣款按交易日自动计入在途，数据仅存本地"
+    : "已关闭 · 当前展示最后一次获取的数据，可点「手动刷新」更新";
+}
+
+let indexSeq = 0;
+function loadIndexDirect(){
+  const s = document.createElement("script");
+  s.charset = "GBK";
+  s.async = true;
+  s.src = "https://qt.gtimg.cn/q=usNDX&_=" + (++indexSeq) + "_" + Date.now();
+  let done = false;
+  const finish = function(){
+    if(done) return;
+    done = true;
+    clearTimeout(timer);
+    try{
+      const raw = window.v_usNDX;
+      if(raw){
+        const p = raw.split("~");
+        if(p.length>32){
+          state.indexOverride = {
+            name:"纳斯达克100", symbol:".NDX",
+            value:parseFloat(p[3]), change:parseFloat(p[31]), changePct:parseFloat(p[32]),
+            time:p[30], source:"腾讯财经"
+          };
+          renderIndex();
+        }
+      }
+    }catch(e){}
+    s.remove();
+  };
+  const timer = setTimeout(finish, 4000);
+  s.onload = finish;
+  s.onerror = finish;
+  document.head.appendChild(s);
+}
+
+async function loadData(){
+  try{
+    const r = await fetch("data.json?t=" + Date.now(), {cache:"no-store"});
+    if(!r.ok) throw new Error("HTTP " + r.status);
+    const d = await r.json();
+    if(!d || !Array.isArray(d.holdings) || d.holdings.length===0) throw new Error("empty");
+    state.data = d;
+    state.dataError = false;
+  }catch(e){
+    state.dataError = true;
+  }
+  render();
+}
+
+function refreshAll(){ loadData(); loadIndexDirect(); }
+
+document.getElementById("modeSeg").addEventListener("click", function(e){
+  const btn = e.target.closest("button");
+  if(!btn) return;
+  state.mode = btn.dataset.mode;
+  Array.prototype.forEach.call(this.querySelectorAll("button"),function(b){ b.classList.toggle("active", b===btn); });
+  render();
+});
+document.getElementById("chips").addEventListener("click", function(e){
+  const btn = e.target.closest("button");
+  if(!btn) return;
+  state.filter = btn.dataset.filter;
+  Array.prototype.forEach.call(this.querySelectorAll("button"),function(b){ b.classList.toggle("active", b===btn); });
+  renderList();
+});
+document.getElementById("refreshSwitch").addEventListener("change", function(){
+  state.autoRefresh = this.checked;
+  render();
+});
+document.getElementById("btnRefresh").addEventListener("click", refreshAll);
+
+(function(){
+  const all = state.data.holdings;
+  const chips = document.querySelectorAll("#chips button");
+  chips[0].textContent = "全部 " + all.length;
+  chips[1].textContent = "定投中 " + all.filter(function(h){return h.status==="定投中";}).length;
+  chips[2].textContent = "有在途 " + all.filter(function(h){return (h.pendingAmount||0)>0;}).length;
+  chips[3].textContent = "已暂停定投 " + all.filter(function(h){return h.status==="已暂停定投";}).length;
+  chips[4].textContent = "暂停申购 " + all.filter(function(h){return h.status==="暂停申购";}).length;
+})();
+
+async function sha256(s){
+  const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s));
+  return Array.from(new Uint8Array(b)).map(x=>x.toString(16).padStart(2,"0")).join("");
+}
+async function unlockIfNeeded(m){
+  const meta=(m&&m.meta)||{};
+  if(!meta.requirePasscode){ document.getElementById("lock").hidden=true; return true; }
+  const lock=document.getElementById("lock");
+  lock.hidden=false;
+  return new Promise(function(resolve){
+    const check=async function(){
+      try{
+        const ok=(await sha256(document.getElementById("passInput").value))===(meta.passcodeHash||"").toLowerCase();
+        if(ok){ lock.hidden=true; resolve(true); }
+        else{ document.getElementById("passErr").textContent="口令不正确，请重试"; }
+      }catch(e){
+        document.getElementById("passErr").textContent="当前环境不支持口令校验，请通过在线 HTTPS 链接打开";
+      }
+    };
+    document.getElementById("passBtn").onclick=check;
+    document.getElementById("passInput").onkeydown=function(e){ if(e.key==="Enter") check(); };
+  });
+}
+(async function init(){
+  const ok=await unlockIfNeeded(state.data);
+  if(!ok) return;
+  render(); refreshAll();
+  setInterval(function(){ if(state.autoRefresh) refreshAll(); }, 60000);
+})();
+</script>
+</body>
+</html>
