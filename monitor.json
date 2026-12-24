@@ -4,7 +4,7 @@
     "cumulativeInvested": 22050.0,
     "cumulativeConfirmedCost": 20828.0,
     "cumulativePending": 1222.0,
-    "updatedAt": "2026-12-24 19:17:44",
+    "updatedAt": "2026-12-24 19:23:05",
     "tradeDay": true,
     "todayIsInvestDay": true,
     "todayAmount": 611.0,
@@ -16,9 +16,42 @@
     "collectStatus": "ok",
     "frequencyNote": "交易日 9:20、14:00（北京时间）后台自动采集；非交易日自动跳过；页面 60 秒刷新仅重读快照",
     "snapshotLabel": "真实行情 · 2026-12-24",
-    "asOf": "2026-12-24 19:17:44"
+    "asOf": "2026-12-24 19:23:05"
   },
   "marketGroups": [
+    {
+      "title": "美股（QDII 可买）",
+      "items": [
+        {
+          "name": "纳斯达克100",
+          "code": "us.NDX",
+          "value": 27865.04,
+          "changePct": 1.22,
+          "quoteTime": "2026-12-23 17:15:59"
+        },
+        {
+          "name": "标普500",
+          "code": "us.INX",
+          "value": 7378.44,
+          "changePct": 0.82,
+          "quoteTime": "2026-12-23 16:31:24"
+        },
+        {
+          "name": "道琼斯",
+          "code": "us.DJI",
+          "value": 50106.46,
+          "changePct": 0.65,
+          "quoteTime": "2026-12-23 16:35:03"
+        },
+        {
+          "name": "纳斯达克中国金龙",
+          "code": "us.HXC",
+          "value": 5490.88,
+          "changePct": -0.02,
+          "quoteTime": "2026-12-23 17:15:59"
+        }
+      ]
+    },
     {
       "title": "A股宽基",
       "items": [
@@ -257,36 +290,8 @@
       ]
     },
     {
-      "title": "海外市场（QDII 可买）",
+      "title": "全球其他市场（QDII 可买）",
       "items": [
-        {
-          "name": "纳斯达克100",
-          "code": "us.NDX",
-          "value": 27865.04,
-          "changePct": 1.22,
-          "quoteTime": "2026-12-23 17:15:59"
-        },
-        {
-          "name": "标普500",
-          "code": "us.INX",
-          "value": 7378.44,
-          "changePct": 0.82,
-          "quoteTime": "2026-12-23 16:31:24"
-        },
-        {
-          "name": "道琼斯",
-          "code": "us.DJI",
-          "value": 50106.46,
-          "changePct": 0.65,
-          "quoteTime": "2026-12-23 16:35:03"
-        },
-        {
-          "name": "纳斯达克中国金龙",
-          "code": "us.HXC",
-          "value": 5490.88,
-          "changePct": -0.02,
-          "quoteTime": "2026-12-23 17:15:59"
-        },
         {
           "name": "日经225",
           "code": "znb_NKY",
@@ -304,16 +309,16 @@
         {
           "name": "法国CAC40",
           "code": "znb_CAC",
-          "value": 8383.27,
-          "changePct": 0.33,
-          "quoteTime": "2026-12-24 19:16:46"
+          "value": 8382.11,
+          "changePct": 0.32,
+          "quoteTime": "2026-12-24 19:21:45"
         },
         {
           "name": "英国富时100",
           "code": "znb_FTSE",
-          "value": 10943.99,
-          "changePct": 0.34,
-          "quoteTime": "2026-12-24 19:17:00"
+          "value": 10945.17,
+          "changePct": 0.35,
+          "quoteTime": "2026-12-24 19:22:00"
         },
         {
           "name": "越南VN30",
@@ -356,25 +361,25 @@
         {
           "name": "纽约黄金",
           "code": "hf_GC",
-          "value": 3663.52,
-          "changePct": 1.24,
-          "quoteTime": "2026-12-24 19:17:32",
+          "value": 3662.31,
+          "changePct": 1.21,
+          "quoteTime": "2026-12-24 19:22:58",
           "unit": "美元/盎司"
         },
         {
           "name": "纽约白银",
           "code": "hf_SI",
           "value": 42.66,
-          "changePct": 2.05,
-          "quoteTime": "2026-12-24 19:17:25",
+          "changePct": 2.04,
+          "quoteTime": "2026-12-24 19:22:40",
           "unit": "美元/盎司"
         },
         {
           "name": "NYMEX原油",
           "code": "hf_CL",
-          "value": 81.2,
-          "changePct": -0.11,
-          "quoteTime": "2026-12-24 19:17:36",
+          "value": 81.27,
+          "changePct": -0.02,
+          "quoteTime": "2026-12-24 19:23:05",
           "unit": "美元/桶"
         }
       ]
@@ -1089,7 +1094,7 @@
   },
   "log": [
     {
-      "time": "2026-12-24 19:17:44",
+      "time": "2026-12-24 19:23:05",
       "level": "INFO",
       "msg": "公开行情采集完成：大盘 46 项 / 观察池 32 只 / 模拟仓 6 只"
     }

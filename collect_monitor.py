@@ -184,6 +184,10 @@ def fetch_sina_hf(symbols):
 
 # 腾讯行情分组配置：(代码, 名称, 是否补「较上月」)
 MARKET_GROUPS = [
+    ("美股（QDII 可买）", [
+        ("us.NDX", "纳斯达克100", True), ("us.INX", "标普500", True),
+        ("us.DJI", "道琼斯", True), ("us.HXC", "纳斯达克中国金龙", True),
+    ]),
     ("A股宽基", [
         ("sh000001", "上证指数", True), ("sz399001", "深证成指", True),
         ("sz399006", "创业板指", True), ("sh000688", "科创50", True),
@@ -208,10 +212,7 @@ MARKET_GROUPS = [
         ("hkHSI", "恒生指数", True), ("hkHSTECH", "恒生科技", True),
         ("hkHSCEI", "恒生国企指数", True),
     ]),
-    ("海外市场（QDII 可买）", [
-        ("us.NDX", "纳斯达克100", True), ("us.INX", "标普500", True),
-        ("us.DJI", "道琼斯", True), ("us.HXC", "纳斯达克中国金龙", True),
-    ]),
+    ("全球其他市场（QDII 可买）", []),
 ]
 
 SINA_ZNB = [("日经225", "znb_NKY"), ("德国DAX40", "znb_DAX"), ("法国CAC40", "znb_CAC"),
@@ -256,7 +257,7 @@ def fetch_market_groups():
     out_groups = []
     for title, items in MARKET_GROUPS:
         arr = [x for x in (build(c, n, m) for c, n, m in items) if x]
-        if title.startswith("海外"):
+        if title.startswith("全球"):
             for name, sym in SINA_ZNB:
                 it = build(sym, name, False, src=znb)
                 if it:
