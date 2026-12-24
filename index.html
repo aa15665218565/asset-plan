@@ -259,6 +259,7 @@
     <span class="sort-label">排序</span>
     <button data-sort="yield" class="active">持仓收益率</button>
     <button data-sort="amount">持仓总额</button>
+    <button data-sort="pnl">收益金额</button>
     <button data-sort="investing">在投优先</button>
   </div>
 
@@ -421,9 +422,11 @@ function renderList(){
     return h.status===state.filter;
   });
   const mvOf = function(h){ const v = isRt ? h.estMv : h.snapshotMv; return v!=null ? v : (h.snapshotMv||0); };
+  const pnlOf = function(h){ return h.appPnl!=null ? h.appPnl : (h.snapshotMv!=null && h.cost!=null ? h.snapshotMv-h.cost : -Infinity); };
   const pctOf = function(h){ return isRt ? h.estPct : h.snapshotPct; };
   rows = rows.slice().sort(function(a,b){
     if(state.sort==="amount") return mvOf(b) - mvOf(a);
+    if(state.sort==="pnl") return pnlOf(b) - pnlOf(a);
     if(state.sort==="investing"){
       const ia = a.status==="定投中" ? 1 : 0;
       const ib = b.status==="定投中" ? 1 : 0;
