@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#0c0f13">
+<title>基金配置维护 · 手机端</title>
+<style>
+:root{--bg:#0c0f13;--card:#141920;--line:#232b36;--txt:#e8edf3;--sub:#8e9aab;--red:#f26064;--green:#2fb97a;--amber:#f0b429;--blue:#4f9cf9}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--txt);font:14px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;padding-bottom:90px}
+.wrap{max-width:620px;margin:0 auto;padding:0 14px}
+header{padding:16px 0 10px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+h1{font-size:19px;margin:0;font-weight:700}
+.nav a{color:var(--blue);text-decoration:none;font-size:12px;margin-left:10px}
+.tip{background:#18202a;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:12px;color:var(--sub);margin:6px 0 12px}
+.tip b{color:var(--txt)}
+.bar{display:flex;gap:8px;margin-bottom:10px}
+input,select,textarea{background:#0f141b;color:var(--txt);border:1px solid var(--line);border-radius:9px;padding:10px 11px;font-size:14px;width:100%;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--blue)}
+button{border:0;border-radius:9px;padding:10px 14px;font-size:14px;font-weight:600;cursor:pointer;color:#fff;background:#243043}
+button.primary{background:var(--blue)}
+button.danger{background:#8c2f34}
+button.ghost{background:transparent;color:var(--sub);border:1px solid var(--line)}
+.btn-add{white-space:nowrap;background:var(--green);color:#062015}
+.card{background:var(--card);border:1px solid var(--line);border-radius:11px;padding:11px 12px;margin-bottom:8px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.name{font-weight:600;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.code{font:12px ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--sub)}
+.meta{font-size:12px;color:var(--sub);margin-top:4px}
+.pill{font-size:11px;padding:2px 7px;border-radius:99px;white-space:nowrap}
+.pill.on{background:#143a2a;color:var(--green)}
+.pill.off{background:#3a2224;color:var(--red)}
+.pill.pause{background:#3a2f1a;color:var(--amber)}
+.num{font-variant-numeric:tabular-nums}
+#lock{position:fixed;inset:0;background:rgba(8,11,15,.97);z-index:99;display:flex;align-items:center;justify-content:center;padding:22px}
+#lock[hidden]{display:none}
+.lockbox{width:100%;max-width:340px;text-align:center}
+.lockbox h2{font-size:20px;margin:0 0 6px}
+.lockbox p{color:var(--sub);font-size:12px;margin:0 0 18px}
+.err{color:var(--red);font-size:12px;min-height:18px;margin-top:8px}
+#modal{position:fixed;inset:0;background:rgba(0,0,0,.72);z-index:50;display:none;align-items:flex-end;justify-content:center}
+#modal.show{display:flex}
+.sheet{background:var(--card);width:100%;max-width:620px;max-height:92vh;overflow:auto;border-radius:16px 16px 0 0;padding:16px 14px 20px;border-top:1px solid var(--line)}
+.sheet h3{margin:0 0 12px;font-size:16px}
+.f{margin-bottom:10px}
+.f label{display:block;font-size:12px;color:var(--sub);margin-bottom:4px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.acts{display:flex;gap:8px;margin-top:14px}
+.acts button{flex:1}
+.footer{position:fixed;bottom:0;left:0;right:0;background:#10151c;border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom));z-index:20}
+.footer .wrap{display:flex;gap:8px}
+.footer button{flex:1}
+#status{font-size:12px;margin:10px 0;color:var(--sub);white-space:pre-wrap;word-break:break-all}
+#jsonBox{display:none;margin-top:10px}
+textarea{font:11px/1.4 ui-monospace,Menlo,monospace;height:170px}
+.toast{position:fixed;top:14px;left:50%;transform:translateX(-50%);background:#1d2a38;border:1px solid var(--blue);color:var(--txt);padding:9px 14px;border-radius:9px;font-size:13px;z-index:120;display:none;max-width:90vw;text-align:center}
+</style>
+</head>
+<body>
+<div id="lock">
+  <div class="lockbox">
+    <h2>基金配置维护</h2>
+    <p>请输入看板访问口令</p>
+    <input type="password" id="passInput" placeholder="访问口令" autocomplete="off">
+    <button class="primary" id="passBtn" style="width:100%;margin-top:10px">解锁</button>
+    <div class="err" id="passErr"></div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<div class="wrap">
+  <header>
+    <h1>基金配置维护</h1>
+    <div class="nav"><a href="./">主仓看板</a><a href="monitor.html">监控看板</a></div>
+  </header>
+  <div class="tip">
+    <b>手机端维护流程：</b>新增基金 / 停购 / 改定投额度 / 改成本与在途 → 点底部「提交到 GitHub」→ 下一个交易日 <b>9:20 / 14:00</b> 自动生效（也可在 Actions 手动运行立即更新）。<br>
+    <b>成本口径：</b>取交易记录已确认本金，程序不会按单价×份额或市值反算；在途本金单列，不计入成本与盈亏。
+  </div>
+  <div class="bar">
+    <input id="q" placeholder="搜索代码 / 名称">
+    <button class="btn-add" id="addBtn">＋ 新增</button>
+  </div>
+  <div id="list"></div>
+  <div class="tip">
+    <b>提交方式二（不用 PAT）：</b>点「查看/复制 JSON」后，用手机 GitHub App 打开 <code>asset-plan/funds_config.json</code> → 编辑 → 全选粘贴 → Commit。
+  </div>
+  <div id="status"></div>
+  <div id="jsonBox"><textarea id="jsonText" readonly></textarea></div>
+</div>
+
+<div class="footer"><div class="wrap">
+  <button class="ghost" id="copyBtn">查看/复制 JSON</button>
+  <button class="primary" id="commitBtn">提交到 GitHub</button>
+</div></div>
+
+<div id="modal"><div class="sheet">
+  <h3 id="mTitle">编辑基金</h3>
+  <div class="grid2">
+    <div class="f"><label>基金代码</label><input id="f_code" placeholder="6位代码"></div>
+    <div class="f"><label>份额类别</label><input id="f_cls" placeholder="A/C/D/F/I"></div>
+  </div>
+  <div class="f"><label>基金名称</label><input id="f_name"></div>
+  <div class="grid2">
+    <div class="f"><label>渠道</label><select id="f_channel"><option>支付宝</option><option>广发直销</option><option>南方直销</option><option>其他</option></select></div>
+    <div class="f"><label>状态</label><select id="f_status"><option>定投中</option><option>已暂停定投</option><option>暂停申购</option></select></div>
+  </div>
+  <div class="grid2">
+    <div class="f"><label>定投频率</label><select id="f_freq"><option>每日</option><option>每月</option><option>无</option></select></div>
+    <div class="f"><label>每期金额（元）</label><input id="f_per" type="number" step="0.01" inputmode="decimal"></div>
+  </div>
+  <div class="grid2">
+    <div class="f"><label>每月扣款日（仅每月）</label><input id="f_day" type="number" min="1" max="28" inputmode="numeric"></div>
+    <div class="f"><label>确认时效</label><select id="f_confirmT"><option>T+1</option><option>T+2</option><option>T+3</option></select></div>
+  </div>
+  <div class="grid2">
+    <div class="f"><label>已确认份额</label><input id="f_shares" type="number" step="0.01" inputmode="decimal"></div>
+    <div class="f"><label>已确认成本（元）</label><input id="f_cost" type="number" step="0.01" inputmode="decimal"></div>
+  </div>
+  <div class="grid2">
+    <div class="f"><label>当前市值含在途（元）</label><input id="f_mv" type="number" step="0.01" inputmode="decimal"></div>
+    <div class="f"><label>待确认在途（元）</label><input id="f_pending" type="number" step="0.01" inputmode="decimal"></div>
+  </div>
+  <div class="grid2">
+    <div class="f"><label>在途笔数</label><input id="f_pperiods" type="number" step="1" inputmode="numeric"></div>
+    <div class="f"><label>APP页面盈亏（元，可空）</label><input id="f_appPnl" type="number" step="0.01" inputmode="decimal"></div>
+  </div>
+  <div class="f"><label>备注（停购原因/在途说明等）</label><input id="f_note"></div>
+  <div class="acts">
+    <button class="danger" id="delBtn" style="display:none">删除</button>
+    <button class="ghost" id="cancelBtn">取消</button>
+    <button class="primary" id="saveBtn">保存修改</button>
+  </div>
+</div></div>
+
+<script>
+const REPO="aa15665218565/asset-plan", FILE="funds_config.json", HASH="2d11c033b01316fd27b7140491b785369fba93edc35a60b906c49c7b3ea76b4e";
+let cfg=null, editing=null;
+function $(id){return document.getElementById(id);}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function toast(s){const t=$("toast");t.textContent=s;t.style.display="block";setTimeout(()=>t.style.display="none",2800);}
+async function sha256(s){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s));return Array.from(new Uint8Array(b)).map(x=>x.toString(16).padStart(2,"0")).join("");}
+async function loadCfg(){
+  const r=await fetch(FILE+"?t="+Date.now(),{cache:"no-store"});
+  if(!r.ok) throw new Error("配置文件读取失败 HTTP "+r.status);
+  cfg=await r.json();
+  render();
+}
+function statusClass(s){return s==="定投中"?"on":(s==="暂停申购"?"pause":"off");}
+function render(){
+  const q=$("q").value.trim().toLowerCase();
+  const arr=(cfg.funds||[]).filter(f=>!q||f.code.includes(q)||(f.name||"").toLowerCase().includes(q));
+  $("list").innerHTML=arr.map(f=>{
+    const plan=f.status==="定投中"?(f.freq==="每月"?"每月"+f.deductDay+"日 ":"每交易日 ")+"¥"+(f.per||0):"不加仓";
+    return '<div class="card" data-code="'+esc(f.code)+'">'
+      +'<div class="row"><div class="name">'+esc(f.name||"(未命名)")+'</div><span class="pill '+statusClass(f.status)+'">'+esc(f.status)+'</span></div>'
+      +'<div class="meta"><span class="code num">'+esc(f.code)+'</span> · '+esc(f.channel||"")+' · '+esc(f.cls||"")+' · '+esc(f.confirmT||"")+'</div>'
+      +'<div class="meta num">'+esc(plan)+' · 成本 ¥'+Number(f.cost||0).toFixed(2)+' · 份额 '+Number(f.shares||0).toFixed(2)+' · 在途 ¥'+Number(f.pendingAmount||0).toFixed(2)+'</div>'
+      +(f.pendingNote?'<div class="meta">'+esc(f.pendingNote)+'</div>':'')+'</div>';
+  }).join("")||'<div class="tip">没有匹配的基金</div>';
+  document.querySelectorAll("#list .card").forEach(el=>el.onclick=()=>openEdit(el.dataset.code));
+}
+function num(id,v){$(id).value=(v===null||v===undefined||v==="")?"":v;}
+function openEdit(code){
+  const f=cfg.funds.find(x=>x.code===code)||{};
+  editing=code;
+  $("mTitle").textContent=code?("编辑 "+code):"新增基金";
+  $("f_code").value=f.code||""; $("f_code").disabled=!!code;
+  $("f_cls").value=f.cls||""; $("f_name").value=f.name||"";
+  $("f_channel").value=f.channel||"支付宝"; $("f_status").value=f.status||"定投中";
+  $("f_freq").value=f.freq||"每日"; num("f_per",f.per); num("f_day",f.deductDay);
+  $("f_confirmT").value=f.confirmT||"T+2";
+  num("f_shares",f.shares); num("f_cost",f.cost); num("f_mv",f.snapshotMv);
+  num("f_pending",f.pendingAmount); num("f_pperiods",f.pendingPeriods); num("f_appPnl",f.appPnl);
+  $("f_note").value=f.pendingNote||"";
+  $("delBtn").style.display=code?"block":"none";
+  $("modal").classList.add("show");
+}
+function val(id){return $(id).value.trim();}
+function fnum(id){const s=val(id);return s===""?null:Number(s);}
+function saveEdit(){
+  const code=val("f_code");
+  if(!/^\d{6}$/.test(code)){toast("基金代码须为 6 位数字");return;}
+  if(!val("f_name")){toast("请填写基金名称");return;}
+  const status=val("f_status"), freq=val("f_freq"), per=fnum("f_per")||0;
+  const item={
+    code, name:val("f_name"), channel:val("f_channel"), cls:val("f_cls"),
+    userPct: cfg.funds.find(x=>x.code===code)?.userPct||0,
+    status, freq, per,
+    deductRule: status!=="定投中"||!per?"none":(freq==="每日"?"tradeDay":"monthly"),
+    deductDay: freq==="每月"?fnum("f_day"):null,
+    confirmT:val("f_confirmT"),
+    shares:fnum("f_shares")||0, cost:fnum("f_cost")||0,
+    snapshotMv:fnum("f_mv")||0, pendingAmount:fnum("f_pending")||0,
+    pendingPeriods:Math.round(fnum("f_pperiods")||0),
+    pendingNote:val("f_note"), appPnl:fnum("f_appPnl")
+  };
+  const old=cfg.funds.find(x=>x.code===code);
+  if(old) Object.assign(old,item); else cfg.funds.push(item);
+  cfg.updatedAt=new Date().toISOString().slice(0,19).replace("T"," ");
+  $("modal").classList.remove("show"); render();
+  toast((old?"已修改 ":"已新增 ")+code+"，记得点底部「提交到 GitHub」");
+}
+function delFund(){
+  if(!editing) return;
+  if(!confirm("确认从配置中移除 "+editing+"？")) return;
+  cfg.funds=cfg.funds.filter(x=>x.code!==editing);
+  cfg.updatedAt=new Date().toISOString().slice(0,19).replace("T"," ");
+  $("modal").classList.remove("show"); render(); toast("已移除 "+editing+"，提交后生效");
+}
+function jsonText(){return JSON.stringify(cfg,null,2);}
+async function commit(){
+  const token=sessionStorage.getItem("gh_pat")||"";
+  const pat=prompt("请输入 GitHub PAT（需勾选 repo 权限；仅保存在本次浏览器会话，不写入仓库）\n留空则取消：",token);
+  if(pat===null) return;
+  if(!pat){sessionStorage.removeItem("gh_pat");toast("未填 PAT，可用「查看/复制 JSON」手动提交");return;}
+  sessionStorage.setItem("gh_pat",pat);
+  $("status").textContent="正在提交 "+FILE+" ...";
+  try{
+    const h={"Authorization":"Bearer "+pat,"Accept":"application/vnd.github+json","Content-Type":"application/json"};
+    const r0=await fetch("https://api.github.com/repos/"+REPO+"/contents/"+FILE,{headers:h});
+    const j0=await r0.json();
+    if(!r0.ok) throw new Error(j0.message||"读取文件失败");
+    const body={message:"config: 手机端更新基金配置",content:btoa(unescape(encodeURIComponent(jsonText()))),branch:"main",sha:j0.sha};
+    const r1=await fetch("https://api.github.com/repos/"+REPO+"/contents/"+FILE,{method:"PUT",headers:h,body:JSON.stringify(body)});
+    const j1=await r1.json();
+    if(!r1.ok) throw new Error(j1.message||"提交失败");
+    $("status").textContent="✅ 已提交！"+cfg.updatedAt+" · 共 "+cfg.funds.length+" 只。\n下一个交易日 9:20 / 14:00 自动生效；想立刻生效可去仓库 Actions 手动运行「交易日自动采集与页面更新」。";
+    toast("提交成功");
+  }catch(e){$("status").textContent="❌ 提交失败："+e.message+"\n可改用「查看/复制 JSON」在 GitHub App 手动粘贴。";}
+}
+(async function init(){
+  let ok=false;
+  try{
+    const r=await fetch("data.json?t="+Date.now(),{cache:"no-store"});
+    const d=await r.json();
+    const hash=(d.meta&&d.meta.passcodeHash||HASH).toLowerCase();
+    ok=(await sha256($("passInput").value))===hash;
+  }catch(e){ ok=(await sha256($("passInput").value))===HASH; }
+  if(!ok){
+    $("passErr").textContent="口令不正确或环境不支持校验，请通过在线 HTTPS 链接打开";
+    const check=async()=>{
+      try{
+        const r=await fetch("data.json?t="+Date.now(),{cache:"no-store"});
+        const d=await r.json();
+        const hash=(d.meta&&d.meta.passcodeHash||HASH).toLowerCase();
+        if((await sha256($("passInput").value))===hash){$("lock").hidden=true;await loadCfg();}
+        else $("passErr").textContent="口令不正确，请重试";
+      }catch(e){$("passErr").textContent="网络异常，请刷新重试";}
+    };
+    $("passBtn").onclick=check;
+    $("passInput").onkeydown=e=>{if(e.key==="Enter")check();};
+    return;
+  }
+  $("lock").hidden=true; await loadCfg();
+})();
+$("q").oninput=render;
+$("addBtn").onclick=()=>openEdit(null);
+$("saveBtn").onclick=saveEdit;
+$("delBtn").onclick=delFund;
+$("cancelBtn").onclick=()=>$("modal").classList.remove("show");
+$("commitBtn").onclick=commit;
+$("copyBtn").onclick=()=>{
+  $("jsonBox").style.display="block"; $("jsonText").value=jsonText();
+  $("jsonText").select();
+  if(navigator.clipboard) navigator.clipboard.writeText(jsonText()).then(()=>toast("JSON 已复制，可粘贴到 GitHub 编辑")).catch(()=>toast("已展开 JSON，请长按复制"));
+  else toast("已展开 JSON，请长按复制");
+};
+</script>
+</body>
+</html>
