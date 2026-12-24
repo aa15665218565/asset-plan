@@ -1,6 +1,6 @@
 {
   "meta": {
-    "asOf": "2026-12-24 16:32:10",
+    "asOf": "2026-12-24 16:22:25",
     "quoteDate": "2026-12-24",
     "source": "新浪财经基金盘中估值(fu_) + 腾讯财经指数与官方净值(qt.gtimg.cn)",
     "caliber": "已确认市值 = 当前市值 − 待确认在途；在途本金不折算份额、不计入盈亏；成本按表内现值手工维护，不自动反算；实时=已确认市值×盘中估值涨跌幅（非官方实时净值）",
@@ -17,7 +17,7 @@
     "pnlDiffNote": "021778 成本按交易记录已确认本金 400.00；APP 收益 -2.75 与算术 -2.73 差 0.02 为净值时点尾差",
     "pendingUnverified": [],
     "requirePasscode": true,
-    "passcodeHash": "2d11c033b01316fd27b7140491b785369fba93edc35a60b906c49c7b3ea76b4e",
+    "passcodeHash": "92925488b28ab12584ac8fcaa8a27a0f497b2c62940c8f4fbc8ef19ebc87c43e",
     "status": "ok",
     "warnings": [],
     "staleCount": 0,
