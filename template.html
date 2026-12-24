@@ -137,8 +137,12 @@
   .tag.pending{color:var(--amber);background:rgba(232,179,75,.12);}
   .tag.check{color:var(--up);background:rgba(242,96,100,.12);}
   .row-bottom{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:8px;}
-  .sub{font-size:14px;color:var(--muted);min-width:0;line-height:1.4;}
-  .pct{font-size:16px;font-weight:700;flex:none;}
+  .sub{font-size:14px;color:var(--muted);min-width:0;line-height:1.4;flex:1;}
+  .pnl-amt{font-size:15px;font-weight:700;flex:none;white-space:nowrap;}
+  .pnl-amt.up{color:var(--up);}
+  .pnl-amt.down{color:var(--down);}
+  .pnl-amt.flat{color:var(--flat);}
+  .pct{font-size:16px;font-weight:700;flex:none;min-width:64px;text-align:right;}
   .pct.up{color:var(--up);}
   .pct.down{color:var(--down);}
   .pct.flat{color:var(--flat);}
@@ -404,8 +408,6 @@ function subLine(h){
   } else {
     t += h.officialNav!=null ? " · 净值 " + h.officialNav.toFixed(4) + (h.officialDate ? " (" + h.officialDate.slice(5) + ")" : "") : " · 净值 —";
   }
-  const pnl = h.appPnl!=null ? h.appPnl : (h.snapshotMv!=null && h.cost!=null ? h.snapshotMv-h.cost : null);
-  if(pnl!=null) t += " · 已确认收益 " + (pnl>0?"+":"") + fmtMoney(pnl);
   return t;
 }
 
@@ -438,6 +440,8 @@ function renderList(){
     const mv = isRt ? h.estMv : h.snapshotMv;
     const pct = isRt ? h.estPct : (h.appPct!=null ? h.appPct : h.snapshotPct);
     const t = tone(pct);
+    const pnl = h.appPnl!=null ? h.appPnl : (h.snapshotMv!=null && h.cost!=null ? h.snapshotMv-h.cost : null);
+    const pt = tone(pnl);
     const pend = h.pendingAmount||0;
     return '<div class="row">'
       + '<div class="bar ' + t + '"></div>'
@@ -456,6 +460,7 @@ function renderList(){
       +   '</div>'
       +   '<div class="row-bottom">'
       +     '<span class="sub">' + esc(subLine(h)) + '</span>'
+      +     (pnl==null ? '' : '<span class="pnl-amt num ' + pt + '">' + (pnl>0?"+":(pnl<0?"-":"")) + fmtMoney(Math.abs(pnl)) + '</span>')
       +     (pct==null ? '<span class="pct pending">—</span>' : '<span class="pct num ' + t + '">' + fmtPct(pct) + '</span>')
       +   '</div>'
       + '</div></div>';
