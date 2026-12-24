@@ -6,16 +6,16 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="定投看板">
-<meta name="theme-color" content="#3a312a">
+<meta name="theme-color" content="#e8dccb">
 <title>QDII + 红利基金定投监控看板</title>
 <style>
 :root{
-  --bg:#3a312a; --card:#463b32; --card2:#52453a; --head:#6a523c; --head2:#5b4836;
-  --line:#5f5145; --txt:#f7efe4; --sub:#d6c5b3; --dim:#ad9b89;
-  --green:#93c896; --red:#ff8577; --blue:#ecc36e; --orange:#f4a96b;
-  --pill-g-bg:#3d5841; --pill-g-fg:#b6dfb9; --pill-g-bd:#55795a;
-  --pill-b-bg:#5e4a2b; --pill-b-fg:#f7dd9e; --pill-b-bd:#86693b;
-  --pill-o-bg:#633e2b; --pill-o-fg:#f8c197; --pill-o-bd:#8c583c;
+  --bg:#e8dccb; --card:#fbf5ea; --card2:#f4e9d8; --head:#d3ac78; --head2:#ddbb8c;
+  --line:#dccab2; --txt:#3a2e24; --sub:#6d5b4a; --dim:#8d7a66;
+  --green:#4f8a5e; --red:#c4453d; --blue:#b07a1f; --orange:#c26a2a;
+  --pill-g-bg:#e3efdf; --pill-g-fg:#3c6b47; --pill-g-bd:#b9d4bb;
+  --pill-b-bg:#f8ecc9; --pill-b-fg:#8a6415; --pill-b-bd:#e2c98a;
+  --pill-o-bg:#fae3d0; --pill-o-fg:#9a4f1e; --pill-o-bd:#e8bf9a;
 }
 *{box-sizing:border-box}
 html,body{margin:0;padding:0;background:var(--bg);color:var(--txt);
@@ -23,15 +23,15 @@ html,body{margin:0;padding:0;background:var(--bg);color:var(--txt);
   font-size:14px;line-height:1.45;-webkit-text-size-adjust:100%}
 body{padding-bottom:calc(28px + env(safe-area-inset-bottom))}
 .wrap{max-width:760px;margin:0 auto;padding:0 12px}
-header{padding:calc(18px + env(safe-area-inset-top)) 12px 12px;background:linear-gradient(180deg,#5a4736,#3a312a)}
+header{padding:calc(18px + env(safe-area-inset-top)) 12px 12px;background:linear-gradient(180deg,#dcb98a,#e8dccb)}
 h1{margin:0;font-size:19px;font-weight:700;letter-spacing:.2px}
 .sub{color:var(--sub);font-size:12px;margin-top:4px}
-.banner{background:#5e3a28;border:1px solid #8c583c;color:#f8c197;border-radius:8px;
+.banner{background:#fbe6d4;border:1px solid #e0b48c;color:#8a4a1e;border-radius:8px;
   padding:8px 10px;font-size:12px;margin:8px 0 12px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:10px;margin-bottom:12px;overflow:hidden}
 .card-h{display:flex;align-items:center;justify-content:space-between;gap:8px;
   background:var(--head);padding:10px 12px;font-weight:700;font-size:14px}
-.card-h .meta{font-size:11px;font-weight:400;color:#e6d4bf}
+.card-h .meta{font-size:11px;font-weight:400;color:#5c4530}
 .card-b{padding:10px 12px}
 .sec-title{font-size:15px;font-weight:700;margin:16px 2px 8px;padding-left:8px;border-left:3px solid var(--blue)}
 .legend{display:flex;flex-wrap:wrap;gap:6px 10px;font-size:11px;color:var(--sub);padding:8px 12px;background:var(--card2);border-bottom:1px solid var(--line)}
@@ -49,9 +49,9 @@ h1{margin:0;font-size:19px;font-weight:700;letter-spacing:.2px}
 .up{color:var(--red)} .down{color:var(--green)}
 .tbl-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
 table{border-collapse:collapse;width:100%;min-width:640px;font-size:12px}
-th{background:var(--head2);color:#f8ecdc;font-weight:600;text-align:left;
+th{background:var(--head2);color:#4a3524;font-weight:600;text-align:left;
   padding:8px 7px;white-space:nowrap;border-bottom:1px solid var(--line)}
-td{padding:8px 7px;border-bottom:1px solid #55483d;vertical-align:middle}
+td{padding:8px 7px;border-bottom:1px solid #eadfcd;vertical-align:middle}
 tr:last-child td{border-bottom:none}
 .fname{font-weight:600;white-space:nowrap}
 .fcode{color:var(--dim);font-size:10px;margin-left:4px;font-weight:400}
@@ -60,37 +60,37 @@ tr:last-child td{border-bottom:none}
 .pill.g{background:var(--pill-g-bg);color:var(--pill-g-fg);border-color:var(--pill-g-bd)}
 .pill.b{background:var(--pill-b-bg);color:var(--pill-b-fg);border-color:var(--pill-b-bd)}
 .pill.o{background:var(--pill-o-bg);color:var(--pill-o-fg);border-color:var(--pill-o-bd)}
-.pill.muted{background:#57493e;color:var(--dim);border-color:#6d5d4f}
+.pill.muted{background:#ece0cf;color:var(--dim);border-color:#d8c6ac}
 .manual{font-size:10px;color:var(--orange);white-space:nowrap}
-.total-row{background:var(--head);font-weight:700;color:#fff6ea}
+.total-row{background:var(--head);font-weight:700;color:#3a2a1c}
 .total-row td{padding:9px 7px;border-bottom:none}
 .group-note{padding:6px 12px;font-size:11px;color:var(--dim);background:var(--card2)}
 .plan-head{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 12px;
   background:var(--card2);border-bottom:1px solid var(--line)}
 .plan-head .amt{font-size:18px;font-weight:700;color:var(--orange);white-space:nowrap}
 .plan-rule{font-size:12px;color:var(--sub);padding:8px 12px;border-bottom:1px solid var(--line)}
-.plan-item{padding:8px 12px;border-bottom:1px solid #55483d;font-size:12px}
+.plan-item{padding:8px 12px;border-bottom:1px solid #eadfcd;font-size:12px}
 .plan-item .l{display:flex;justify-content:space-between;gap:8px;font-weight:600}
 .plan-item .d{color:var(--sub);font-size:11px;margin-top:3px}
-.plan-foot{padding:9px 12px;font-size:12px;color:#e6d4bf;background:#4a3e34}
-.log{font-size:11px;color:var(--sub);padding:6px 12px;border-bottom:1px solid #3a2f27;display:flex;gap:8px}
+.plan-foot{padding:9px 12px;font-size:12px;color:#5c4530;background:#f0e3ce}
+.log{font-size:11px;color:var(--sub);padding:6px 12px;border-bottom:1px solid #eadfcd;display:flex;gap:8px}
 .log:last-child{border-bottom:none}
 .log .lv{font-weight:700;min-width:40px}
-.notice{font-size:12px;color:var(--sub);padding:8px 12px;border-bottom:1px solid #3a2f27}
+.notice{font-size:12px;color:var(--sub);padding:8px 12px;border-bottom:1px solid #eadfcd}
 .notice:last-child{border-bottom:none}
 .notice::before{content:"• ";color:var(--orange)}
 footer{font-size:11px;color:var(--dim);padding:14px 12px 6px;text-align:center;line-height:1.6}
 .btnrow{display:flex;gap:8px;padding:8px 12px;background:var(--card2);border-top:1px solid var(--line)}
-button{background:#6a523c;color:#f7efe4;border:1px solid #8f7050;border-radius:7px;
+button{background:#b8894f;color:#fff8ec;border:1px solid #a97c45;border-radius:7px;
   padding:7px 12px;font-size:12px;cursor:pointer;flex:1}
-button:active{background:#4f3e2f}
+button:active{background:#a67a45}
 #lock{position:fixed;inset:0;background:var(--bg);display:flex;align-items:center;justify-content:center;z-index:99;padding:20px}
 #lock .box{width:100%;max-width:320px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px}
 #lock input{width:100%;padding:10px;border-radius:7px;border:1px solid var(--line);
-  background:#463b32;color:var(--txt);font-size:15px;margin:10px 0}
+  background:#fffdf8;color:var(--txt);font-size:15px;margin:10px 0}
 #lock .err{color:var(--red);font-size:12px;min-height:18px}
 .tools{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:6px 12px;background:var(--card2);border-bottom:1px solid var(--line);font-size:11px;color:var(--sub)}
-.chip{display:inline-block;padding:2px 7px;border-radius:5px;background:#5e4a2b;color:#f7dd9e;font-size:11px}
+.chip{display:inline-block;padding:2px 7px;border-radius:5px;background:#f8ecc9;color:#8a6415;font-size:11px}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -111,8 +111,8 @@ button:active{background:#4f3e2f}
   <header>
     <div class="wrap">
       <h1>QDII + 红利基金定投监控看板</h1>
-      <div class="sub">个人自用 · 深色手机版 · 数据仅供人工复核</div>
-      <div class="sub" style="margin-top:6px"><a href="./" style="color:#e0b75e;text-decoration:none">主仓看板</a> · <a href="admin.html" style="color:#e0b75e;text-decoration:none">手机端配置维护</a></div>
+      <div class="sub">个人自用 · 暖色手机版 · 数据仅供人工复核</div>
+      <div class="sub" style="margin-top:6px"><a href="./" style="color:#9a6b1f;text-decoration:none">主仓看板</a> · <a href="admin.html" style="color:#9a6b1f;text-decoration:none">手机端配置维护</a></div>
     </div>
   </header>
 
@@ -120,9 +120,9 @@ button:active{background:#4f3e2f}
     <div class="banner" id="testBanner" hidden></div>
 
     <div class="legend">
-      <span>费率：<i style="background:#93c896"></i>≤0.65% 绿</span>
-      <span><i style="background:#ecc36e"></i>0.66~0.99% 金</span>
-      <span><i style="background:#f4a96b"></i>≥1.0% 橙</span>
+      <span>费率：<i style="background:#4f8a5e"></i>≤0.65% 绿</span>
+      <span><i style="background:#d4a437"></i>0.66~0.99% 金</span>
+      <span><i style="background:#d97b34"></i>≥1.0% 橙</span>
       <span>涨跌：<span class="up">红涨</span> / <span class="down">绿跌</span></span>
     </div>
 
@@ -157,7 +157,7 @@ button:active{background:#4f3e2f}
 
     <footer>
       所有数据仅为个人参考，不构成投资建议；申购限额、可投额度以基金官方APP、销售页面实时为准；QDII存在时差、汇率、额度暂停风险，下单前务必人工复核。<br>
-      <span style="color:#ad9b89">手机添加到桌面：iPhone Safari 点「分享 → 添加到主屏幕」；Android Chrome 点「⋮ → 添加到主屏幕」</span>
+      <span style="color:#8d7a66">手机添加到桌面：iPhone Safari 点「分享 → 添加到主屏幕」；Android Chrome 点「⋮ → 添加到主屏幕」</span>
     </footer>
   </div>
 </div>
