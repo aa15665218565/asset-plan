@@ -3,14 +3,14 @@
     "isTestData": false,
     "requirePasscode": true,
     "passcodeHash": "2d11c033b01316fd27b7140491b785369fba93edc35a60b906c49c7b3ea76b4e",
-    "updatedAt": "2026-12-24 16:09:04",
+    "updatedAt": "2026-12-24 16:22:27",
     "tradeDay": true,
     "todayIsInvestDay": false,
     "collectStatus": "ok",
     "collectNote": "真实公开行情（新浪估值 + 腾讯净值/指数）；费率、限额、确认份额与成本需人工复核",
     "frequencyNote": "交易日 9:20、14:00（北京时间）后台自动采集；非交易日自动跳过；页面 60 秒刷新仅重读快照",
     "snapshotLabel": "真实快照 · 2026-12-24",
-    "asOf": "2026-12-24 16:09:04"
+    "asOf": "2026-12-24 16:22:27"
   },
   "market": [
     {
@@ -32,14 +32,14 @@
       "code": "中证红利",
       "value": 5561.79,
       "changePct": -0.56,
-      "quoteTime": "20261224160849"
+      "quoteTime": "20261224161450"
     },
     {
       "name": "红利指数",
       "code": "红利指数",
       "value": 3348.69,
       "changePct": -0.71,
-      "quoteTime": "20261224160827"
+      "quoteTime": "20261224161427"
     }
   ],
   "groups": [
@@ -113,7 +113,7 @@
           "estNav": 2.0125,
           "officialNav": 2.0109,
           "confirmedMv": 3327.28,
-          "pendingAmount": 0,
+          "pendingAmount": 0.0,
           "status": "已暂停定投"
         },
         {
@@ -136,7 +136,7 @@
           "estNav": 1.61,
           "officialNav": 1.6094,
           "confirmedMv": 103.69,
-          "pendingAmount": 0,
+          "pendingAmount": 0.0,
           "status": "暂停申购"
         },
         {
@@ -159,7 +159,7 @@
           "estNav": 1.6265,
           "officialNav": 1.6258,
           "confirmedMv": 155.0,
-          "pendingAmount": 0,
+          "pendingAmount": 0.0,
           "status": "已暂停定投"
         },
         {
@@ -182,7 +182,7 @@
           "estNav": 7.3859,
           "officialNav": 7.3725,
           "confirmedMv": 56.99,
-          "pendingAmount": 0,
+          "pendingAmount": 0.0,
           "status": "已暂停定投"
         },
         {
@@ -205,7 +205,7 @@
           "estNav": 7.5219,
           "officialNav": 7.5082,
           "confirmedMv": 9.91,
-          "pendingAmount": 10,
+          "pendingAmount": 10.0,
           "status": "定投中"
         },
         {
@@ -228,7 +228,7 @@
           "estNav": 1.3754,
           "officialNav": 1.3747,
           "confirmedMv": 113.96,
-          "pendingAmount": 0,
+          "pendingAmount": 0.0,
           "status": "已暂停定投"
         },
         {
@@ -251,7 +251,7 @@
           "estNav": 1.3861,
           "officialNav": 1.3854,
           "confirmedMv": 184.24,
-          "pendingAmount": 20,
+          "pendingAmount": 20.0,
           "status": "定投中"
         },
         {
@@ -274,7 +274,7 @@
           "estNav": 3.1112,
           "officialNav": 3.1085,
           "confirmedMv": 113.96,
-          "pendingAmount": 0,
+          "pendingAmount": 0.0,
           "status": "已暂停定投"
         },
         {
@@ -297,7 +297,7 @@
           "estNav": 3.2181,
           "officialNav": 3.2153,
           "confirmedMv": 184.24,
-          "pendingAmount": 20,
+          "pendingAmount": 20.0,
           "status": "定投中"
         },
         {
@@ -320,7 +320,7 @@
           "estNav": 1.8695,
           "officialNav": 1.8685,
           "confirmedMv": 1338.39,
-          "pendingAmount": 200,
+          "pendingAmount": 200.0,
           "status": "定投中"
         },
         {
@@ -343,7 +343,7 @@
           "estNav": 5.7199,
           "officialNav": 5.6913,
           "confirmedMv": 87.36,
-          "pendingAmount": 0,
+          "pendingAmount": 0.0,
           "status": "已暂停定投"
         },
         {
@@ -366,7 +366,7 @@
           "estNav": 5.7791,
           "officialNav": 5.7501,
           "confirmedMv": 97.18,
-          "pendingAmount": 10,
+          "pendingAmount": 10.0,
           "status": "定投中"
         },
         {
@@ -389,7 +389,7 @@
           "estNav": 2.1222,
           "officialNav": 2.1212,
           "confirmedMv": 183.89,
-          "pendingAmount": 20,
+          "pendingAmount": 20.0,
           "status": "定投中"
         },
         {
@@ -412,7 +412,7 @@
           "estNav": 2.1121,
           "officialNav": 2.1111,
           "confirmedMv": 164.2,
-          "pendingAmount": 0,
+          "pendingAmount": 0.0,
           "status": "已暂停定投"
         },
         {
@@ -435,7 +435,7 @@
           "estNav": 4.1235,
           "officialNav": 4.121,
           "confirmedMv": 19.86,
-          "pendingAmount": 20,
+          "pendingAmount": 20.0,
           "status": "定投中"
         },
         {
@@ -458,7 +458,7 @@
           "estNav": 1.5688,
           "officialNav": 1.568,
           "confirmedMv": 92.1,
-          "pendingAmount": 10,
+          "pendingAmount": 10.0,
           "status": "定投中"
         },
         {
@@ -481,7 +481,7 @@
           "estNav": 1.5358,
           "officialNav": 1.533,
           "confirmedMv": 91.9,
-          "pendingAmount": 10,
+          "pendingAmount": 10.0,
           "status": "定投中"
         }
       ],
@@ -515,7 +515,7 @@
           "estNav": 1.5997,
           "officialNav": 1.5994,
           "confirmedMv": 152.15,
-          "pendingAmount": 0,
+          "pendingAmount": 0.0,
           "status": "暂停申购"
         },
         {
@@ -538,7 +538,7 @@
           "estNav": 1.6165,
           "officialNav": 1.6162,
           "confirmedMv": 153.99,
-          "pendingAmount": 2,
+          "pendingAmount": 2.0,
           "status": "定投中"
         },
         {
@@ -561,7 +561,7 @@
           "estNav": 2.7555,
           "officialNav": 2.7621,
           "confirmedMv": 749.91,
-          "pendingAmount": 0,
+          "pendingAmount": 0.0,
           "status": "已暂停定投"
         },
         {
@@ -584,7 +584,7 @@
           "estNav": 2.7738,
           "officialNav": 2.7804,
           "confirmedMv": 848.74,
-          "pendingAmount": 100,
+          "pendingAmount": 100.0,
           "status": "定投中"
         }
       ],
@@ -618,7 +618,7 @@
           "estNav": 1.1791,
           "officialNav": 1.1823,
           "confirmedMv": 4042.73,
-          "pendingAmount": 0,
+          "pendingAmount": 0.0,
           "status": "定投中"
         },
         {
@@ -641,7 +641,7 @@
           "estNav": 1.7285,
           "officialNav": 1.7343,
           "confirmedMv": 8042.54,
-          "pendingAmount": 0,
+          "pendingAmount": 0.0,
           "status": "定投中"
         }
       ],
@@ -675,7 +675,7 @@
           "estNav": 1.7733,
           "officialNav": 1.765,
           "confirmedMv": 50.21,
-          "pendingAmount": 0,
+          "pendingAmount": 0.0,
           "status": "已暂停定投"
         },
         {
@@ -698,7 +698,7 @@
           "estNav": 1.7382,
           "officialNav": 1.73,
           "confirmedMv": 158.5,
-          "pendingAmount": 0,
+          "pendingAmount": 0.0,
           "status": "已暂停定投"
         }
       ],
@@ -814,7 +814,7 @@
   ],
   "log": [
     {
-      "time": "2026-12-24 16:09:04",
+      "time": "2026-12-24 16:22:27",
       "level": "INFO",
       "msg": "真实公开行情采集完成：交易日已推进"
     }
