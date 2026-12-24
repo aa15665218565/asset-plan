@@ -1,0 +1,66 @@
+{
+ "batches": [
+  {
+   "id": 1,
+   "date": "2026-12-21",
+   "totalCost": 54791,
+   "reviewDate": "2027-06-21",
+   "holdings": [
+    {
+     "code": "600011",
+     "name": "华能国际",
+     "zone": "加仓区",
+     "cost": 7.42,
+     "shares": 4800,
+     "amount": 35616,
+     "divPer10k": 460
+    },
+    {
+     "code": "601166",
+     "name": "兴业银行",
+     "zone": "试仓区",
+     "cost": 19.33,
+     "shares": 200,
+     "amount": 3866,
+     "divPer10k": 530
+    },
+    {
+     "code": "600028",
+     "name": "中国石化",
+     "zone": "试仓区",
+     "cost": 5.74,
+     "shares": 700,
+     "amount": 4018,
+     "divPer10k": 470
+    },
+    {
+     "code": "600019",
+     "name": "宝钢股份",
+     "zone": "试仓区",
+     "cost": 6.05,
+     "shares": 600,
+     "amount": 3630,
+     "divPer10k": 450
+    },
+    {
+     "code": "601668",
+     "name": "中国建筑",
+     "zone": "试仓区",
+     "cost": 4.67,
+     "shares": 800,
+     "amount": 3736,
+     "divPer10k": 530
+    },
+    {
+     "code": "000651",
+     "name": "格力电器",
+     "zone": "试仓区",
+     "cost": 39.25,
+     "shares": 100,
+     "amount": 3925,
+     "divPer10k": 550
+    }
+   ]
+  }
+ ]
+}
