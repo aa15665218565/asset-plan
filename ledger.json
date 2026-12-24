@@ -780,7 +780,7 @@
     }
   ],
   "pendingPolicy": "2026-12-24 APP 与交易记录核对定稿：13 只在途合计 1222 元（支付宝 422 + 直销 800），均已核实；成本取交易记录已确认本金，不用成本价×份额或市值反算",
-  "requirePasscode": true,
+  "requirePasscode": false,
   "passcodeHash": "92925488b28ab12584ac8fcaa8a27a0f497b2c62940c8f4fbc8ef19ebc87c43e",
   "lastConfigSync": "2026-12-24"
 }

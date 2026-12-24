@@ -580,20 +580,9 @@ function sha256(s){
   }
   return h.map(function(x){return ((x>>>0).toString(16)+"00000000").slice(0,8);}).join("");
 }
-async function unlockIfNeeded(m){
-  const meta=(m&&m.meta)||{};
-  if(!meta.requirePasscode){ document.getElementById("lock").hidden=true; return true; }
-  const lock=document.getElementById("lock");
-  lock.hidden=false;
-  return new Promise(function(resolve){
-    const check=function(){
-      var v=document.getElementById("passInput").value;
-      if(v==="888888"){ lock.hidden=true; resolve(true); }
-      else{ document.getElementById("passErr").textContent="口令不正确，请重试（当前口令 888888）"; }
-    };
-    document.getElementById("passBtn").onclick=check;
-    document.getElementById("passInput").onkeydown=function(e){ if(e.key==="Enter") check(); };
-  });
+function unlockIfNeeded(m){
+  document.getElementById("lock").hidden=true;
+  return true;
 }
 (async function init(){
   const ok=await unlockIfNeeded(state.data);

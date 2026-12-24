@@ -16,7 +16,7 @@
     "pnlCalcTotal": 292.19,
     "pnlDiffNote": "021778 成本按交易记录已确认本金 400.00；APP 收益 -2.75 与算术 -2.73 差 0.02 为净值时点尾差",
     "pendingUnverified": [],
-    "requirePasscode": true,
+    "requirePasscode": false,
     "passcodeHash": "92925488b28ab12584ac8fcaa8a27a0f497b2c62940c8f4fbc8ef19ebc87c43e",
     "status": "ok",
     "warnings": [],

@@ -1,7 +1,7 @@
 {
   "meta": {
     "isTestData": false,
-    "requirePasscode": true,
+    "requirePasscode": false,
     "passcodeHash": "92925488b28ab12584ac8fcaa8a27a0f497b2c62940c8f4fbc8ef19ebc87c43e",
     "updatedAt": "2026-12-24 17:09:35",
     "tradeDay": true,

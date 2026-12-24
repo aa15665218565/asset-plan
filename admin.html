@@ -281,24 +281,8 @@ async function commit(){
   }catch(e){$("status").textContent="❌ 提交失败："+e.message+"\n可改用「查看/复制 JSON」在 GitHub App 手动粘贴。";}
 }
 (async function init(){
-  let ok=false;
-  try{
-    const r=await fetch("data.json?t="+Date.now(),{cache:"no-store"});
-    const d=await r.json();
-    const hash=(d.meta&&d.meta.passcodeHash||HASH).toLowerCase();
-    ok=($("passInput").value==="888888");
-  }catch(e){ ok=($("passInput").value==="888888"); }
-  if(!ok){
-    $("passErr").textContent="口令不正确，请重试（当前口令 888888）";
-    const check=function(){
-      if($("passInput").value==="888888"){ $("lock").hidden=true; loadCfg(); }
-      else $("passErr").textContent="口令不正确，请重试（当前口令 888888）";
-    };
-    $("passBtn").onclick=check;
-    $("passInput").onkeydown=e=>{if(e.key==="Enter")check();};
-    return;
-  }
-  $("lock").hidden=true; await loadCfg();
+  $("lock").hidden=true;
+  await loadCfg();
 })();
 $("q").oninput=render;
 $("addBtn").onclick=()=>openEdit(null);
