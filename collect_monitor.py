@@ -340,7 +340,9 @@ def build_sim(quotes, watch_rows, today):
     batches = []
     for b in cfg.get("batches", []):
         hs = []
-        cost = mv = day_pnl = annual_div = 0.0
+        cost = mv = day_pnl = annual_div = div_acc = 0.0
+        bdate = dt.date.fromisoformat(b["date"])
+        held_days = max((today - bdate).days, 0)
         for h in b.get("holdings", []):
             q = quotes.get(a_code(h["code"]))
             price = q["price"] if q else float(h["cost"])
@@ -350,25 +352,36 @@ def build_sim(quotes, watch_rows, today):
             ref = add_map.get(h["code"], float(h["cost"]))
             dps = h["divPer10k"] * ref / 10000  # 每股年化分红（观察池口径）
             ann = round(h["amount"] / 10000 * h["divPer10k"], 2)
+            d_acc = round(ann * held_days / 365, 2)  # 持有期应计股息（按日计提）
+            tot = round(pnl + d_acc, 2)
             hs.append({
                 "code": h["code"], "name": h["name"], "buyZone": h.get("zone", ""),
                 "cost": h["cost"], "shares": h["shares"], "amount": h["amount"],
                 "price": round(price, 2), "changePct": round(chg, 2),
                 "value": val, "pnl": pnl,
                 "pnlPct": round(pnl / h["amount"] * 100, 2),
+                "divAccrued": d_acc,
+                "totalPnl": tot,
+                "totalPct": round(tot / h["amount"] * 100, 2),
                 "dayPnl": round(val * chg / 100, 2),
                 "costYield": round(dps / float(h["cost"]) * 100, 2),
                 "nowYield": round(dps / price * 100, 2) if price else None,
                 "annualDiv": ann, "nowZone": zone_map.get(h["code"], "—"),
             })
             cost += h["amount"]; mv += val; day_pnl += val * chg / 100; annual_div += ann
+            div_acc += d_acc
         review = dt.date.fromisoformat(b["reviewDate"])
+        price_pnl = round(mv - cost, 2)
+        tot_pnl = round(price_pnl + div_acc, 2)
         batches.append({
             "id": b["id"], "date": b["date"], "reviewDate": b["reviewDate"],
-            "daysLeft": (review - today).days,
+            "daysLeft": (review - today).days, "heldDays": held_days,
             "totalCost": round(cost, 2), "marketValue": round(mv, 2),
-            "pnl": round(mv - cost, 2),
-            "pnlPct": round((mv - cost) / cost * 100, 2) if cost else 0,
+            "pnl": price_pnl,
+            "pnlPct": round(price_pnl / cost * 100, 2) if cost else 0,
+            "divAccrued": round(div_acc, 2),
+            "totalPnl": tot_pnl,
+            "totalPct": round(tot_pnl / cost * 100, 2) if cost else 0,
             "dayPnl": round(day_pnl, 2),
             "annualDiv": round(annual_div, 2),
             "costYield": round(annual_div / cost * 100, 2) if cost else 0,
@@ -377,12 +390,16 @@ def build_sim(quotes, watch_rows, today):
     total_cost = sum(b["totalCost"] for b in batches)
     total_mv = sum(b["marketValue"] for b in batches)
     total_div = sum(b["annualDiv"] for b in batches)
+    total_acc = sum(b["divAccrued"] for b in batches)
+    tp = round(total_mv - total_cost, 2)
     return {
-        "note": "模拟盘验证实验，非实盘成交；每月 21 号左右新增一批 5.5 万，每批满 6 个月滚动复盘",
+        "note": "模拟盘验证实验，非实盘成交；每月 21 号左右新增一批 5.5 万，每批满 6 个月滚动复盘；股息收益=按预估年分红÷365×持有天数计提（应计口径，实际以到账为准）",
         "batches": batches,
         "total": {"cost": round(total_cost, 2), "marketValue": round(total_mv, 2),
-                  "pnl": round(total_mv - total_cost, 2),
-                  "pnlPct": round((total_mv - total_cost) / total_cost * 100, 2) if total_cost else 0,
+                  "pnl": tp, "pnlPct": round(tp / total_cost * 100, 2) if total_cost else 0,
+                  "divAccrued": round(total_acc, 2),
+                  "totalPnl": round(tp + total_acc, 2),
+                  "totalPct": round((tp + total_acc) / total_cost * 100, 2) if total_cost else 0,
                   "annualDiv": round(total_div, 2),
                   "costYield": round(total_div / total_cost * 100, 2) if total_cost else 0},
     }
