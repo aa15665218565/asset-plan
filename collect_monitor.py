@@ -39,26 +39,81 @@ def _ref_date(quote_time, fallback_day):
     return fallback_day
 
 
-def attach_month_change(item, hist_code, fallback_day):
-    """用腾讯日线补「较上月」：取行情日往前 30 天当日或之前最近一个交易日收盘"""
-    try:
-        raw = core.fetch("https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param="
-                         + hist_code + ",day,,,40,qfq", referer="https://gu.qq.com/")
+# 各标的的历史日线来源（未列出的默认腾讯 kline）
+#   tx       腾讯日线；sina_cn 新浪 A 股指数；sina_gi 新浪全球指数；sina_hf 新浪外盘期货
+HIST_SRC = {
+    "bj899050": ("sina_cn", "bj899050"),
+    "znb_NKY": ("sina_gi", "NKY"), "znb_DAX": ("sina_gi", "DAX"),
+    "znb_CAC": ("sina_gi", "CAC"), "znb_FTSE": ("sina_gi", "UKX"),
+    "znb_VN30": ("sina_gi", "VN30"), "znb_SENSEX": ("sina_gi", "SENSEX"),
+    "znb_KOSPI": ("sina_gi", "KOSPI"),
+    "hf_GC": ("sina_hf", "GC"), "hf_SI": ("sina_hf", "SI"), "hf_CL": ("sina_hf", "CL"),
+}
+
+
+def fetch_history(src, code, limit=45):
+    """取历史日线，返回按日期升序的 [(YYYY-MM-DD, close)]"""
+    rows = []
+    if src == "tx":
+        raw = core.fetch("https://web.ifzq.gtimg.cn/appstock/app/kline/kline?param="
+                         + code + ",day,,," + str(limit), referer="https://gu.qq.com/")
         d = json.loads(raw)["data"]
-        node = d.get(hist_code) or next(iter(d.values()))
-        rows = node.get("day") or node.get("qfqday") or []
+        node = d.get(code) or next(iter(d.values()))
+        for x in (node.get("day") or node.get("qfqday") or []):
+            if len(x) > 2 and x[0] and x[2]:
+                rows.append((x[0][:10], float(x[2])))
+    elif src == "sina_cn":
+        raw = core.fetch("https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/"
+                         "CN_MarketData.getKLineData?symbol=" + code + "&scale=240&ma=no&datalen=" + str(limit),
+                         referer="https://finance.sina.com.cn/")
+        for x in json.loads(raw) or []:
+            rows.append((str(x["day"])[:10], float(x["close"])))
+    elif src == "sina_gi":
+        raw = core.fetch("https://gi.finance.sina.com.cn/hq/daily?symbol=" + code
+                         + "&num=" + str(limit), referer="https://finance.sina.com.cn/")
+        for x in ((json.loads(raw).get("result") or {}).get("data") or []):
+            if x.get("d") and x.get("c"):
+                rows.append((str(x["d"])[:10], float(x["c"])))
+    elif src == "sina_hf":
+        raw = core.fetch("https://stock.finance.sina.com.cn/futures/api/jsonp.php/var%20t=/"
+                         "GlobalFuturesService.getGlobalFuturesDailyKLine?symbol=" + code,
+                         referer="https://finance.sina.com.cn/")
+        m = re.search(r"\[.*\]", raw, re.S)
+        for x in (json.loads(m.group(0))[-limit:] if m else []):
+            if x.get("date") and x.get("close"):
+                rows.append((str(x["date"])[:10], float(x["close"])))
+    rows.sort(key=lambda t: t[0])
+    return rows
+
+
+def attach_history(item, code, fallback_day):
+    """补「较上月」与近一月走势 spark：基准取行情日往前 30 天当日或之前最近收盘"""
+    try:
+        src, hcode = HIST_SRC.get(code, ("tx", code))
+        rows = fetch_history(src, hcode, 45)
         if not rows:
             return
+        cur = float(item["value"])
         ref = dt.date.fromisoformat(_ref_date(item.get("quoteTime"), fallback_day))
+        ref_s = ref.isoformat()
         target = (ref - dt.timedelta(days=30)).isoformat()
         base_day, base_close = None, None
-        for row in rows:
-            if row[0] <= target:
-                base_day, base_close = row[0], float(row[2])
+        for d0, c0 in rows:
+            if d0 <= target:
+                base_day, base_close = d0, c0
         if base_close:
             item["monthAgo"] = round(base_close, 2)
             item["monthAgoDate"] = base_day
-            item["monthChangePct"] = round((float(item["value"]) / base_close - 1) * 100, 2)
+            item["monthChangePct"] = round((cur / base_close - 1) * 100, 2)
+        # 近一月曲线：最近 22 个交易日，末端对齐最新价
+        ser = [c for d0, c in rows if d0 <= ref_s][-22:]
+        if ser:
+            if rows[-1][0] == ref_s or abs(cur - ser[-1]) / max(cur, 1e-9) < 0.02:
+                ser[-1] = cur
+            else:
+                ser.append(cur)
+        if len(ser) >= 2:
+            item["spark"] = [round(x, 2) for x in ser]
     except Exception:
         return
 
@@ -108,6 +163,15 @@ def fetch_gold():
         item["monthAgo"] = round(base[1], 2)
         item["monthAgoDate"] = base[0]
         item["monthChangePct"] = round((price / base[1] - 1) * 100, 2)
+    rows.sort(key=lambda t: t[0])
+    ser = [c for d0, c in rows if d0 <= day][-22:]
+    if ser:
+        if rows[-1][0] == day or abs(price - ser[-1]) / max(price, 1e-9) < 0.02:
+            ser[-1] = price
+        else:
+            ser.append(price)
+    if len(ser) >= 2:
+        item["spark"] = [round(x, 2) for x in ser]
     return item
 
 
@@ -259,7 +323,7 @@ def fetch_market_groups():
         arr = [x for x in (build(c, n, m) for c, n, m in items) if x]
         if title.startswith("全球"):
             for name, sym in SINA_ZNB:
-                it = build(sym, name, False, src=znb)
+                it = build(sym, name, True, src=znb)
                 if it:
                     arr.append(it)
         out_groups.append({"title": title, "items": arr})
@@ -268,7 +332,7 @@ def fetch_market_groups():
     if gold:
         goods.append(gold)
     for name, sym in SINA_HF:
-        it = build(sym, name, False, src=hf)
+        it = build(sym, name, True, src=hf)
         if it:
             it["unit"] = HF_UNIT.get(sym, "")
             goods.append(it)
@@ -276,7 +340,7 @@ def fetch_market_groups():
 
     if tasks:
         with ThreadPoolExecutor(max_workers=8) as ex:
-            list(ex.map(lambda t: attach_month_change(t[0], t[1], today), tasks))
+            list(ex.map(lambda t: attach_history(t[0], t[1], today), tasks))
     return out_groups
 
 
