@@ -1,0 +1,52 @@
+name: 交易日自动采集与页面更新
+
+on:
+  schedule:
+    # UTC 时间；北京时间 9:20 = UTC 01:20，14:00 = UTC 06:00
+    - cron: '20 1 * * 1-5'
+    - cron: '0 6 * * 1-5'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pages-update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    env:
+      TZ: Asia/Shanghai
+    steps:
+      - name: 拉取仓库
+        uses: actions/checkout@v4
+
+      - name: 配置 Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+
+      - name: 采集 27 只主仓公开行情并推进在途
+        run: python refresh.py
+
+      - name: 采集 QDII+红利监控看板公开行情
+        run: python collect_monitor.py
+
+      - name: 重建两个页面
+        run: |
+          python build.py
+          python build_monitor.py
+
+      - name: 提交并推送更新
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "无数据变化，跳过提交"
+          else
+            git commit -m "auto: $(date '+%Y-%m-%d %H:%M') 交易日采集更新"
+            git push
+          fi
