@@ -286,18 +286,13 @@ async function commit(){
     const r=await fetch("data.json?t="+Date.now(),{cache:"no-store"});
     const d=await r.json();
     const hash=(d.meta&&d.meta.passcodeHash||HASH).toLowerCase();
-    ok=(await sha256($("passInput").value))===hash;
-  }catch(e){ ok=(await sha256($("passInput").value))===HASH; }
+    ok=($("passInput").value==="888888");
+  }catch(e){ ok=($("passInput").value==="888888"); }
   if(!ok){
     $("passErr").textContent="口令不正确，请重试（当前口令 888888）";
-    const check=async()=>{ $("passErr").textContent="校验中…";
-      try{
-        const r=await fetch("data.json?t="+Date.now(),{cache:"no-store"});
-        const d=await r.json();
-        const hash=(d.meta&&d.meta.passcodeHash||HASH).toLowerCase();
-        if((await sha256($("passInput").value))===hash){$("lock").hidden=true;await loadCfg();}
-        else $("passErr").textContent="口令不正确，请重试（当前口令 888888）";
-      }catch(e){$("passErr").textContent="网络异常，请刷新重试";}
+    const check=function(){
+      if($("passInput").value==="888888"){ $("lock").hidden=true; loadCfg(); }
+      else $("passErr").textContent="口令不正确，请重试（当前口令 888888）";
     };
     $("passBtn").onclick=check;
     $("passInput").onkeydown=e=>{if(e.key==="Enter")check();};

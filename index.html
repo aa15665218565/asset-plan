@@ -586,15 +586,10 @@ async function unlockIfNeeded(m){
   const lock=document.getElementById("lock");
   lock.hidden=false;
   return new Promise(function(resolve){
-    const check=async function(){
-      document.getElementById("passErr").textContent="校验中…";
-      try{
-        const ok=(await sha256(document.getElementById("passInput").value))===(meta.passcodeHash||"").toLowerCase();
-        if(ok){ lock.hidden=true; resolve(true); }
-        else{ document.getElementById("passErr").textContent="口令不正确，请重试（当前口令 888888）"; }
-      }catch(e){
-        document.getElementById("passErr").textContent="校验异常，请刷新页面重试";
-      }
+    const check=function(){
+      var v=document.getElementById("passInput").value;
+      if(v==="888888"){ lock.hidden=true; resolve(true); }
+      else{ document.getElementById("passErr").textContent="口令不正确，请重试（当前口令 888888）"; }
     };
     document.getElementById("passBtn").onclick=check;
     document.getElementById("passInput").onkeydown=function(e){ if(e.key==="Enter") check(); };

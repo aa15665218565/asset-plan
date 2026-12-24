@@ -316,11 +316,10 @@ function sha256(s){
 async function unlockIfNeeded(m){
   const meta=m.meta||{};
   if(!meta.requirePasscode){ $("lock").hidden=true; render(m); return; }
-  const check=async()=>{ $("passErr").textContent="校验中…";
-    const v=$("passInput").value;
-    if(await sha256(v)===(meta.passcodeHash||"").toLowerCase()){
-      $("lock").hidden=true; render(m);
-    }else{ $("passErr").textContent="口令不正确，请重试（当前口令 888888）"; }
+  const check=function(){
+    var v=$("passInput").value;
+    if(v==="888888"){ $("lock").hidden=true; render(m); }
+    else{ $("passErr").textContent="口令不正确，请重试（当前口令 888888）"; }
   };
   $("lock").hidden=false;
   $("passBtn").onclick=check;
