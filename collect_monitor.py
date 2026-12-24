@@ -13,6 +13,7 @@
 import datetime as dt
 import json
 import os
+import re
 import sys
 
 import refresh as core
@@ -27,21 +28,82 @@ FUND_NOTES = "真实持仓与定投计划；费率/限额需人工复核"
 MANUAL = "【无法自动获取，请人工复核】"
 
 
+def fetch_gold():
+    """积存金参考金价：新浪沪金99（元/克）实时 + 历史收盘（近一月对比）"""
+    item = {"name": "积存金金价", "code": "沪金99", "unit": "元/克"}
+    try:
+        raw = core.fetch("https://hq.sinajs.cn/list=gds_AU9999",
+                         referer="https://finance.sina.com.cn/", encoding="gbk")
+        m = re.search(r'"([^"]*)"', raw)
+        p = m.group(1).split(",") if m else []
+        if len(p) < 14:
+            return None
+        price = float(p[0]); prev = float(p[7])
+        day = p[12]; t = p[6]
+        item["value"] = round(price, 2)
+        item["prevClose"] = round(prev, 2)
+        item["changePct"] = round((price / prev - 1) * 100, 2) if prev else 0.0
+        item["quoteTime"] = day + " " + t
+    except Exception:
+        return None
+    # 近一月：优先东财沪金99历史，失败退回新浪沪金主力日线
+    target = (dt.date.fromisoformat(day) - dt.timedelta(days=30)).isoformat()
+    rows = []
+    try:
+        raw = core.fetch("https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=118.AU9999"
+                         "&ut=fa5fd1943c7b386f172d6893dbfba10b&fields1=f1,f2,f3&fields2=f51,f53"
+                         "&klt=101&fqt=0&end=20500101&lmt=45", referer="https://quote.eastmoney.com/")
+        for k in json.loads(raw)["data"]["klines"]:
+            a, b = k.split(",")[:2]
+            rows.append((a, float(b)))
+    except Exception:
+        try:
+            raw = core.fetch("https://stock2.finance.sina.com.cn/futures/api/jsonp.php/var%20t=/"
+                             "InnerFuturesNewService.getDailyKLine?symbol=AU0",
+                             referer="https://finance.sina.com.cn/")
+            m = re.search(r"\[.*\]", raw, re.S)
+            for x in json.loads(m.group(0))[-80:]:
+                rows.append((x["d"], float(x["c"])))
+        except Exception:
+            rows = []
+    base = None
+    for d0, c0 in rows:
+        if d0 <= target:
+            base = (d0, c0)
+    if base:
+        item["monthAgo"] = round(base[1], 2)
+        item["monthAgoDate"] = base[0]
+        item["monthChangePct"] = round((price / base[1] - 1) * 100, 2)
+    return item
+
+
 def fetch_indexes():
-    """腾讯财经指数：纳指100 / 标普500 / 中证红利 / 红利指数"""
-    out = []
-    specs = [("usNDX", "纳斯达克100"), ("us.INX", "标普500"),
-             ("sh000922", "中证红利"), ("sh000015", "红利指数")]
-    for code, name in specs:
+    """大盘概览：纳指100 / 标普500 / 红利指数 / 积存金金价 / 中证红利 / 沪深300 / 上证指数 / 中证500 / 创业板指"""
+    specs = [("usNDX", "纳斯达克100"), ("us.INX", "标普500"), ("sh000015", "红利指数")]
+    domestic = [("sh000922", "中证红利"), ("sh000300", "沪深300"), ("sh000001", "上证指数"),
+                ("sh000905", "中证500"), ("sz399006", "创业板指")]
+    def quote(code, name):
         try:
             raw = core.fetch("https://qt.gtimg.cn/q=" + code, encoding="gbk")
             p = raw.split("~") if "~" in raw else []
             if len(p) > 32:
-                out.append({"name": name, "code": p[1] or code,
-                            "value": float(p[3]), "changePct": float(p[32]),
-                            "quoteTime": p[30]})
+                return {"name": name, "code": p[1] or code,
+                        "value": float(p[3]), "changePct": float(p[32]),
+                        "quoteTime": p[30]}
         except Exception:
-            continue
+            return None
+    out = []
+    for code, name in specs:
+        q = quote(code, name)
+        if q:
+            out.append(q)
+    gold = fetch_gold()
+    if gold:
+        out.append(gold)
+    for code, name in domestic:
+        q = quote(code, name)
+        if q:
+            out.append(q)
     return out
 
 
@@ -139,8 +201,13 @@ def build_monitor(ledger, sina, tx_nav, index_list, now, warnings, events, trade
     for w in warnings:
         log.append({"time": stamp, "level": "ERROR", "msg": w})
 
+    cum_confirmed = round(sum(float(e.get("cost") or 0) for e in holdings.values()), 2)
+    cum_pending = round(sum(float(e.get("pendingAmount") or 0) for e in holdings.values()), 2)
     meta = {
         "isTestData": False,
+        "cumulativeInvested": round(cum_confirmed + cum_pending, 2),
+        "cumulativeConfirmedCost": cum_confirmed,
+        "cumulativePending": cum_pending,
         "requirePasscode": ledger.get("requirePasscode", True),
         "passcodeHash": ledger.get("passcodeHash", ""),
         "updatedAt": stamp,
