@@ -102,6 +102,9 @@
     font-size:14px;padding:7px 13px;border-radius:999px;cursor:pointer;font-family:inherit;white-space:nowrap;
   }
   .chips button.active{background:var(--panel-2);color:var(--text);border-color:#333c48;}
+  .sort-chips{margin:10px 0 4px;align-items:center;}
+  .sort-chips .sort-label{font-size:13px;color:var(--muted);white-space:nowrap;margin-right:2px;}
+  .sort-chips button.active{background:rgba(79,156,240,.16);color:#8cc0ff;border-color:rgba(79,156,240,.55);}
   .list-head{display:flex;justify-content:space-between;align-items:baseline;padding:6px 2px 8px;}
   .list-head .lh{font-size:14px;color:var(--muted);}
   .list-head .lh-right{font-size:14px;color:var(--muted);}
@@ -248,6 +251,13 @@
     <button data-filter="暂停申购">暂停申购</button>
   </div>
 
+  <div class="chips sort-chips" id="sortChips">
+    <span class="sort-label">排序</span>
+    <button data-sort="yield" class="active">持仓收益率</button>
+    <button data-sort="amount">持仓总额</button>
+    <button data-sort="investing">在投优先</button>
+  </div>
+
   <div class="list-head">
     <span class="lh">基金名称 / 已确认份额 / 定投计划</span>
     <span class="lh-right" id="listHeadRight">持仓收益率</span>
@@ -283,7 +293,7 @@
 <script>
 const FALLBACK_DATA = __FALLBACK_DATA__;
 
-const state = { mode:"close", filter:"全部", autoRefresh:true, data:null, dataError:false, indexOverride:null };
+const state = { mode:"close", filter:"全部", sort:"yield", autoRefresh:true, data:null, dataError:false, indexOverride:null };
 state.data = FALLBACK_DATA;
 
 function fmtMoney(v){ return v==null ? "—" : v.toLocaleString("zh-CN",{minimumFractionDigits:2,maximumFractionDigits:2}); }
@@ -408,10 +418,18 @@ function renderList(){
     if(state.filter==="在途") return (h.pendingAmount||0)>0;
     return h.status===state.filter;
   });
+  const mvOf = function(h){ const v = isRt ? h.estMv : h.snapshotMv; return v!=null ? v : (h.snapshotMv||0); };
+  const pctOf = function(h){ return isRt ? h.estPct : h.snapshotPct; };
   rows = rows.slice().sort(function(a,b){
-    const va = isRt ? a.estPct : a.snapshotPct;
-    const vb = isRt ? b.estPct : b.snapshotPct;
-    if(va==null && vb==null) return 0;
+    if(state.sort==="amount") return mvOf(b) - mvOf(a);
+    if(state.sort==="investing"){
+      const ia = a.status==="定投中" ? 1 : 0;
+      const ib = b.status==="定投中" ? 1 : 0;
+      if(ia!==ib) return ib - ia;
+      return mvOf(b) - mvOf(a);
+    }
+    const va = pctOf(a), vb = pctOf(b);
+    if(va==null && vb==null) return mvOf(b) - mvOf(a);
     if(va==null) return 1;
     if(vb==null) return -1;
     return vb - va;
@@ -512,6 +530,13 @@ document.getElementById("chips").addEventListener("click", function(e){
   const btn = e.target.closest("button");
   if(!btn) return;
   state.filter = btn.dataset.filter;
+  Array.prototype.forEach.call(this.querySelectorAll("button"),function(b){ b.classList.toggle("active", b===btn); });
+  renderList();
+});
+document.getElementById("sortChips").addEventListener("click", function(e){
+  const btn = e.target.closest("button");
+  if(!btn) return;
+  state.sort = btn.dataset.sort;
   Array.prototype.forEach.call(this.querySelectorAll("button"),function(b){ b.classList.toggle("active", b===btn); });
   renderList();
 });
