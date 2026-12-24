@@ -83,12 +83,13 @@ def build_monitor(ledger, sina, tx_nav, index_list, now, warnings, events, trade
                     direct_daily += per
                 else:
                     agency_daily += per
-                main_items.append({"fund": name, "amount": per,
+                main_items.append({"fund": name, "amount": per, "todayDeduct": True,
                                    "gradient": "每日定投 · 交易日执行，非交易日不顺延 · 在途 "
                                                + format(e.get("pendingAmount", 0), ".2f") + " 元"})
             else:
                 monthly_total += per
                 main_items.append({"fund": name, "amount": per,
+                                   "todayDeduct": int(e.get("deductDay") or 21) == now.day,
                                    "gradient": "每月定投 · 扣款日 " + str(e.get("deductDay") or 21)
                                                + " 日 · 在途 " + format(e.get("pendingAmount", 0), ".2f") + " 元"})
         f = {
@@ -125,7 +126,13 @@ def build_monitor(ledger, sina, tx_nav, index_list, now, warnings, events, trade
                                     and x["maxDaily"].endswith("元/日"))},
         })
 
-    has_deduct = bool(events)
+    monthly_days = sorted({int(e.get("deductDay") or 21) for e in holdings.values()
+                           if e.get("status") == "定投中" and e.get("freq") == "每月" and e.get("per")})
+    monthly_today = sum(e.get("per", 0) for e in holdings.values()
+                        if e.get("status") == "定投中" and e.get("freq") == "每月"
+                        and e.get("per") and int(e.get("deductDay") or 21) == now.day)
+    today_amount = daily_total + monthly_today
+    has_deduct = today_amount > 0
     log = [{"time": stamp, "level": "INFO", "msg": "真实公开行情采集完成：" + trade_note}]
     for ev in events:
         log.append({"time": stamp, "level": "DEDUCT", "msg": ev})
@@ -153,12 +160,17 @@ def build_monitor(ledger, sina, tx_nav, index_list, now, warnings, events, trade
             "main": {
                 "name": "主账户 · 长期养老底仓定投（真实计划）",
                 "isInvestDay": has_deduct,
-                "totalAmount": daily_total + monthly_total,
+                "totalAmount": today_amount,
+                "todayAmount": today_amount,
+                "dailyAmount": daily_total,
+                "monthlyAmount": monthly_total,
+                "monthlyDays": monthly_days,
                 "rule": "每日定投仅交易日扣款、不顺延；每月按扣款日；长期持有吃股息，不赚价差",
                 "items": main_items,
                 "takeProfit": "不设常规止盈线；退出只看分红逻辑是否破坏",
                 "distanceText": "每日定投 " + str(daily_total) + " 元/交易日 + 每月定投 "
-                                + str(monthly_total) + " 元（两笔红利）",
+                                + str(monthly_total) + " 元（两笔红利，每月 "
+                                + "/".join(str(d) for d in monthly_days) + " 日）",
             },
             "wife": {
                 "name": "妻子账户 · 微笑曲线波段仓（待补充真实计划）",
