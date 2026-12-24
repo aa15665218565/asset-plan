@@ -1,0 +1,238 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""QDII + 红利定投监控看板 · 真实公开行情采集器
+
+口径：
+  - 真实数据来源：ledger.json（用户人工核对的份额/成本/在途/定投计划）
+                 + 新浪盘中估值 fu_<code> + 腾讯官方净值 jj<code> + 腾讯指数行情
+  - 公开接口无法获取：费率、单日申购限额、实际剩余额度、确认份额与成本订正
+    → 统一标【无法自动获取，请人工复核】，不编造
+  - 非交易日自动跳过，保留上次快照并标「非交易日，未更新」
+  - 与 27 只主仓看板共用同一前端口令哈希与北京时间口径
+"""
+import datetime as dt
+import json
+import os
+import sys
+
+import refresh as core
+
+BASE = os.path.dirname(os.path.abspath(__file__))
+LEDGER = os.path.join(BASE, "ledger.json")
+MONITOR_JSON = os.path.join(BASE, "monitor.json")
+MONITOR_TPL = os.path.join(BASE, "monitor_template.html")
+MONITOR_HTML = os.path.join(BASE, "monitor.html")
+
+FUND_NOTES = "真实持仓与定投计划；费率/限额需人工复核"
+MANUAL = "【无法自动获取，请人工复核】"
+
+
+def fetch_indexes():
+    """腾讯财经指数：纳指100 / 标普500 / 中证红利 / 红利指数"""
+    out = []
+    specs = [("usNDX", "纳斯达克100"), ("us.INX", "标普500"),
+             ("sh000922", "中证红利"), ("sh000015", "红利指数")]
+    for code, name in specs:
+        try:
+            raw = core.fetch("https://qt.gtimg.cn/q=" + code, encoding="gbk")
+            p = raw.split("~") if "~" in raw else []
+            if len(p) > 32:
+                out.append({"name": name, "code": p[1] or code,
+                            "value": float(p[3]), "changePct": float(p[32]),
+                            "quoteTime": p[30]})
+        except Exception:
+            continue
+    return out
+
+
+def group_of(name, code):
+    if "标普" in name:
+        return "场外标普500"
+    if "红利" in name or "低波" in name:
+        return "低波红利"
+    if "纳指" in name or "纳斯达克" in name:
+        return "场外纳斯达克100"
+    return "其他QDII"
+
+
+def build_monitor(ledger, sina, tx_nav, index_list, now, warnings, events, trade_note):
+    tz_bj = dt.timezone(dt.timedelta(hours=8))
+    stamp = now.strftime("%Y-%m-%d %H:%M:%S")
+    today_str = now.strftime("%Y-%m-%d")
+    holidays = set(ledger.get("holidays", []))
+    holdings = ledger["holdings"]
+
+    groups = {}
+    daily_total = 0
+    agency_daily = 0
+    direct_daily = 0
+    main_items = []
+    monthly_total = 0
+    for code, name, channel, cls, _pct in core.META:
+        e = holdings[code]
+        s = sina.get(code)
+        off = tx_nav.get(code)
+        chg = s["estPct"] if s is not None else None
+        is_direct = channel.endswith("直销")
+        per = e.get("per", 0)
+        freq = e.get("freq", "—")
+        if e.get("status") == "定投中" and per:
+            if freq == "每日":
+                daily_total += per
+                if is_direct:
+                    direct_daily += per
+                else:
+                    agency_daily += per
+                main_items.append({"fund": name, "amount": per,
+                                   "gradient": "每日定投 · 交易日执行，非交易日不顺延 · 在途 "
+                                               + format(e.get("pendingAmount", 0), ".2f") + " 元"})
+            else:
+                monthly_total += per
+                main_items.append({"fund": name, "amount": per,
+                                   "gradient": "每月定投 · 扣款日 " + str(e.get("deductDay") or 21)
+                                               + " 日 · 在途 " + format(e.get("pendingAmount", 0), ".2f") + " 元"})
+        f = {
+            "name": name, "code": code, "share": cls,
+            "feeA": None, "feeC": None, "feeOther": None,
+            "maxDaily": (str(per) + "元/" + ("日" if freq == "每日" else "月")) if per else "已暂停",
+            "channel": channel, "channelMark": "直" if is_direct else "代",
+            "shared": "仅直销" if is_direct else "仅代销",
+            "limitPublic": MANUAL, "limitRemaining": MANUAL,
+            "changePct": chg, "strategy": "主仓·长期吃息",
+            "account": "main", "planAmount": per,
+            "estNav": s["estNav"] if s is not None else None,
+            "officialNav": off["nav"] if off is not None else (s["prevNav"] if s is not None else None),
+            "confirmedMv": e.get("confirmedMvBase"),
+            "pendingAmount": e.get("pendingAmount", 0),
+            "status": e.get("status"),
+        }
+        groups.setdefault(group_of(name, code), []).append(f)
+
+    group_order = ["场外纳斯达克100", "场外标普500", "低波红利", "其他QDII"]
+    out_groups = []
+    for g in group_order:
+        if g not in groups:
+            continue
+        fs = groups[g]
+        dsum = sum(x["planAmount"] for x in fs if x["status"] == "定投中" and x["maxDaily"].endswith("元/日"))
+        out_groups.append({
+            "title": g, "note": FUND_NOTES, "funds": fs,
+            "total": {"all": dsum, "agency": sum(x["planAmount"] for x in fs
+                                                 if x["status"] == "定投中" and x["channelMark"] == "代"
+                                                 and x["maxDaily"].endswith("元/日")),
+                      "direct": sum(x["planAmount"] for x in fs
+                                    if x["status"] == "定投中" and x["channelMark"] == "直"
+                                    and x["maxDaily"].endswith("元/日"))},
+        })
+
+    has_deduct = bool(events)
+    log = [{"time": stamp, "level": "INFO", "msg": "真实公开行情采集完成：" + trade_note}]
+    for ev in events:
+        log.append({"time": stamp, "level": "DEDUCT", "msg": ev})
+    for w in warnings:
+        log.append({"time": stamp, "level": "ERROR", "msg": w})
+
+    meta = {
+        "isTestData": False,
+        "requirePasscode": ledger.get("requirePasscode", True),
+        "passcodeHash": ledger.get("passcodeHash", ""),
+        "updatedAt": stamp,
+        "tradeDay": True,
+        "todayIsInvestDay": has_deduct,
+        "collectStatus": "ok" if not warnings else "partial",
+        "collectNote": "真实公开行情（新浪估值 + 腾讯净值/指数）；费率、限额、确认份额与成本需人工复核",
+        "frequencyNote": "交易日 9:20、14:00（北京时间）后台自动采集；非交易日自动跳过；页面 60 秒刷新仅重读快照",
+        "snapshotLabel": "真实快照 · " + today_str,
+        "asOf": stamp,
+    }
+    return {
+        "meta": meta,
+        "market": index_list,
+        "groups": out_groups,
+        "plans": {
+            "main": {
+                "name": "主账户 · 长期养老底仓定投（真实计划）",
+                "isInvestDay": has_deduct,
+                "totalAmount": daily_total + monthly_total,
+                "rule": "每日定投仅交易日扣款、不顺延；每月按扣款日；长期持有吃股息，不赚价差",
+                "items": main_items,
+                "takeProfit": "不设常规止盈线；退出只看分红逻辑是否破坏",
+                "distanceText": "每日定投 " + str(daily_total) + " 元/交易日 + 每月定投 "
+                                + str(monthly_total) + " 元（两笔红利）",
+            },
+            "wife": {
+                "name": "妻子账户 · 微笑曲线波段仓（待补充真实计划）",
+                "isInvestDay": False,
+                "totalAmount": 0,
+                "rule": "【待用户提供真实基金清单、金额与梯度规则】当前不填虚构数据",
+                "items": [],
+                "takeProfit": "—",
+                "distanceText": "—",
+                "restart": "—",
+            },
+        },
+        "notices": [
+            "QDII 存在净值时差：扣款日 ≠ 确认日 ≠ 成交净值日（常见 T+2），叠加美股时差与汇率波动，页面估值仅供参考。",
+            "费率、公示单日申购限额、实际剩余额度公开接口无法获取，统一标【无法自动获取，请人工复核】；妻子账户真实计划待补充。",
+            "份额、成本、在途、确认入账维持用户核对后人工回填；每日定投在途按交易日自动累加，确认后可用 refresh.py --confirm 冲销。",
+            "非交易日自动跳过采集与定投校验，保留上次快照；本页与前端口令仅防误看，公网链接无强鉴权。",
+        ],
+        "log": log,
+    }
+
+
+def main():
+    tz_bj = dt.timezone(dt.timedelta(hours=8))
+    now = dt.datetime.now(tz_bj)
+    today_str = now.strftime("%Y-%m-%d")
+    ledger = core.load_ledger()
+    core.migrate(ledger)
+    holidays = set(ledger.get("holidays", []))
+
+    # 非交易日：保留上次快照，仅追加一条 SKIP 记录
+    if not core.is_trade_day(now.date(), holidays):
+        if os.path.exists(MONITOR_JSON):
+            with open(MONITOR_JSON, encoding="utf-8") as f:
+                d = json.load(f)
+            d["meta"]["tradeDay"] = False
+            d["meta"]["todayIsInvestDay"] = False
+            d["meta"]["collectStatus"] = "skip"
+            d["meta"]["frequencyNote"] = "非交易日，未更新；保留上次快照"
+            d.setdefault("log", []).append({"time": now.strftime("%Y-%m-%d %H:%M:%S"),
+                                            "level": "SKIP", "msg": "非交易日，自动跳过采集与定投校验"})
+            d["log"] = d["log"][-60:]
+            with open(MONITOR_JSON, "w", encoding="utf-8") as f:
+                json.dump(d, f, ensure_ascii=False, indent=2)
+        print("非交易日，监控看板跳过采集，保留上次快照")
+        return
+
+    events, trade_note = core.advance_deductions(ledger, today_str, now.date())
+    core.save_ledger(ledger)
+    warnings = []
+    sina = {}
+    try:
+        sina = core.parse_sina(core.fetch("https://hq.sinajs.cn/list=" +
+                                          ",".join("fu_" + m[0] for m in core.META),
+                                          referer="https://finance.sina.com.cn/", encoding="gbk"))
+    except Exception as e:
+        warnings.append("新浪盘中估值请求失败：%s" % e)
+    tx_nav = {}
+    try:
+        tx_nav = core.parse_tencent_jj(core.fetch("https://qt.gtimg.cn/q=" +
+                                                  ",".join("jj" + m[0] for m in core.META),
+                                                  encoding="gbk"))
+    except Exception as e:
+        warnings.append("腾讯净值请求失败：%s" % e)
+    index_list = fetch_indexes()
+    if not index_list:
+        warnings.append("指数行情请求失败")
+
+    payload = build_monitor(ledger, sina, tx_nav, index_list, now, warnings, events, trade_note)
+    with open(MONITOR_JSON, "w", encoding="utf-8") as f:
+        json.dump(payload, f, ensure_ascii=False, indent=2)
+    print("监控看板采集完成 %s | 指数 %d | 估值 %d/27 | 新增在途 %d 笔 | 警告 %d" % (
+        payload["meta"]["updatedAt"], len(index_list), len(sina), len(events), len(warnings)))
+
+
+if __name__ == "__main__":
+    main()
