@@ -37,8 +37,10 @@ os.makedirs(os.path.dirname(LOG_FILE), exist_ok=True)
 
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"
 
-# 27 只元信息（名称/代码/渠道/份额类别/用户表持仓收益率）
-META = [
+# 元信息来自手机端可维护的 funds_config.json（缺失时回落到内置基线）
+from sync_config import load_meta, load_config, sync as sync_funds_config
+
+DEFAULT_META = [
     ("021778", "广发纳指100ETF联接(QDII)人民币F", "广发直销", "F", -1.38),
     ("021000", "南方纳斯达克100指数发起(QDII)I", "南方直销", "I", 0.00),
     ("017436", "华宝纳斯达克精选股票发起式(QDII)A", "支付宝", "A", 3.98),
@@ -67,6 +69,18 @@ META = [
     ("019441", "万家纳斯达克100指数发起式(QDII)A", "支付宝", "A", 2.34),
     ("019524", "华泰柏瑞纳斯达克100ETF发起式联接(QDII)A", "支付宝", "A", 2.11),
 ]
+
+
+def _load_meta():
+    cfg = load_config()
+    funds = cfg.get("funds")
+    if funds:
+        return [(str(f["code"]), f.get("name", ""), f.get("channel", "支付宝"),
+                 f.get("cls", ""), f.get("userPct", 0)) for f in funds]
+    return DEFAULT_META
+
+
+META = _load_meta()
 
 
 def fetch(url, referer=None, encoding="utf-8", timeout=15):
@@ -306,9 +320,13 @@ def main():
     today_str = today.strftime("%Y-%m-%d")
     stamp = now.strftime("%Y-%m-%d %H:%M:%S")
     warnings = []
+    META = _load_meta()
     codes = [m[0] for m in META]
     ledger = load_ledger()
+    cfg_changes = sync_funds_config(ledger, load_config(), today_str)
     migrate(ledger)
+    for c in cfg_changes:
+        ledger_log(ledger, "CONFIG", c, today_str)
     holidays = set(ledger.get("holidays", []))
     if not is_trade_day(today, holidays):
         ledger_log(ledger, "SKIP", "非交易日，自动跳过采集与定投，保留上次快照", today_str)
