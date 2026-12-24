@@ -22,6 +22,8 @@
     --blue:#2f7fd1;
     --gray-tag:#68788a;
     --amber-tag:#b87316;
+    --gold:#c9a24c;
+    --gold-soft:#faf4e4;
   }
   *{box-sizing:border-box;margin:0;padding:0;}
   html,body{background:var(--bg);color:var(--text);}
@@ -45,9 +47,17 @@
   .time-line{margin-top:8px;background:var(--panel);border:1px solid var(--hairline);border-radius:10px;padding:9px 12px;font-size:13px;color:var(--muted);line-height:1.6;}
   .time-line b{color:var(--text);font-weight:500;}
 
-  header{padding:18px 0 12px;}
+  header{padding:18px 0 12px;position:relative;}
+  header::before{
+    content:"";display:block;height:3px;border-radius:99px;margin-bottom:14px;
+    background:linear-gradient(90deg,rgba(201,162,76,.65),rgba(201,162,76,.18) 55%,transparent);
+  }
   .head-top{display:flex;align-items:center;justify-content:space-between;gap:12px;}
-  .head-title{font-size:20px;font-weight:700;letter-spacing:.02em;}
+  .head-title{font-size:20px;font-weight:700;letter-spacing:.02em;display:flex;align-items:center;gap:9px;}
+  .head-title::before{
+    content:"";width:8px;height:8px;border-radius:2px;background:linear-gradient(135deg,#e0c078,#c3993f);
+    transform:rotate(45deg);flex:none;box-shadow:0 0 0 3px rgba(201,162,76,.12);
+  }
   .head-sub{font-size:13px;color:var(--muted);margin-top:4px;line-height:1.5;}
   .seg{display:flex;background:var(--panel);border:1px solid var(--hairline);border-radius:10px;padding:3px;gap:2px;flex:none;}
   .seg button{
@@ -76,7 +86,7 @@
   }
   .index-strip{
     margin-top:14px;display:flex;align-items:center;justify-content:space-between;
-    background:linear-gradient(90deg,#e9f1fb,#f8fbff);border:1px solid var(--hairline);
+    background:linear-gradient(90deg,#e9f1fb 0%,#f8fbff 55%,#fcf7e8 100%);border:1px solid rgba(201,162,76,.26);
     border-radius:14px;padding:14px 16px;
   }
   .index-name{font-size:14px;font-weight:500;}
@@ -89,6 +99,10 @@
   .kpi-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:14px;}
   .kpi{background:var(--panel);border:1px solid var(--hairline);border-radius:14px;padding:14px 16px;box-shadow:0 1px 3px rgba(31,42,55,.04);}
   .kpi.pending-kpi{border-color:rgba(194,129,30,.30);background:linear-gradient(180deg,rgba(194,129,30,.07),var(--panel));}
+  .kpi:first-child{
+    border-color:rgba(201,162,76,.34);
+    background:linear-gradient(180deg,rgba(201,162,76,.10),var(--panel) 72%);
+  }
   .kpi .label{font-size:14px;color:var(--muted);}
   .kpi .val{font-size:22px;font-weight:700;margin-top:6px;}
   .kpi .val.up{color:var(--up);}
