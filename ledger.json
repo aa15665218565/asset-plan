@@ -11,12 +11,13 @@
       "per": 200,
       "deductRule": "tradeDay",
       "deductDay": null,
-      "lastDeductDate": "2026-12-24",
-      "pendingAmount": 400.0,
-      "pendingPeriods": 2,
+      "lastDeductDate": "2026-12-25",
+      "pendingAmount": 600.0,
+      "pendingPeriods": 3,
       "pendingDates": [
         "2026-12-23",
-        "2026-12-24"
+        "2026-12-24",
+        "2026-12-25"
       ],
       "confirmedShares": 53.13,
       "cost": 400.0,
@@ -43,12 +44,13 @@
       "per": 200,
       "deductRule": "tradeDay",
       "deductDay": null,
-      "lastDeductDate": "2026-12-24",
-      "pendingAmount": 400.0,
-      "pendingPeriods": 2,
+      "lastDeductDate": "2026-12-25",
+      "pendingAmount": 600.0,
+      "pendingPeriods": 3,
       "pendingDates": [
         "2026-12-23",
-        "2026-12-24"
+        "2026-12-24",
+        "2026-12-25"
       ],
       "confirmedShares": 94.29,
       "cost": 200.0,
@@ -175,10 +177,12 @@
       "per": 1,
       "deductRule": "tradeDay",
       "deductDay": null,
-      "lastDeductDate": "2026-12-24",
-      "pendingAmount": 2.0,
-      "pendingPeriods": 2,
-      "pendingDates": [],
+      "lastDeductDate": "2026-12-25",
+      "pendingAmount": 3.0,
+      "pendingPeriods": 3,
+      "pendingDates": [
+        "2026-12-25"
+      ],
       "confirmedShares": 95.28,
       "cost": 152.0,
       "snapshotMv": 155.99,
@@ -250,10 +254,12 @@
       "per": 5,
       "deductRule": "tradeDay",
       "deductDay": null,
-      "lastDeductDate": "2026-12-24",
-      "pendingAmount": 10.0,
-      "pendingPeriods": 2,
-      "pendingDates": [],
+      "lastDeductDate": "2026-12-25",
+      "pendingAmount": 15.0,
+      "pendingPeriods": 3,
+      "pendingDates": [
+        "2026-12-25"
+      ],
       "confirmedShares": 1.32,
       "cost": 10.0,
       "snapshotMv": 19.91,
@@ -325,10 +331,12 @@
       "per": 10,
       "deductRule": "tradeDay",
       "deductDay": null,
-      "lastDeductDate": "2026-12-24",
-      "pendingAmount": 20.0,
-      "pendingPeriods": 2,
-      "pendingDates": [],
+      "lastDeductDate": "2026-12-25",
+      "pendingAmount": 30.0,
+      "pendingPeriods": 3,
+      "pendingDates": [
+        "2026-12-25"
+      ],
       "confirmedShares": 132.99,
       "cost": 180.0,
       "snapshotMv": 204.24,
@@ -375,10 +383,12 @@
       "per": 10,
       "deductRule": "tradeDay",
       "deductDay": null,
-      "lastDeductDate": "2026-12-24",
-      "pendingAmount": 20.0,
-      "pendingPeriods": 2,
-      "pendingDates": [],
+      "lastDeductDate": "2026-12-25",
+      "pendingAmount": 30.0,
+      "pendingPeriods": 3,
+      "pendingDates": [
+        "2026-12-25"
+      ],
       "confirmedShares": 57.3,
       "cost": 180.0,
       "snapshotMv": 204.24,
@@ -400,10 +410,12 @@
       "per": 100,
       "deductRule": "tradeDay",
       "deductDay": null,
-      "lastDeductDate": "2026-12-24",
-      "pendingAmount": 200.0,
-      "pendingPeriods": 2,
-      "pendingDates": [],
+      "lastDeductDate": "2026-12-25",
+      "pendingAmount": 300.0,
+      "pendingPeriods": 3,
+      "pendingDates": [
+        "2026-12-25"
+      ],
       "confirmedShares": 716.29,
       "cost": 1300.0,
       "snapshotMv": 1538.39,
@@ -500,10 +512,12 @@
       "per": 5,
       "deductRule": "tradeDay",
       "deductDay": null,
-      "lastDeductDate": "2026-12-24",
-      "pendingAmount": 10.0,
-      "pendingPeriods": 2,
-      "pendingDates": [],
+      "lastDeductDate": "2026-12-25",
+      "pendingAmount": 15.0,
+      "pendingPeriods": 3,
+      "pendingDates": [
+        "2026-12-25"
+      ],
       "confirmedShares": 16.9,
       "cost": 95.0,
       "snapshotMv": 107.18,
@@ -550,10 +564,12 @@
       "per": 50,
       "deductRule": "tradeDay",
       "deductDay": null,
-      "lastDeductDate": "2026-12-24",
-      "pendingAmount": 100.0,
-      "pendingPeriods": 2,
-      "pendingDates": [],
+      "lastDeductDate": "2026-12-25",
+      "pendingAmount": 150.0,
+      "pendingPeriods": 3,
+      "pendingDates": [
+        "2026-12-25"
+      ],
       "confirmedShares": 305.26,
       "cost": 850.0,
       "snapshotMv": 948.74,
@@ -575,10 +591,12 @@
       "per": 10,
       "deductRule": "tradeDay",
       "deductDay": null,
-      "lastDeductDate": "2026-12-24",
-      "pendingAmount": 20.0,
-      "pendingPeriods": 2,
-      "pendingDates": [],
+      "lastDeductDate": "2026-12-25",
+      "pendingAmount": 30.0,
+      "pendingPeriods": 3,
+      "pendingDates": [
+        "2026-12-25"
+      ],
       "confirmedShares": 86.69,
       "cost": 180.0,
       "snapshotMv": 203.89,
@@ -625,10 +643,12 @@
       "per": 10,
       "deductRule": "tradeDay",
       "deductDay": null,
-      "lastDeductDate": "2026-12-24",
-      "pendingAmount": 20.0,
-      "pendingPeriods": 2,
-      "pendingDates": [],
+      "lastDeductDate": "2026-12-25",
+      "pendingAmount": 30.0,
+      "pendingPeriods": 3,
+      "pendingDates": [
+        "2026-12-25"
+      ],
       "confirmedShares": 4.82,
       "cost": 20.0,
       "snapshotMv": 39.86,
@@ -650,12 +670,13 @@
       "per": 5,
       "deductRule": "tradeDay",
       "deductDay": null,
-      "lastDeductDate": "2026-12-24",
-      "pendingAmount": 10.0,
-      "pendingPeriods": 2,
+      "lastDeductDate": "2026-12-25",
+      "pendingAmount": 15.0,
+      "pendingPeriods": 3,
       "pendingDates": [
         "2026-12-25",
-        "2026-12-28"
+        "2026-12-28",
+        "2026-12-25"
       ],
       "confirmedShares": 58.74,
       "cost": 90.0,
@@ -678,12 +699,13 @@
       "per": 5,
       "deductRule": "tradeDay",
       "deductDay": null,
-      "lastDeductDate": "2026-12-24",
-      "pendingAmount": 10.0,
-      "pendingPeriods": 2,
+      "lastDeductDate": "2026-12-25",
+      "pendingAmount": 15.0,
+      "pendingPeriods": 3,
       "pendingDates": [
         "2026-12-25",
-        "2026-12-28"
+        "2026-12-28",
+        "2026-12-25"
       ],
       "confirmedShares": 59.95,
       "cost": 90.0,
@@ -777,10 +799,80 @@
       "time": "2026-12-24 17:09",
       "level": "INFO",
       "msg": "交易日扣款已记账（或今日已扣）"
+    },
+    {
+      "time": "2026-12-25 10:16",
+      "level": "DEDUCT",
+      "msg": "021778 每日定投 +200.00 元（待确认在途）"
+    },
+    {
+      "time": "2026-12-25 10:16",
+      "level": "DEDUCT",
+      "msg": "021000 每日定投 +200.00 元（待确认在途）"
+    },
+    {
+      "time": "2026-12-25 10:16",
+      "level": "DEDUCT",
+      "msg": "017641 每日定投 +1.00 元（待确认在途）"
+    },
+    {
+      "time": "2026-12-25 10:16",
+      "level": "DEDUCT",
+      "msg": "270042 每日定投 +5.00 元（待确认在途）"
+    },
+    {
+      "time": "2026-12-25 10:16",
+      "level": "DEDUCT",
+      "msg": "019736 每日定投 +10.00 元（待确认在途）"
+    },
+    {
+      "time": "2026-12-25 10:16",
+      "level": "DEDUCT",
+      "msg": "539001 每日定投 +10.00 元（待确认在途）"
+    },
+    {
+      "time": "2026-12-25 10:16",
+      "level": "DEDUCT",
+      "msg": "022525 每日定投 +100.00 元（待确认在途）"
+    },
+    {
+      "time": "2026-12-25 10:16",
+      "level": "DEDUCT",
+      "msg": "000834 每日定投 +5.00 元（待确认在途）"
+    },
+    {
+      "time": "2026-12-25 10:16",
+      "level": "DEDUCT",
+      "msg": "096001 每日定投 +50.00 元（待确认在途）"
+    },
+    {
+      "time": "2026-12-25 10:16",
+      "level": "DEDUCT",
+      "msg": "016452 每日定投 +10.00 元（待确认在途）"
+    },
+    {
+      "time": "2026-12-25 10:16",
+      "level": "DEDUCT",
+      "msg": "160213 每日定投 +10.00 元（待确认在途）"
+    },
+    {
+      "time": "2026-12-25 10:16",
+      "level": "DEDUCT",
+      "msg": "019441 每日定投 +5.00 元（待确认在途）"
+    },
+    {
+      "time": "2026-12-25 10:16",
+      "level": "DEDUCT",
+      "msg": "019524 每日定投 +5.00 元（待确认在途）"
+    },
+    {
+      "time": "2026-12-25 10:16",
+      "level": "INFO",
+      "msg": "交易日扣款已记账（或今日已扣）"
     }
   ],
   "pendingPolicy": "2026-12-24 APP 与交易记录核对定稿：13 只在途合计 1222 元（支付宝 422 + 直销 800），均已核实；成本取交易记录已确认本金，不用成本价×份额或市值反算",
   "requirePasscode": false,
   "passcodeHash": "92925488b28ab12584ac8fcaa8a27a0f497b2c62940c8f4fbc8ef19ebc87c43e",
-  "lastConfigSync": "2026-12-24"
+  "lastConfigSync": "2026-12-25"
 }
