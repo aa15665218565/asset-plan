@@ -12,8 +12,8 @@
       "deductRule": "tradeDay",
       "deductDay": null,
       "lastDeductDate": "2026-12-25",
-      "pendingAmount": 600.0,
-      "pendingPeriods": 3,
+      "pendingAmount": 400.0,
+      "pendingPeriods": 2,
       "pendingDates": [
         "2026-12-23",
         "2026-12-24",
@@ -45,8 +45,8 @@
       "deductRule": "tradeDay",
       "deductDay": null,
       "lastDeductDate": "2026-12-25",
-      "pendingAmount": 600.0,
-      "pendingPeriods": 3,
+      "pendingAmount": 400.0,
+      "pendingPeriods": 2,
       "pendingDates": [
         "2026-12-23",
         "2026-12-24",
@@ -178,8 +178,8 @@
       "deductRule": "tradeDay",
       "deductDay": null,
       "lastDeductDate": "2026-12-25",
-      "pendingAmount": 3.0,
-      "pendingPeriods": 3,
+      "pendingAmount": 2.0,
+      "pendingPeriods": 2,
       "pendingDates": [
         "2026-12-25"
       ],
@@ -255,8 +255,8 @@
       "deductRule": "tradeDay",
       "deductDay": null,
       "lastDeductDate": "2026-12-25",
-      "pendingAmount": 15.0,
-      "pendingPeriods": 3,
+      "pendingAmount": 10.0,
+      "pendingPeriods": 2,
       "pendingDates": [
         "2026-12-25"
       ],
@@ -332,8 +332,8 @@
       "deductRule": "tradeDay",
       "deductDay": null,
       "lastDeductDate": "2026-12-25",
-      "pendingAmount": 30.0,
-      "pendingPeriods": 3,
+      "pendingAmount": 20.0,
+      "pendingPeriods": 2,
       "pendingDates": [
         "2026-12-25"
       ],
@@ -384,8 +384,8 @@
       "deductRule": "tradeDay",
       "deductDay": null,
       "lastDeductDate": "2026-12-25",
-      "pendingAmount": 30.0,
-      "pendingPeriods": 3,
+      "pendingAmount": 20.0,
+      "pendingPeriods": 2,
       "pendingDates": [
         "2026-12-25"
       ],
@@ -411,8 +411,8 @@
       "deductRule": "tradeDay",
       "deductDay": null,
       "lastDeductDate": "2026-12-25",
-      "pendingAmount": 300.0,
-      "pendingPeriods": 3,
+      "pendingAmount": 200.0,
+      "pendingPeriods": 2,
       "pendingDates": [
         "2026-12-25"
       ],
@@ -513,8 +513,8 @@
       "deductRule": "tradeDay",
       "deductDay": null,
       "lastDeductDate": "2026-12-25",
-      "pendingAmount": 15.0,
-      "pendingPeriods": 3,
+      "pendingAmount": 10.0,
+      "pendingPeriods": 2,
       "pendingDates": [
         "2026-12-25"
       ],
@@ -565,8 +565,8 @@
       "deductRule": "tradeDay",
       "deductDay": null,
       "lastDeductDate": "2026-12-25",
-      "pendingAmount": 150.0,
-      "pendingPeriods": 3,
+      "pendingAmount": 100.0,
+      "pendingPeriods": 2,
       "pendingDates": [
         "2026-12-25"
       ],
@@ -592,8 +592,8 @@
       "deductRule": "tradeDay",
       "deductDay": null,
       "lastDeductDate": "2026-12-25",
-      "pendingAmount": 30.0,
-      "pendingPeriods": 3,
+      "pendingAmount": 20.0,
+      "pendingPeriods": 2,
       "pendingDates": [
         "2026-12-25"
       ],
@@ -644,8 +644,8 @@
       "deductRule": "tradeDay",
       "deductDay": null,
       "lastDeductDate": "2026-12-25",
-      "pendingAmount": 30.0,
-      "pendingPeriods": 3,
+      "pendingAmount": 20.0,
+      "pendingPeriods": 2,
       "pendingDates": [
         "2026-12-25"
       ],
@@ -671,8 +671,8 @@
       "deductRule": "tradeDay",
       "deductDay": null,
       "lastDeductDate": "2026-12-25",
-      "pendingAmount": 15.0,
-      "pendingPeriods": 3,
+      "pendingAmount": 10.0,
+      "pendingPeriods": 2,
       "pendingDates": [
         "2026-12-25",
         "2026-12-28",
@@ -700,8 +700,8 @@
       "deductRule": "tradeDay",
       "deductDay": null,
       "lastDeductDate": "2026-12-25",
-      "pendingAmount": 15.0,
-      "pendingPeriods": 3,
+      "pendingAmount": 10.0,
+      "pendingPeriods": 2,
       "pendingDates": [
         "2026-12-25",
         "2026-12-28",
@@ -867,6 +867,81 @@
     },
     {
       "time": "2026-12-25 10:16",
+      "level": "INFO",
+      "msg": "交易日扣款已记账（或今日已扣）"
+    },
+    {
+      "time": "2026-12-25 14:55",
+      "level": "CONFIG",
+      "msg": "更新 021778 广发纳指100ETF联接(QDII)人民币F"
+    },
+    {
+      "time": "2026-12-25 14:55",
+      "level": "CONFIG",
+      "msg": "更新 021000 南方纳斯达克100指数发起(QDII)I"
+    },
+    {
+      "time": "2026-12-25 14:55",
+      "level": "CONFIG",
+      "msg": "更新 017641 摩根标普500指数(QDII)人民币A"
+    },
+    {
+      "time": "2026-12-25 14:55",
+      "level": "CONFIG",
+      "msg": "更新 270042 广发纳指100ETF联接人民币(QDII)A"
+    },
+    {
+      "time": "2026-12-25 14:55",
+      "level": "CONFIG",
+      "msg": "更新 019736 宝盈纳斯达克100指数发起(QDII)A人民币"
+    },
+    {
+      "time": "2026-12-25 14:55",
+      "level": "CONFIG",
+      "msg": "更新 539001 建信纳斯达克100指数(QDII)A人民币"
+    },
+    {
+      "time": "2026-12-25 14:55",
+      "level": "CONFIG",
+      "msg": "更新 022525 天弘纳斯达克100指数发起(QDII)D"
+    },
+    {
+      "time": "2026-12-25 14:55",
+      "level": "CONFIG",
+      "msg": "更新 000834 大成纳斯达克100ETF联接(QDII)A"
+    },
+    {
+      "time": "2026-12-25 14:55",
+      "level": "CONFIG",
+      "msg": "更新 096001 大成标普500等权重指数(QDII)A人民币"
+    },
+    {
+      "time": "2026-12-25 14:55",
+      "level": "CONFIG",
+      "msg": "更新 016452 南方纳斯达克100指数发起(QDII)A"
+    },
+    {
+      "time": "2026-12-25 14:55",
+      "level": "CONFIG",
+      "msg": "更新 160213 国泰纳斯达克100指数(LOF)"
+    },
+    {
+      "time": "2026-12-25 14:55",
+      "level": "CONFIG",
+      "msg": "更新 019441 万家纳斯达克100指数发起式(QDII)A"
+    },
+    {
+      "time": "2026-12-25 14:55",
+      "level": "CONFIG",
+      "msg": "更新 019524 华泰柏瑞纳斯达克100ETF发起式联接(QDII)A"
+    },
+    {
+      "time": "2026-12-25 14:55",
+      "level": "INFO",
+      "msg": "交易日扣款已记账（或今日已扣）"
+    },
+    {
+      "time": "2026-12-25 14:55",
       "level": "INFO",
       "msg": "交易日扣款已记账（或今日已扣）"
     }
