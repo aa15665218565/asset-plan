@@ -1,10 +1,10 @@
 {
   "meta": {
     "isTestData": false,
-    "cumulativeInvested": 22661.0,
+    "cumulativeInvested": 22050.0,
     "cumulativeConfirmedCost": 20828.0,
-    "cumulativePending": 1833.0,
-    "updatedAt": "2026-12-31 10:13:32",
+    "cumulativePending": 1222.0,
+    "updatedAt": "2026-12-31 14:57:27",
     "tradeDay": true,
     "todayIsInvestDay": true,
     "todayAmount": 611.0,
@@ -16,7 +16,7 @@
     "collectStatus": "ok",
     "frequencyNote": "交易日 9:20、14:00（北京时间）后台自动采集；非交易日自动跳过；页面 60 秒刷新仅重读快照",
     "snapshotLabel": "真实行情 · 2026-12-31",
-    "asOf": "2026-12-31 10:13:32"
+    "asOf": "2026-12-31 14:57:27"
   },
   "marketGroups": [
     {
@@ -134,7 +134,6 @@
           "monthAgoDate": "2026-11-30",
           "monthChangePct": -2.38,
           "spark": [
-            5401.53,
             5321.28,
             5319.67,
             5358.7,
@@ -155,6 +154,7 @@
             5490.88,
             5602.41,
             5447.39,
+            5241.14,
             5194.63
           ]
         }
@@ -166,12 +166,12 @@
         {
           "name": "上证指数",
           "code": "sh000001",
-          "value": 3580.33,
-          "changePct": -0.09,
-          "quoteTime": "20261231101330",
+          "value": 3611.04,
+          "changePct": 0.77,
+          "quoteTime": "20261231145703",
           "monthAgo": 3653.22,
           "monthAgoDate": "2026-12-01",
-          "monthChangePct": -2.0,
+          "monthChangePct": -1.15,
           "spark": [
             3667.76,
             3664.02,
@@ -194,18 +194,18 @@
             3553.67,
             3562.5,
             3583.57,
-            3580.33
+            3611.04
           ]
         },
         {
           "name": "深证成指",
           "code": "sz399001",
-          "value": 10389.71,
-          "changePct": 0.63,
-          "quoteTime": "20261231101330",
+          "value": 10501.67,
+          "changePct": 1.72,
+          "quoteTime": "20261231145703",
           "monthAgo": 11001.46,
           "monthAgoDate": "2026-12-01",
-          "monthChangePct": -5.56,
+          "monthChangePct": -4.54,
           "spark": [
             11062.43,
             11035.2,
@@ -228,18 +228,18 @@
             10274.88,
             10317.81,
             10324.18,
-            10389.71
+            10501.67
           ]
         },
         {
           "name": "创业板指",
           "code": "sz399006",
-          "value": 2200.71,
-          "changePct": 0.24,
-          "quoteTime": "20261231101330",
+          "value": 2227.7,
+          "changePct": 1.47,
+          "quoteTime": "20261231145703",
           "monthAgo": 2469.09,
           "monthAgoDate": "2026-12-01",
-          "monthChangePct": -10.87,
+          "monthChangePct": -9.78,
           "spark": [
             2484.3,
             2464.51,
@@ -262,18 +262,18 @@
             2194.4,
             2199.48,
             2195.34,
-            2200.71
+            2227.7
           ]
         },
         {
           "name": "科创50",
           "code": "sh000688",
-          "value": 1218.64,
-          "changePct": 0.06,
-          "quoteTime": "20261231101330",
+          "value": 1238.89,
+          "changePct": 1.72,
+          "quoteTime": "20261231145703",
           "monthAgo": 1371.68,
           "monthAgoDate": "2026-12-01",
-          "monthChangePct": -11.16,
+          "monthChangePct": -9.68,
           "spark": [
             1397.74,
             1383.2,
@@ -296,18 +296,18 @@
             1212.07,
             1216.62,
             1217.91,
-            1218.64
+            1238.89
           ]
         },
         {
           "name": "北证50",
           "code": "bj899050",
-          "value": 769.1,
-          "changePct": 1.35,
-          "quoteTime": "20261231101329",
+          "value": 777.66,
+          "changePct": 2.48,
+          "quoteTime": "20261231145714",
           "monthAgo": 858.31,
           "monthAgoDate": "2026-12-01",
-          "monthChangePct": -10.39,
+          "monthChangePct": -9.4,
           "spark": [
             858.31,
             879.99,
@@ -330,18 +330,19 @@
             768.51,
             769.24,
             770.11,
-            769.1
+            758.82,
+            777.66
           ]
         },
         {
           "name": "上证50",
           "code": "sh000016",
-          "value": 2786.01,
-          "changePct": -0.32,
-          "quoteTime": "20261231101330",
+          "value": 2816.75,
+          "changePct": 0.78,
+          "quoteTime": "20261231145703",
           "monthAgo": 2841.74,
           "monthAgoDate": "2026-12-01",
-          "monthChangePct": -1.96,
+          "monthChangePct": -0.88,
           "spark": [
             2839.0,
             2832.44,
@@ -364,18 +365,18 @@
             2748.94,
             2756.52,
             2794.98,
-            2786.01
+            2816.75
           ]
         },
         {
           "name": "沪深300",
           "code": "sh000300",
-          "value": 3949.82,
-          "changePct": -0.02,
-          "quoteTime": "20261231101330",
+          "value": 3986.03,
+          "changePct": 0.9,
+          "quoteTime": "20261231145703",
           "monthAgo": 4082.27,
           "monthAgoDate": "2026-12-01",
-          "monthChangePct": -3.24,
+          "monthChangePct": -2.36,
           "spark": [
             4076.09,
             4059.93,
@@ -398,18 +399,18 @@
             3899.96,
             3912.01,
             3950.52,
-            3949.82
+            3986.03
           ]
         },
         {
           "name": "中证A500",
           "code": "sh000510",
-          "value": 4737.4,
-          "changePct": 0.2,
-          "quoteTime": "20261231101330",
+          "value": 4789.07,
+          "changePct": 1.29,
+          "quoteTime": "20261231145703",
           "monthAgo": 4905.02,
           "monthAgoDate": "2026-12-01",
-          "monthChangePct": -3.42,
+          "monthChangePct": -2.36,
           "spark": [
             4911.48,
             4899.62,
@@ -432,18 +433,18 @@
             4679.42,
             4689.73,
             4727.97,
-            4737.4
+            4789.07
           ]
         },
         {
           "name": "中证500",
           "code": "sh000905",
-          "value": 6367.47,
-          "changePct": 0.89,
-          "quoteTime": "20261231101330",
+          "value": 6447.46,
+          "changePct": 2.16,
+          "quoteTime": "20261231145703",
           "monthAgo": 6496.36,
           "monthAgoDate": "2026-12-01",
-          "monthChangePct": -1.98,
+          "monthChangePct": -0.75,
           "spark": [
             6572.84,
             6594.31,
@@ -466,18 +467,18 @@
             6311.96,
             6316.01,
             6311.39,
-            6367.47
+            6447.46
           ]
         },
         {
           "name": "中证1000",
           "code": "sh000852",
-          "value": 5941.83,
-          "changePct": 1.06,
-          "quoteTime": "20261231101330",
+          "value": 6009.64,
+          "changePct": 2.22,
+          "quoteTime": "20261231145703",
           "monthAgo": 6195.44,
           "monthAgoDate": "2026-12-01",
-          "monthChangePct": -4.09,
+          "monthChangePct": -3.0,
           "spark": [
             6281.69,
             6315.79,
@@ -500,7 +501,7 @@
             5897.71,
             5933.72,
             5879.39,
-            5941.83
+            6009.64
           ]
         }
       ]
@@ -511,12 +512,12 @@
         {
           "name": "红利指数",
           "code": "sh000015",
-          "value": 3403.62,
-          "changePct": -0.78,
-          "quoteTime": "20261231101330",
+          "value": 3406.18,
+          "changePct": -0.7,
+          "quoteTime": "20261231145703",
           "monthAgo": 3293.16,
           "monthAgoDate": "2026-12-01",
-          "monthChangePct": 3.35,
+          "monthChangePct": 3.43,
           "spark": [
             3282.36,
             3273.36,
@@ -539,18 +540,18 @@
             3380.09,
             3378.58,
             3430.28,
-            3403.62
+            3406.18
           ]
         },
         {
           "name": "中证红利",
           "code": "sh000922",
-          "value": 5629.47,
-          "changePct": -0.66,
-          "quoteTime": "20261231101315",
+          "value": 5642.86,
+          "changePct": -0.43,
+          "quoteTime": "20261231145710",
           "monthAgo": 5494.0,
           "monthAgoDate": "2026-12-01",
-          "monthChangePct": 2.47,
+          "monthChangePct": 2.71,
           "spark": [
             5465.5,
             5457.49,
@@ -573,18 +574,18 @@
             5600.04,
             5597.65,
             5667.06,
-            5629.47
+            5642.86
           ]
         },
         {
           "name": "深证红利",
           "code": "sz399324",
-          "value": 7518.65,
-          "changePct": -0.1,
-          "quoteTime": "20261231101330",
+          "value": 7586.12,
+          "changePct": 0.8,
+          "quoteTime": "20261231145700",
           "monthAgo": 7391.51,
           "monthAgoDate": "2026-12-01",
-          "monthChangePct": 1.72,
+          "monthChangePct": 2.63,
           "spark": [
             7357.82,
             7325.66,
@@ -607,18 +608,18 @@
             7423.32,
             7417.54,
             7526.2,
-            7518.65
+            7586.12
           ]
         },
         {
           "name": "央企红利",
           "code": "sh000825",
-          "value": 3720.85,
-          "changePct": -0.57,
-          "quoteTime": "20261231101315",
+          "value": 3737.84,
+          "changePct": -0.12,
+          "quoteTime": "20261231145710",
           "monthAgo": 3624.29,
           "monthAgoDate": "2026-12-01",
-          "monthChangePct": 2.66,
+          "monthChangePct": 3.13,
           "spark": [
             3622.74,
             3607.12,
@@ -641,7 +642,7 @@
             3677.2,
             3668.49,
             3742.21,
-            3720.85
+            3737.84
           ]
         }
       ]
@@ -652,12 +653,12 @@
         {
           "name": "科创芯片",
           "code": "sh000685",
-          "value": 2726.04,
-          "changePct": -0.31,
-          "quoteTime": "20261231101330",
+          "value": 2772.21,
+          "changePct": 1.38,
+          "quoteTime": "20261231145703",
           "monthAgo": 3151.54,
           "monthAgoDate": "2026-12-01",
-          "monthChangePct": -13.5,
+          "monthChangePct": -12.04,
           "spark": [
             3224.69,
             3184.74,
@@ -680,18 +681,18 @@
             2715.43,
             2737.05,
             2734.46,
-            2726.04
+            2772.21
           ]
         },
         {
           "name": "国证算力",
           "code": "sz399363",
-          "value": 7274.76,
-          "changePct": 0.32,
-          "quoteTime": "20261231101330",
+          "value": 7362.19,
+          "changePct": 1.52,
+          "quoteTime": "20261231145703",
           "monthAgo": 8594.49,
           "monthAgoDate": "2026-12-01",
-          "monthChangePct": -15.36,
+          "monthChangePct": -14.34,
           "spark": [
             8826.4,
             8712.76,
@@ -714,18 +715,18 @@
             7194.78,
             7323.54,
             7251.79,
-            7274.76
+            7362.19
           ]
         },
         {
           "name": "中证TMT",
           "code": "sh000998",
-          "value": 2716.37,
-          "changePct": 1.42,
-          "quoteTime": "20261231101315",
+          "value": 2749.34,
+          "changePct": 2.65,
+          "quoteTime": "20261231145710",
           "monthAgo": 2970.14,
           "monthAgoDate": "2026-12-01",
-          "monthChangePct": -8.54,
+          "monthChangePct": -7.43,
           "spark": [
             3032.88,
             3015.49,
@@ -748,18 +749,18 @@
             2661.29,
             2691.03,
             2678.27,
-            2716.37
+            2749.34
           ]
         },
         {
           "name": "中证军工",
           "code": "sz399967",
-          "value": 9741.83,
-          "changePct": 1.97,
-          "quoteTime": "20261231101330",
+          "value": 9816.46,
+          "changePct": 2.76,
+          "quoteTime": "20261231145706",
           "monthAgo": 9799.53,
           "monthAgoDate": "2026-12-01",
-          "monthChangePct": -0.59,
+          "monthChangePct": 0.17,
           "spark": [
             9948.83,
             9994.28,
@@ -782,18 +783,18 @@
             9498.19,
             9594.27,
             9553.25,
-            9741.83
+            9816.46
           ]
         },
         {
           "name": "中证医药",
           "code": "sz399933",
-          "value": 7696.2,
-          "changePct": 0.18,
-          "quoteTime": "20261231101330",
+          "value": 7788.97,
+          "changePct": 1.39,
+          "quoteTime": "20261231145706",
           "monthAgo": 7684.2,
           "monthAgoDate": "2026-12-01",
-          "monthChangePct": 0.16,
+          "monthChangePct": 1.36,
           "spark": [
             7643.17,
             7671.54,
@@ -816,18 +817,18 @@
             7632.69,
             7626.46,
             7682.53,
-            7696.2
+            7788.97
           ]
         },
         {
           "name": "中证医疗",
           "code": "sz399989",
-          "value": 6653.28,
-          "changePct": 0.86,
-          "quoteTime": "20261231101330",
+          "value": 6754.15,
+          "changePct": 2.39,
+          "quoteTime": "20261231145703",
           "monthAgo": 6534.83,
           "monthAgoDate": "2026-12-01",
-          "monthChangePct": 1.81,
+          "monthChangePct": 3.36,
           "spark": [
             6521.02,
             6513.62,
@@ -850,18 +851,18 @@
             6591.45,
             6595.36,
             6596.69,
-            6653.28
+            6754.15
           ]
         },
         {
           "name": "中证消费",
           "code": "sh000932",
-          "value": 13626.25,
-          "changePct": -0.31,
-          "quoteTime": "20261231101330",
+          "value": 13714.38,
+          "changePct": 0.34,
+          "quoteTime": "20261231145703",
           "monthAgo": 13067.92,
           "monthAgoDate": "2026-12-01",
-          "monthChangePct": 4.27,
+          "monthChangePct": 4.95,
           "spark": [
             13172.94,
             13174.69,
@@ -884,18 +885,18 @@
             13471.2,
             13523.36,
             13668.01,
-            13626.25
+            13714.38
           ]
         },
         {
           "name": "中证白酒",
           "code": "sz399997",
-          "value": 7271.33,
-          "changePct": -0.57,
-          "quoteTime": "20261231101330",
+          "value": 7310.67,
+          "changePct": -0.03,
+          "quoteTime": "20261231145703",
           "monthAgo": 6720.15,
           "monthAgoDate": "2026-12-01",
-          "monthChangePct": 8.2,
+          "monthChangePct": 8.79,
           "spark": [
             6888.14,
             6893.0,
@@ -918,18 +919,18 @@
             7133.71,
             7181.15,
             7312.94,
-            7271.33
+            7310.67
           ]
         },
         {
           "name": "中证银行",
           "code": "sz399986",
-          "value": 8217.92,
-          "changePct": -1.5,
-          "quoteTime": "20261231101330",
+          "value": 8206.31,
+          "changePct": -1.64,
+          "quoteTime": "20261231145706",
           "monthAgo": 8063.08,
           "monthAgoDate": "2026-12-01",
-          "monthChangePct": 1.92,
+          "monthChangePct": 1.78,
           "spark": [
             8023.88,
             8027.49,
@@ -952,18 +953,18 @@
             8150.31,
             8226.68,
             8343.35,
-            8217.92
+            8206.31
           ]
         },
         {
           "name": "证券公司",
           "code": "sz399975",
-          "value": 665.4,
-          "changePct": 0.43,
-          "quoteTime": "20261231101330",
+          "value": 667.37,
+          "changePct": 0.73,
+          "quoteTime": "20261231145706",
           "monthAgo": 682.13,
           "monthAgoDate": "2026-12-01",
-          "monthChangePct": -2.45,
+          "monthChangePct": -2.16,
           "spark": [
             677.38,
             676.88,
@@ -986,18 +987,18 @@
             663.54,
             663.69,
             662.54,
-            665.4
+            667.37
           ]
         },
         {
           "name": "CS新能车",
           "code": "sz399976",
-          "value": 2905.51,
-          "changePct": 0.65,
-          "quoteTime": "20261231101330",
+          "value": 2944.3,
+          "changePct": 1.99,
+          "quoteTime": "20261231145703",
           "monthAgo": 2956.29,
           "monthAgoDate": "2026-12-01",
-          "monthChangePct": -1.72,
+          "monthChangePct": -0.41,
           "spark": [
             2922.18,
             2935.88,
@@ -1020,18 +1021,18 @@
             2859.89,
             2834.26,
             2886.85,
-            2905.51
+            2944.3
           ]
         },
         {
           "name": "中证新能",
           "code": "sz399808",
-          "value": 1731.06,
-          "changePct": 0.58,
-          "quoteTime": "20261231101330",
+          "value": 1752.47,
+          "changePct": 1.82,
+          "quoteTime": "20261231145706",
           "monthAgo": 1842.07,
           "monthAgoDate": "2026-12-01",
-          "monthChangePct": -6.03,
+          "monthChangePct": -4.86,
           "spark": [
             1834.72,
             1837.76,
@@ -1054,18 +1055,18 @@
             1734.05,
             1699.58,
             1721.15,
-            1731.06
+            1752.47
           ]
         },
         {
           "name": "中证环保",
           "code": "sh000827",
-          "value": 1314.13,
-          "changePct": 0.19,
-          "quoteTime": "20261231101330",
+          "value": 1326.36,
+          "changePct": 1.12,
+          "quoteTime": "20261231145703",
           "monthAgo": 1381.54,
           "monthAgoDate": "2026-12-01",
-          "monthChangePct": -4.88,
+          "monthChangePct": -3.99,
           "spark": [
             1375.08,
             1375.81,
@@ -1088,18 +1089,18 @@
             1316.06,
             1295.03,
             1311.67,
-            1314.13
+            1326.36
           ]
         },
         {
           "name": "中证传媒",
           "code": "sz399971",
-          "value": 1075.65,
-          "changePct": 1.77,
-          "quoteTime": "20261231101330",
+          "value": 1083.07,
+          "changePct": 2.47,
+          "quoteTime": "20261231145703",
           "monthAgo": 1101.91,
           "monthAgoDate": "2026-12-01",
-          "monthChangePct": -2.38,
+          "monthChangePct": -1.71,
           "spark": [
             1114.55,
             1111.73,
@@ -1122,7 +1123,7 @@
             1057.67,
             1060.28,
             1056.98,
-            1075.65
+            1083.07
           ]
         }
       ]
@@ -1133,12 +1134,12 @@
         {
           "name": "恒生指数",
           "code": "hkHSI",
-          "value": 22627.64,
-          "changePct": -0.42,
-          "quoteTime": "2026/12/31 09:58:26",
+          "value": 22773.48,
+          "changePct": 0.22,
+          "quoteTime": "2026/12/31 14:41:29",
           "monthAgo": 22800.89,
           "monthAgoDate": "2026-12-01",
-          "monthChangePct": -0.76,
+          "monthChangePct": -0.12,
           "spark": [
             22800.89,
             22663.35,
@@ -1161,18 +1162,18 @@
             22383.55,
             22496.09,
             22723.81,
-            22627.64
+            22773.48
           ]
         },
         {
           "name": "恒生科技",
           "code": "hkHSTECH",
-          "value": 3513.71,
-          "changePct": -0.33,
-          "quoteTime": "2026/12/31 09:58:26",
+          "value": 3528.55,
+          "changePct": 0.09,
+          "quoteTime": "2026/12/31 11:59:59",
           "monthAgo": 3587.07,
           "monthAgoDate": "2026-12-01",
-          "monthChangePct": -2.05,
+          "monthChangePct": -1.63,
           "spark": [
             3587.07,
             3540.35,
@@ -1195,18 +1196,18 @@
             3495.72,
             3512.56,
             3525.4,
-            3513.71
+            3528.55
           ]
         },
         {
           "name": "恒生国企指数",
           "code": "hkHSCEI",
-          "value": 7709.36,
-          "changePct": -0.29,
-          "quoteTime": "2026/12/31 09:58:26",
+          "value": 7753.47,
+          "changePct": 0.28,
+          "quoteTime": "2026/12/31 11:59:59",
           "monthAgo": 7676.59,
           "monthAgoDate": "2026-12-01",
-          "monthChangePct": 0.43,
+          "monthChangePct": 1.0,
           "spark": [
             7676.59,
             7605.91,
@@ -1229,7 +1230,7 @@
             7609.85,
             7646.54,
             7732.12,
-            7709.36
+            7753.47
           ]
         }
       ]
@@ -1376,14 +1377,13 @@
         {
           "name": "越南VN30",
           "code": "znb_VN30",
-          "value": 1670.04,
-          "changePct": 0.17,
-          "quoteTime": "2026-12-30 15:45:00",
-          "monthAgo": 1761.47,
-          "monthAgoDate": "2026-11-30",
-          "monthChangePct": -5.19,
+          "value": 1675.62,
+          "changePct": 0.33,
+          "quoteTime": "2026-12-31 14:42:00",
+          "monthAgo": 1785.42,
+          "monthAgoDate": "2026-12-01",
+          "monthChangePct": -6.15,
           "spark": [
-            1785.42,
             1772.48,
             1753.24,
             1766.97,
@@ -1404,20 +1404,20 @@
             1667.97,
             1646.54,
             1667.16,
-            1670.04
+            1670.04,
+            1675.62
           ]
         },
         {
           "name": "印度SENSEX",
           "code": "znb_SENSEX",
-          "value": 81642.69,
-          "changePct": -0.66,
-          "quoteTime": "2026-12-30 18:12:00",
-          "monthAgo": 85021.02,
-          "monthAgoDate": "2026-11-30",
-          "monthChangePct": -3.97,
+          "value": 81521.04,
+          "changePct": -0.03,
+          "quoteTime": "2026-12-31 14:42:05",
+          "monthAgo": 84483.08,
+          "monthAgoDate": "2026-12-01",
+          "monthChangePct": -3.51,
           "spark": [
-            85021.02,
             84483.08,
             83630.69,
             83367.37,
@@ -1438,7 +1438,8 @@
             82179.2,
             82519.08,
             82181.98,
-            81642.69
+            81546.42,
+            81521.04
           ]
         },
         {
@@ -1446,7 +1447,34 @@
           "code": "znb_KOSPI",
           "value": 5177.8,
           "changePct": -1.16,
-          "quoteTime": "2026-12-30 21:26:30"
+          "quoteTime": "2026-12-30 21:26:30",
+          "monthAgo": 5221.17,
+          "monthAgoDate": "2026-11-30",
+          "monthChangePct": -0.83,
+          "spark": [
+            5221.17,
+            5284.58,
+            5348.86,
+            5518.27,
+            5241.55,
+            5223.94,
+            5328.41,
+            5260.88,
+            5351.09,
+            5064.32,
+            5131.24,
+            5010.04,
+            5039.69,
+            5153.66,
+            5150.48,
+            5290.34,
+            5173.41,
+            5223.44,
+            5246.43,
+            5139.09,
+            5238.44,
+            5177.8
+          ]
         }
       ]
     },
@@ -1457,48 +1485,48 @@
           "name": "积存金金价",
           "code": "沪金99",
           "unit": "元/克",
-          "value": 760.5,
+          "value": 768.9,
           "prevClose": 765.53,
-          "changePct": -0.66,
-          "quoteTime": "2026-12-31 10:13:06",
-          "monthAgo": 779.99,
+          "changePct": 0.44,
+          "quoteTime": "2026-12-31 14:57:05",
+          "monthAgo": 782.68,
           "monthAgoDate": "2026-12-01",
-          "monthChangePct": -2.5,
+          "monthChangePct": -1.76,
           "spark": [
-            773.8,
-            786.0,
-            782.49,
-            807.83,
-            812.66,
-            807.4,
-            811.01,
-            789.99,
-            797.51,
-            798.46,
-            795.88,
-            797.47,
-            792.82,
-            789.58,
-            778.27,
-            778.61,
-            785.59,
-            782.25,
-            775.94,
-            778.9,
-            765.53,
-            760.5
+            782.68,
+            775.36,
+            791.62,
+            784.26,
+            809.12,
+            814.68,
+            808.2,
+            814.5,
+            789.66,
+            799.68,
+            798.66,
+            796.96,
+            797.5,
+            794.08,
+            790.66,
+            778.32,
+            778.56,
+            788.42,
+            781.72,
+            777.54,
+            779.14,
+            768.9
           ]
         },
         {
           "name": "纽约黄金",
           "code": "hf_GC",
-          "value": 3540.59,
-          "changePct": 0.2,
-          "quoteTime": "2026-12-31 10:13:30",
+          "value": 3583.44,
+          "changePct": 1.41,
+          "quoteTime": "2026-12-31 14:57:22",
           "unit": "美元/盎司",
           "monthAgo": 3632.0,
           "monthAgoDate": "2026-12-01",
-          "monthChangePct": -2.52,
+          "monthChangePct": -1.34,
           "spark": [
             3632.0,
             3686.0,
@@ -1521,19 +1549,19 @@
             3607.0,
             3555.9,
             3536.8,
-            3540.59
+            3583.44
           ]
         },
         {
           "name": "纽约白银",
           "code": "hf_SI",
-          "value": 40.65,
-          "changePct": 0.2,
-          "quoteTime": "2026-12-31 10:13:30",
+          "value": 42.54,
+          "changePct": 4.85,
+          "quoteTime": "2026-12-31 14:57:28",
           "unit": "美元/盎司",
           "monthAgo": 43.38,
           "monthAgoDate": "2026-12-01",
-          "monthChangePct": -6.28,
+          "monthChangePct": -1.93,
           "spark": [
             43.38,
             44.73,
@@ -1556,19 +1584,19 @@
             42.09,
             41.39,
             40.65,
-            40.65
+            42.54
           ]
         },
         {
           "name": "NYMEX原油",
           "code": "hf_CL",
-          "value": 78.67,
-          "changePct": 3.02,
-          "quoteTime": "2026-12-31 10:13:31",
+          "value": 79.76,
+          "changePct": 4.46,
+          "quoteTime": "2026-12-31 14:57:27",
           "unit": "美元/桶",
           "monthAgo": 86.32,
           "monthAgoDate": "2026-12-01",
-          "monthChangePct": -8.86,
+          "monthChangePct": -7.6,
           "spark": [
             86.32,
             87.42,
@@ -1591,7 +1619,7 @@
             80.11,
             78.75,
             77.43,
-            78.67
+            79.76
           ]
         }
       ]
@@ -1607,13 +1635,13 @@
       "addLine": 8.5,
       "divPer10k": 460,
       "note": "受煤价与电价政策影响大",
-      "price": 7.7,
-      "changePct": 0.65,
-      "quoteTime": "20261231101350",
+      "price": 7.76,
+      "changePct": 1.44,
+      "quoteTime": "20261231145741",
       "held": true,
       "zone": "加仓区",
-      "divYield": 5.08,
-      "addGapPct": -9.41
+      "divYield": 5.04,
+      "addGapPct": -8.71
     },
     {
       "code": "600019",
@@ -1624,13 +1652,13 @@
       "addLine": 5.9,
       "divPer10k": 450,
       "note": "盈利随钢价波动，分红随之起伏",
-      "price": 6.14,
-      "changePct": -0.32,
-      "quoteTime": "20261231101353",
+      "price": 6.16,
+      "changePct": 0.0,
+      "quoteTime": "20261231145741",
       "held": true,
       "zone": "试仓区",
-      "divYield": 4.32,
-      "addGapPct": 4.07
+      "divYield": 4.31,
+      "addGapPct": 4.41
     },
     {
       "code": "601668",
@@ -1641,13 +1669,30 @@
       "addLine": 4.4,
       "divPer10k": 530,
       "note": "基建央企，订单充足但估值长期偏低",
-      "price": 4.92,
-      "changePct": 0.41,
-      "quoteTime": "20261231101352",
+      "price": 4.93,
+      "changePct": 0.61,
+      "quoteTime": "20261231145740",
       "held": true,
       "zone": "试仓区",
-      "divYield": 4.74,
-      "addGapPct": 11.82
+      "divYield": 4.73,
+      "addGapPct": 12.05
+    },
+    {
+      "code": "601166",
+      "name": "兴业银行",
+      "sector": "股份行",
+      "watch": 21.0,
+      "trialLow": 18.0,
+      "addLine": 18.0,
+      "divPer10k": 530,
+      "note": "股份行，需持续跟踪资产质量",
+      "price": 20.17,
+      "changePct": -2.18,
+      "quoteTime": "20261231145740",
+      "held": true,
+      "zone": "试仓区",
+      "divYield": 4.73,
+      "addGapPct": 12.06
     },
     {
       "code": "600028",
@@ -1660,28 +1705,11 @@
       "note": "炼化+销售，周期弱于中石油",
       "price": 5.97,
       "changePct": -0.5,
-      "quoteTime": "20261231101353",
+      "quoteTime": "20261231145741",
       "held": true,
       "zone": "试仓区",
       "divYield": 4.17,
       "addGapPct": 12.64
-    },
-    {
-      "code": "601166",
-      "name": "兴业银行",
-      "sector": "股份行",
-      "watch": 21.0,
-      "trialLow": 18.0,
-      "addLine": 18.0,
-      "divPer10k": 530,
-      "note": "股份行，需持续跟踪资产质量",
-      "price": 20.32,
-      "changePct": -1.45,
-      "quoteTime": "20261231101352",
-      "held": true,
-      "zone": "试仓区",
-      "divYield": 4.69,
-      "addGapPct": 12.89
     },
     {
       "code": "000651",
@@ -1692,13 +1720,13 @@
       "addLine": 34.0,
       "divPer10k": 550,
       "note": "分红稳定，行业增长放缓",
-      "price": 39.56,
-      "changePct": -0.18,
-      "quoteTime": "20261231101351",
+      "price": 39.38,
+      "changePct": -0.63,
+      "quoteTime": "20261231145736",
       "held": true,
       "zone": "试仓区",
-      "divYield": 4.73,
-      "addGapPct": 16.35
+      "divYield": 4.75,
+      "addGapPct": 15.82
     },
     {
       "code": "601988",
@@ -1709,13 +1737,13 @@
       "addLine": 5.5,
       "divPer10k": 500,
       "note": "涉外业务多，汇率扰动大",
-      "price": 6.9,
-      "changePct": -2.13,
-      "quoteTime": "20261231101353",
+      "price": 6.93,
+      "changePct": -1.7,
+      "quoteTime": "20261231145741",
       "held": false,
       "zone": "观望区",
-      "divYield": 3.99,
-      "addGapPct": 25.45
+      "divYield": 3.97,
+      "addGapPct": 26.0
     },
     {
       "code": "600941",
@@ -1726,30 +1754,13 @@
       "addLine": 84.0,
       "divPer10k": 600,
       "note": "现金流扎实，分红承诺相对稳定",
-      "price": 106.25,
-      "changePct": -0.57,
-      "quoteTime": "20261231101350",
+      "price": 106.6,
+      "changePct": -0.24,
+      "quoteTime": "20261231145741",
       "held": false,
       "zone": "观望区",
-      "divYield": 4.74,
-      "addGapPct": 26.49
-    },
-    {
-      "code": "601398",
-      "name": "工商银行",
-      "sector": "国有大行",
-      "watch": 8.0,
-      "trialLow": 7.0,
-      "addLine": 7.0,
-      "divPer10k": 540,
-      "note": "分红稳定；净息差下行是主要变量",
-      "price": 8.86,
-      "changePct": -1.99,
-      "quoteTime": "20261231101353",
-      "held": false,
-      "zone": "观望区",
-      "divYield": 4.27,
-      "addGapPct": 26.57
+      "divYield": 4.73,
+      "addGapPct": 26.9
     },
     {
       "code": "601939",
@@ -1760,13 +1771,30 @@
       "addLine": 9.2,
       "divPer10k": 520,
       "note": "资产质量相对稳健；地产风险需跟踪",
-      "price": 11.66,
-      "changePct": -1.52,
-      "quoteTime": "20261231101352",
+      "price": 11.68,
+      "changePct": -1.35,
+      "quoteTime": "20261231145740",
       "held": false,
       "zone": "观望区",
       "divYield": 4.1,
-      "addGapPct": 26.74
+      "addGapPct": 26.96
+    },
+    {
+      "code": "601398",
+      "name": "工商银行",
+      "sector": "国有大行",
+      "watch": 8.0,
+      "trialLow": 7.0,
+      "addLine": 7.0,
+      "divPer10k": 540,
+      "note": "分红稳定；净息差下行是主要变量",
+      "price": 8.89,
+      "changePct": -1.66,
+      "quoteTime": "20261231145741",
+      "held": false,
+      "zone": "观望区",
+      "divYield": 4.25,
+      "addGapPct": 27.0
     },
     {
       "code": "601628",
@@ -1777,13 +1805,13 @@
       "addLine": 27.0,
       "divPer10k": 310,
       "note": "分红不是强项，更多是估值修复逻辑",
-      "price": 34.85,
-      "changePct": 0.23,
-      "quoteTime": "20261231101351",
+      "price": 35.04,
+      "changePct": 0.78,
+      "quoteTime": "20261231145742",
       "held": false,
       "zone": "观望区",
-      "divYield": 2.4,
-      "addGapPct": 29.07
+      "divYield": 2.39,
+      "addGapPct": 29.78
     },
     {
       "code": "601288",
@@ -1794,13 +1822,13 @@
       "addLine": 5.9,
       "divPer10k": 530,
       "note": "波动偏低，适合长期吃息",
-      "price": 7.7,
-      "changePct": -2.41,
-      "quoteTime": "20261231101352",
+      "price": 7.71,
+      "changePct": -2.28,
+      "quoteTime": "20261231145740",
       "held": false,
       "zone": "观望区",
       "divYield": 4.06,
-      "addGapPct": 30.51
+      "addGapPct": 30.68
     },
     {
       "code": "600938",
@@ -1811,13 +1839,13 @@
       "addLine": 24.0,
       "divPer10k": 520,
       "note": "高股息弹性标的，高度绑定油价",
-      "price": 31.52,
-      "changePct": 0.16,
-      "quoteTime": "20261231101352",
+      "price": 31.88,
+      "changePct": 1.3,
+      "quoteTime": "20261231145740",
       "held": false,
       "zone": "观望区",
-      "divYield": 3.96,
-      "addGapPct": 31.33
+      "divYield": 3.91,
+      "addGapPct": 32.83
     },
     {
       "code": "601658",
@@ -1828,13 +1856,13 @@
       "addLine": 4.4,
       "divPer10k": 480,
       "note": "零售优势强，股息略低于四大行",
-      "price": 5.83,
-      "changePct": -1.52,
-      "quoteTime": "20261231101352",
+      "price": 5.85,
+      "changePct": -1.18,
+      "quoteTime": "20261231145740",
       "held": false,
       "zone": "观望区",
-      "divYield": 3.62,
-      "addGapPct": 32.5
+      "divYield": 3.61,
+      "addGapPct": 32.95
     },
     {
       "code": "601728",
@@ -1845,13 +1873,13 @@
       "addLine": 5.4,
       "divPer10k": 500,
       "note": "与移动同类，资本开支是变量",
-      "price": 7.22,
-      "changePct": -0.41,
-      "quoteTime": "20261231101353",
+      "price": 7.25,
+      "changePct": 0.0,
+      "quoteTime": "20261231145741",
       "held": false,
       "zone": "观望区",
-      "divYield": 3.74,
-      "addGapPct": 33.7
+      "divYield": 3.72,
+      "addGapPct": 34.26
     },
     {
       "code": "601318",
@@ -1862,13 +1890,13 @@
       "addLine": 42.0,
       "divPer10k": 370,
       "note": "盈利波动大，分红稳定性弱于银行",
-      "price": 56.25,
-      "changePct": 0.05,
-      "quoteTime": "20261231101352",
+      "price": 56.52,
+      "changePct": 0.53,
+      "quoteTime": "20261231145740",
       "held": false,
       "zone": "观望区",
-      "divYield": 2.76,
-      "addGapPct": 33.93
+      "divYield": 2.75,
+      "addGapPct": 34.57
     },
     {
       "code": "600900",
@@ -1879,13 +1907,13 @@
       "addLine": 23.0,
       "divPer10k": 360,
       "note": "现金流最稳一类，股息率偏低但持续性强",
-      "price": 30.96,
-      "changePct": -1.37,
-      "quoteTime": "20261231101353",
+      "price": 31.08,
+      "changePct": -0.99,
+      "quoteTime": "20261231145741",
       "held": false,
       "zone": "观望区",
-      "divYield": 2.67,
-      "addGapPct": 34.61
+      "divYield": 2.66,
+      "addGapPct": 35.13
     },
     {
       "code": "600036",
@@ -1896,13 +1924,13 @@
       "addLine": 33.0,
       "divPer10k": 360,
       "note": "质量更好但估值高，股息率天然偏低",
-      "price": 44.8,
-      "changePct": -1.08,
-      "quoteTime": "20261231101352",
+      "price": 44.85,
+      "changePct": -0.97,
+      "quoteTime": "20261231145740",
       "held": false,
       "zone": "观望区",
       "divYield": 2.65,
-      "addGapPct": 35.76
+      "addGapPct": 35.91
     },
     {
       "code": "601857",
@@ -1913,13 +1941,13 @@
       "addLine": 9.5,
       "divPer10k": 430,
       "note": "强周期，油价下跌直接冲击分红",
-      "price": 12.91,
-      "changePct": -0.84,
-      "quoteTime": "20261231101352",
+      "price": 13.0,
+      "changePct": -0.15,
+      "quoteTime": "20261231145740",
       "held": false,
       "zone": "观望区",
-      "divYield": 3.16,
-      "addGapPct": 35.89
+      "divYield": 3.14,
+      "addGapPct": 36.84
     },
     {
       "code": "601328",
@@ -1930,13 +1958,13 @@
       "addLine": 6.5,
       "divPer10k": 550,
       "note": "大行里股息率通常较亮眼",
-      "price": 9.0,
-      "changePct": -1.96,
-      "quoteTime": "20261231101353",
+      "price": 8.94,
+      "changePct": -2.61,
+      "quoteTime": "20261231145741",
       "held": false,
       "zone": "观望区",
-      "divYield": 3.97,
-      "addGapPct": 38.46
+      "divYield": 4.0,
+      "addGapPct": 37.54
     },
     {
       "code": "000333",
@@ -1947,13 +1975,13 @@
       "addLine": 66.0,
       "divPer10k": 500,
       "note": "分红政策稳健，多元化更强",
-      "price": 95.16,
-      "changePct": -0.05,
-      "quoteTime": "20261231101351",
+      "price": 94.48,
+      "changePct": -0.77,
+      "quoteTime": "20261231145736",
       "held": false,
       "zone": "观望区",
-      "divYield": 3.47,
-      "addGapPct": 44.18
+      "divYield": 3.49,
+      "addGapPct": 43.15
     },
     {
       "code": "600350",
@@ -1964,13 +1992,13 @@
       "addLine": 7.2,
       "divPer10k": 520,
       "note": "公路现金流稳定，公用属性",
-      "price": 10.72,
-      "changePct": -0.46,
-      "quoteTime": "20261231101352",
+      "price": 10.73,
+      "changePct": -0.37,
+      "quoteTime": "20261231145740",
       "held": false,
       "zone": "观望区",
       "divYield": 3.49,
-      "addGapPct": 48.89
+      "addGapPct": 49.03
     },
     {
       "code": "601998",
@@ -1981,13 +2009,13 @@
       "addLine": 6.4,
       "divPer10k": 490,
       "note": "估值偏低，分红稳定度中等",
-      "price": 9.75,
-      "changePct": -1.22,
-      "quoteTime": "20261231101352",
+      "price": 9.7,
+      "changePct": -1.72,
+      "quoteTime": "20261231145740",
       "held": false,
       "zone": "观望区",
-      "divYield": 3.22,
-      "addGapPct": 52.34
+      "divYield": 3.23,
+      "addGapPct": 51.56
     },
     {
       "code": "601088",
@@ -1998,13 +2026,13 @@
       "addLine": 34.0,
       "divPer10k": 700,
       "note": "煤炭龙头，分红承诺强；煤价周期风险",
-      "price": 52.12,
-      "changePct": -1.34,
-      "quoteTime": "20261231101352",
+      "price": 52.4,
+      "changePct": -0.81,
+      "quoteTime": "20261231145740",
       "held": false,
       "zone": "观望区",
-      "divYield": 4.57,
-      "addGapPct": 53.29
+      "divYield": 4.54,
+      "addGapPct": 54.12
     },
     {
       "code": "601919",
@@ -2015,13 +2043,13 @@
       "addLine": 12.0,
       "divPer10k": 650,
       "note": "航运强周期，景气下行分红易下滑",
-      "price": 19.09,
-      "changePct": -0.93,
-      "quoteTime": "20261231101352",
+      "price": 19.13,
+      "changePct": -0.73,
+      "quoteTime": "20261231145740",
       "held": false,
       "zone": "观望区",
-      "divYield": 4.09,
-      "addGapPct": 59.08
+      "divYield": 4.08,
+      "addGapPct": 59.42
     },
     {
       "code": "001965",
@@ -2032,13 +2060,13 @@
       "addLine": 6.6,
       "divPer10k": 490,
       "note": "分散多条路产的高速平台",
-      "price": 10.9,
-      "changePct": -1.71,
-      "quoteTime": "20261231101351",
+      "price": 10.93,
+      "changePct": -1.44,
+      "quoteTime": "20261231145736",
       "held": false,
       "zone": "观望区",
-      "divYield": 2.97,
-      "addGapPct": 65.15
+      "divYield": 2.96,
+      "addGapPct": 65.61
     },
     {
       "code": "601225",
@@ -2049,13 +2077,13 @@
       "addLine": 18.0,
       "divPer10k": 620,
       "note": "现金流好，分红稳定度较好",
-      "price": 30.06,
-      "changePct": 0.27,
-      "quoteTime": "20261231101351",
+      "price": 30.09,
+      "changePct": 0.37,
+      "quoteTime": "20261231145742",
       "held": false,
       "zone": "观望区",
       "divYield": 3.71,
-      "addGapPct": 67.0
+      "addGapPct": 67.17
     },
     {
       "code": "000429",
@@ -2066,13 +2094,13 @@
       "addLine": 7.6,
       "divPer10k": 510,
       "note": "广东路产，现金流扎实",
-      "price": 14.3,
-      "changePct": -1.31,
-      "quoteTime": "20261231101351",
+      "price": 14.42,
+      "changePct": -0.48,
+      "quoteTime": "20261231145736",
       "held": false,
       "zone": "观望区",
-      "divYield": 2.71,
-      "addGapPct": 88.16
+      "divYield": 2.69,
+      "addGapPct": 89.74
     },
     {
       "code": "600795",
@@ -2083,13 +2111,13 @@
       "addLine": 2.9,
       "divPer10k": 430,
       "note": "电力央企，新能源转型中",
-      "price": 5.56,
-      "changePct": 0.91,
-      "quoteTime": "20261231101351",
+      "price": 5.59,
+      "changePct": 1.45,
+      "quoteTime": "20261231145739",
       "held": false,
       "zone": "观望区",
-      "divYield": 2.24,
-      "addGapPct": 91.72
+      "divYield": 2.23,
+      "addGapPct": 92.76
     },
     {
       "code": "601000",
@@ -2100,13 +2128,13 @@
       "addLine": 2.7,
       "divPer10k": 480,
       "note": "港口低估值，分红稳定",
-      "price": 5.35,
-      "changePct": -1.11,
-      "quoteTime": "20261231101352",
+      "price": 5.36,
+      "changePct": -0.92,
+      "quoteTime": "20261231145740",
       "held": false,
       "zone": "观望区",
       "divYield": 2.42,
-      "addGapPct": 98.15
+      "addGapPct": 98.52
     },
     {
       "code": "000921",
@@ -2117,13 +2145,13 @@
       "addLine": 12.0,
       "divPer10k": 500,
       "note": "海外业务占比高",
-      "price": 26.43,
-      "changePct": -0.41,
-      "quoteTime": "20261231101348",
+      "price": 25.98,
+      "changePct": -2.11,
+      "quoteTime": "20261231145736",
       "held": false,
       "zone": "观望区",
-      "divYield": 2.27,
-      "addGapPct": 120.25
+      "divYield": 2.31,
+      "addGapPct": 116.5
     },
     {
       "code": "601138",
@@ -2134,13 +2162,13 @@
       "addLine": 15.0,
       "divPer10k": 420,
       "note": "代工龙头，现金流好，分红持续",
-      "price": 35.52,
-      "changePct": 0.94,
-      "quoteTime": "20261231101351",
+      "price": 35.57,
+      "changePct": 1.08,
+      "quoteTime": "20261231145742",
       "held": false,
       "zone": "观望区",
       "divYield": 1.77,
-      "addGapPct": 136.8
+      "addGapPct": 137.13
     }
   ],
   "sim": {
@@ -2153,13 +2181,13 @@
         "daysLeft": 172,
         "heldDays": 10,
         "totalCost": 54791.0,
-        "marketValue": 56779.0,
-        "pnl": 1988.0,
-        "pnlPct": 3.63,
+        "marketValue": 57039.0,
+        "pnl": 2248.0,
+        "pnlPct": 4.1,
         "divAccrued": 71.48,
-        "totalPnl": 2059.48,
-        "totalPct": 3.76,
-        "dayPnl": 157.64,
+        "totalPnl": 2319.48,
+        "totalPct": 4.23,
+        "dayPnl": 426.78,
         "annualDiv": 2609.33,
         "costYield": 4.76,
         "holdings": [
@@ -2170,17 +2198,17 @@
             "cost": 7.42,
             "shares": 4800,
             "amount": 35616,
-            "price": 7.7,
-            "changePct": 0.65,
-            "value": 36960.0,
-            "pnl": 1344.0,
-            "pnlPct": 3.77,
+            "price": 7.76,
+            "changePct": 1.44,
+            "value": 37248.0,
+            "pnl": 1632.0,
+            "pnlPct": 4.58,
             "divAccrued": 44.89,
-            "totalPnl": 1388.89,
-            "totalPct": 3.9,
-            "dayPnl": 240.24,
+            "totalPnl": 1676.89,
+            "totalPct": 4.71,
+            "dayPnl": 536.37,
             "costYield": 5.27,
-            "nowYield": 5.08,
+            "nowYield": 5.04,
             "annualDiv": 1638.34,
             "nowZone": "加仓区"
           },
@@ -2191,17 +2219,17 @@
             "cost": 19.33,
             "shares": 200,
             "amount": 3866,
-            "price": 20.32,
-            "changePct": -1.45,
-            "value": 4064.0,
-            "pnl": 198.0,
-            "pnlPct": 5.12,
+            "price": 20.17,
+            "changePct": -2.18,
+            "value": 4034.0,
+            "pnl": 168.0,
+            "pnlPct": 4.35,
             "divAccrued": 5.61,
-            "totalPnl": 203.61,
-            "totalPct": 5.27,
-            "dayPnl": -58.93,
+            "totalPnl": 173.61,
+            "totalPct": 4.49,
+            "dayPnl": -87.94,
             "costYield": 4.94,
-            "nowYield": 4.69,
+            "nowYield": 4.73,
             "annualDiv": 204.9,
             "nowZone": "试仓区"
           },
@@ -2233,17 +2261,17 @@
             "cost": 6.05,
             "shares": 600,
             "amount": 3630,
-            "price": 6.14,
-            "changePct": -0.32,
-            "value": 3684.0,
-            "pnl": 54.0,
-            "pnlPct": 1.49,
+            "price": 6.16,
+            "changePct": 0.0,
+            "value": 3696.0,
+            "pnl": 66.0,
+            "pnlPct": 1.82,
             "divAccrued": 4.48,
-            "totalPnl": 58.48,
-            "totalPct": 1.61,
-            "dayPnl": -11.79,
+            "totalPnl": 70.48,
+            "totalPct": 1.94,
+            "dayPnl": 0.0,
             "costYield": 4.39,
-            "nowYield": 4.32,
+            "nowYield": 4.31,
             "annualDiv": 163.35,
             "nowZone": "试仓区"
           },
@@ -2254,17 +2282,17 @@
             "cost": 4.67,
             "shares": 800,
             "amount": 3736,
-            "price": 4.92,
-            "changePct": 0.41,
-            "value": 3936.0,
-            "pnl": 200.0,
-            "pnlPct": 5.35,
+            "price": 4.93,
+            "changePct": 0.61,
+            "value": 3944.0,
+            "pnl": 208.0,
+            "pnlPct": 5.57,
             "divAccrued": 5.42,
-            "totalPnl": 205.42,
-            "totalPct": 5.5,
-            "dayPnl": 16.14,
+            "totalPnl": 213.42,
+            "totalPct": 5.71,
+            "dayPnl": 24.06,
             "costYield": 4.99,
-            "nowYield": 4.74,
+            "nowYield": 4.73,
             "annualDiv": 198.01,
             "nowZone": "试仓区"
           },
@@ -2275,17 +2303,17 @@
             "cost": 39.25,
             "shares": 100,
             "amount": 3925,
-            "price": 39.56,
-            "changePct": -0.18,
-            "value": 3956.0,
-            "pnl": 31.0,
-            "pnlPct": 0.79,
+            "price": 39.38,
+            "changePct": -0.63,
+            "value": 3938.0,
+            "pnl": 13.0,
+            "pnlPct": 0.33,
             "divAccrued": 5.91,
-            "totalPnl": 36.91,
-            "totalPct": 0.94,
-            "dayPnl": -7.12,
+            "totalPnl": 18.91,
+            "totalPct": 0.48,
+            "dayPnl": -24.81,
             "costYield": 4.76,
-            "nowYield": 4.73,
+            "nowYield": 4.75,
             "annualDiv": 215.88,
             "nowZone": "试仓区"
           }
@@ -2294,19 +2322,19 @@
     ],
     "total": {
       "cost": 54791.0,
-      "marketValue": 56779.0,
-      "pnl": 1988.0,
-      "pnlPct": 3.63,
+      "marketValue": 57039.0,
+      "pnl": 2248.0,
+      "pnlPct": 4.1,
       "divAccrued": 71.48,
-      "totalPnl": 2059.48,
-      "totalPct": 3.76,
+      "totalPnl": 2319.48,
+      "totalPct": 4.23,
       "annualDiv": 2609.33,
       "costYield": 4.76
     }
   },
   "log": [
     {
-      "time": "2026-12-31 10:13:32",
+      "time": "2026-12-31 14:57:27",
       "level": "INFO",
       "msg": "公开行情采集完成：大盘 46 项 / 观察池 32 只 / 模拟仓 6 只"
     }
