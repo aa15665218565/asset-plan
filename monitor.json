@@ -1,10 +1,10 @@
 {
   "meta": {
     "isTestData": false,
-    "cumulativeInvested": 22661.0,
+    "cumulativeInvested": 22050.0,
     "cumulativeConfirmedCost": 20828.0,
-    "cumulativePending": 1833.0,
-    "updatedAt": "2027-01-01 10:19:37",
+    "cumulativePending": 1222.0,
+    "updatedAt": "2027-01-01 14:59:05",
     "tradeDay": true,
     "todayIsInvestDay": true,
     "todayAmount": 611.0,
@@ -16,7 +16,7 @@
     "collectStatus": "ok",
     "frequencyNote": "交易日 9:20、14:00（北京时间）后台自动采集；非交易日自动跳过；页面 60 秒刷新仅重读快照",
     "snapshotLabel": "真实行情 · 2027-01-01",
-    "asOf": "2027-01-01 10:19:37"
+    "asOf": "2027-01-01 14:59:05"
   },
   "marketGroups": [
     {
@@ -134,7 +134,6 @@
           "monthAgoDate": "2026-12-01",
           "monthChangePct": -2.0,
           "spark": [
-            5321.28,
             5319.67,
             5358.7,
             5294.43,
@@ -155,6 +154,7 @@
             5602.41,
             5447.39,
             5241.14,
+            5194.63,
             5213.2
           ]
         }
@@ -304,7 +304,7 @@
           "code": "bj899050",
           "value": 777.25,
           "changePct": 2.43,
-          "quoteTime": "20261231153311",
+          "quoteTime": "20261231153332",
           "monthAgo": 858.31,
           "monthAgoDate": "2026-12-01",
           "monthChangePct": -9.44,
@@ -1410,14 +1410,13 @@
         {
           "name": "印度SENSEX",
           "code": "znb_SENSEX",
-          "value": 82249.19,
-          "changePct": 0.86,
-          "quoteTime": "2026-12-31 18:12:00",
-          "monthAgo": 84483.08,
-          "monthAgoDate": "2026-12-01",
-          "monthChangePct": -2.64,
+          "value": 82263.05,
+          "changePct": 0.02,
+          "quoteTime": "2027-01-01 14:43:00",
+          "monthAgo": 83630.69,
+          "monthAgoDate": "2026-12-02",
+          "monthChangePct": -1.64,
           "spark": [
-            84483.08,
             83630.69,
             83367.37,
             83796.94,
@@ -1438,7 +1437,8 @@
             82519.08,
             82181.98,
             81546.42,
-            82249.19
+            82249.19,
+            82263.05
           ]
         },
         {
@@ -2333,7 +2333,7 @@
   },
   "log": [
     {
-      "time": "2027-01-01 10:19:37",
+      "time": "2027-01-01 14:59:05",
       "level": "INFO",
       "msg": "公开行情采集完成：大盘 46 项 / 观察池 32 只 / 模拟仓 6 只"
     }
